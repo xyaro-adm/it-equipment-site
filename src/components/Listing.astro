@@ -155,10 +155,7 @@ const artSizes = JSON.stringify(Object.fromEntries(artKinds.map((k) => [k, Objec
 )}
 
 <script>
-  type Rec = {
-    t: string; u: string; b: string; s?: string; n?: string; c: number; y?: number | string; r?: 1;
-    pn?: string; se?: string; a: string; g?: string[]; sp?: [string, string][]; cf?: 1; st?: 'eol' | 'soon'; _q?: string;
-  };
+  import { cardHtml, haystack, type Rec } from '../scripts/card';
   const PAGE = 24;
   const root = document.querySelector<HTMLElement>('[data-listing]');
   if (root) {
@@ -176,9 +173,6 @@ const artSizes = JSON.stringify(Object.fromEntries(artKinds.map((k) => [k, Objec
     let data: Rec[] | null = null;
     let loading: Promise<Rec[]> | null = null;
 
-    const esc = (s: unknown) =>
-      String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-
     function load(): Promise<Rec[]> {
       if (data) return Promise.resolve(data);
       if (!loading) {
@@ -188,9 +182,7 @@ const artSizes = JSON.stringify(Object.fromEntries(artKinds.map((k) => [k, Objec
         loading = (inline ? Promise.resolve(JSON.parse(inline.textContent || '[]')) : fetch(src!).then((r) => r.json()))
           .then((rows: Rec[]) => {
             data = sub ? rows.filter((d) => d.s === sub) : rows;
-            data.forEach((d) => {
-              d._q = [d.t, d.pn, d.b, d.se, d.n, ...(d.sp ?? []).map((x) => x[1])].filter(Boolean).join(' ').toLowerCase();
-            });
+            data.forEach((d) => (d._q = haystack(d)));
             return data;
           })
           .catch(() => {
@@ -201,29 +193,7 @@ const artSizes = JSON.stringify(Object.fromEntries(artKinds.map((k) => [k, Objec
       return loading;
     }
 
-    // Разметка совпадает с src/components/ProductCard.astro.
-    function card(d: Rec): string {
-      const [w, h] = artSizes[d.a] ?? [660, 120];
-      const badges = d.g?.length
-        ? d.g.map((t) => `<span class="badge badge-dark">${esc(t)}</span>`).join('')
-        : d.n ? `<span class="badge">${esc(d.n)}</span>` : '';
-      const sub = d.pn ? `<div class="pn mono">PN ${esc(d.pn)}</div>` : d.se ? `<div class="pn">${esc(d.b)} · ${esc(d.se)}</div>` : '';
-      const specs = d.sp?.length
-        ? `<dl>${d.sp.map(([k, v]) => `<div>${k ? `<dt>${esc(k)}</dt>` : ''}<dd>${esc(v)}</dd></div>`).join('')}</dl>`
-        : '';
-      return `<article class="pcard" data-product-card>
-  <div class="pcard-top"><div>${badges}</div><div class="pcard-state">Новое${d.r ? ' / восст.' : ''}<br />${d.st === 'eol' ? '<span class="eol">Снят с произв.</span>' : d.st === 'soon' ? '<span class="soon">Анонсирован</span>' : '<span class="ok">Под заказ</span>'}</div></div>
-  <div class="pcard-art"><img class="art" src="${base}/art/${esc(d.a)}.svg" width="${w}" height="${h}" alt="" loading="lazy" decoding="async" /></div>
-  <h3><a href="${esc(base + d.u)}">${esc(d.t)}</a></h3>
-  ${sub}${specs}
-  <div class="pcard-grow"></div>
-  <div class="pcard-price"><b>Цена по запросу</b><span>Срок и цена — в КП · с НДС</span></div>
-  <div class="pcard-actions">
-    <button class="btn btn-outline" type="button" data-quote data-product="${esc(d.t)}">Запросить КП</button>
-    <a class="btn btn-primary" href="${esc(base + d.u + (d.cf ? '#config' : ''))}">${d.cf ? 'Конфигурировать' : 'Подробнее'}</a>
-  </div>
-</article>`;
-    }
+    const card = (d: Rec) => cardHtml(d, base, artSizes);
 
     const checked = (sel: string) =>
       Array.from(root.querySelectorAll<HTMLInputElement>(sel)).filter((c) => c.checked).map((c) => c.value);
@@ -233,7 +203,7 @@ const artSizes = JSON.stringify(Object.fromEntries(artKinds.map((k) => [k, Objec
       const all = await load();
       root!.classList.remove('is-loading');
       if (!all.length) return;
-      const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const words = q.value.trim().toLowerCase().replace(/ё/g, 'е').split(/\s+/).filter(Boolean);
       const brands = checked('[data-f-brand]');
       const secs = checked('[data-f-sec]');
       const years = checked('[data-f-year]');

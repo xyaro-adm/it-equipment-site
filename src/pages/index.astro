@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import ProductArt from '../components/ProductArt.astro';
 import ProductCard from '../components/ProductCard.astro';
 import RequestForm from '../components/RequestForm.astro';
 import { site } from '../config/site';
@@ -27,9 +26,8 @@ const pills = [
   ['Комплектующие', '/catalog/komplektuyushchie/'],
   ['ЗИП', '/catalog/zip/'],
 ];
-import { plural, SUBS, MODELS } from '../lib/plural';
-// Подсказки в поиске на первом экране
-const heroQueries = ['DL380 Gen11', 'SR650 V3', 'H200', 'QM9700'];
+import { plural, SUBS } from '../lib/plural';
+import { artSize } from '../lib/art';
 ---
 <Base title={site.brand}>
   <div class="container">
@@ -54,35 +52,15 @@ const heroQueries = ['DL380 Gen11', 'SR650 V3', 'H200', 'QM9700'];
           <button class="btn btn-outline btn-lg" type="button" data-quote>Подобрать с инженером</button>
         </div>
       </div>
-      <div class="hero-side">
-        <div class="hero-art">
-          <ProductArt kind="server-2u" class="server-3d" label="Иллюстрация: стоечный сервер 2U" eager />
-          <div class="hero-badge">
-            <span class="ico"><Icon name="badge-check" /></span>
-            <span><b>Входной контроль</b>серийные номера и фотоотчёт в каждой поставке</span>
-          </div>
+      <div class="hero-art">
+        <picture>
+          <source media="(max-width: 1000px)" srcset={u('/art/server-2u.svg')} width={artSize('server-2u').w} height={artSize('server-2u').h} />
+          <img class="hero-rack" src={u('/art/hero-stack.svg')} width={artSize('hero-stack').w} height={artSize('hero-stack').h} alt="Иллюстрация: серверы, GPU-сервер и коммутатор в стойке" fetchpriority="high" decoding="async" />
+        </picture>
+        <div class="hero-badge">
+          <span class="ico"><Icon name="badge-check" /></span>
+          <span><b>Входной контроль</b>серийные номера и фотоотчёт в каждой поставке</span>
         </div>
-        <form class="hero-find" action={u('/search/')} method="get" role="search">
-          <div class="hero-find-head">
-            <span class="eyebrow">Поиск по каталогу</span>
-            <span class="hero-find-count"><b>{catalog.length.toLocaleString('ru-RU')}</b> {plural(catalog.length, MODELS)}</span>
-          </div>
-          <h2 class="hero-find-title">Найдите модель или парт‑номер</h2>
-          <div class="hero-find-field">
-            <Icon name="search" />
-            <input name="q" type="search" placeholder="Например, DL380 Gen11 или P52499-B21" aria-label="Модель или парт-номер" required />
-            <button class="btn btn-primary" type="submit">Найти</button>
-          </div>
-          <div class="hero-find-chips">
-            <span>Часто ищут:</span>
-            {heroQueries.map((q) => <a class="chip" href={u(`/search/?q=${encodeURIComponent(q)}`)}>{q}</a>)}
-          </div>
-          <a class="hero-find-foot" href={u('/request/')}>
-            <span class="ico"><Icon name="file-spreadsheet" /></span>
-            <span><b>Есть список позиций?</b>Загрузите спецификацию — ответим КП {site.terms.quoteTime}</span>
-            <Icon name="arrow-right" class="icon-sm" />
-          </a>
-        </form>
       </div>
     </section>
 

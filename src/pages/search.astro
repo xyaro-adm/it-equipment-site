@@ -1,73 +1,237 @@
 ---
+/**
+ * Поиск по каталогу: те же карточки и фильтры, что в разделах.
+ * Данные — JSON разделов (/catalog-data/<раздел>.json), их же используют страницы разделов,
+ * так что браузер берёт их из кэша. Фильтры строятся по найденным товарам.
+ */
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import Icon from '../components/Icon.astro';
 import { u } from '../lib/url';
+import { sections } from '../data/taxonomy';
+import { artKinds, artSize } from '../lib/art';
+import { catalog } from '../lib/catalog';
+import { plural, MODELS } from '../lib/plural';
+
 const crumbs: [string, string][] = [['Поиск', '/search/']];
+const meta = JSON.stringify({
+  src: sections.map((s) => u(`/catalog-data/${s.slug}.json`)),
+  sec: sections.map((s) => ({ num: s.num, name: s.name, url: u(`/catalog/${s.slug}/`), subs: s.subs.map((x) => ({ slug: x.slug, name: x.name, url: u(`/catalog/${s.slug}/${x.slug}/`) })) })),
+}).replace(/</g, '\\u003c');
+const artSizes = JSON.stringify(Object.fromEntries(artKinds.map((k) => [k, Object.values(artSize(k))])));
+const total = `${catalog.length.toLocaleString('ru-RU')} ${plural(catalog.length, MODELS)}`;
 ---
 <Base title="Поиск по каталогу" description="Поиск оборудования по модели, серии и парт-номеру." crumbs={crumbs} noindex>
   <div class="container">
-    <PageHead crumbs={crumbs} title="Поиск по каталогу" lead="Ищите по модели, серии, бренду или парт-номеру. Не нашли — отправьте запрос, найдём под заказ." />
-    <form class="hdr-search" style="max-width:760px" data-search-form role="search">
+    <PageHead crumbs={crumbs} title="Поиск по каталогу" lead={`${total} серверов, GPU, СХД, сети и комплектующих. Ищите по модели, серии, бренду или парт-номеру.`} />
+    <form class="search-big" data-search-form role="search">
+      <Icon name="search" />
       <label class="sr-only" for="s-q">Запрос</label>
-      <input id="s-q" name="q" type="search" placeholder="Например: R760, ProLiant Gen11, ConnectX-7" autocomplete="off" style="height:56px;font-size:17px;background:#fff;border-color:var(--line-2)" />
-      <button type="submit" aria-label="Найти" style="top:8px"><Icon name="search" /></button>
+      <input id="s-q" name="q" type="search" placeholder="Например: R760, ProLiant Gen11, ConnectX-7" autocomplete="off" />
+      <button class="btn btn-primary" type="submit">Найти</button>
     </form>
-    <p class="muted" style="margin-top:14px" data-search-status></p>
-    <div style="display:grid;gap:10px;margin-top:14px" data-search-results></div>
-    <div class="empty" data-search-empty hidden style="margin-top:14px">
-      <span class="ico"><Icon name="search" class="icon-lg" /></span>
-      <h2 class="h3">По запросу ничего не нашлось</h2>
-      <p>Каталог на сайте ещё пополняется. Отправьте модель или парт-номер — найдём под заказ и пришлём КП.</p>
-      <button class="btn btn-primary" type="button" data-quote>Запросить позицию</button>
+    <div class="search-cats" data-search-cats hidden></div>
+
+    <div class="listing is-loading" data-search data-art={artSizes}>
+      <script type="application/json" data-meta set:html={meta} />
+      <aside class="filters" data-filters aria-label="Фильтры">
+        <div class="filter-head">
+          <b>Фильтры</b>
+          <button class="icon-btn" type="button" data-filters-close aria-label="Закрыть фильтры"><Icon name="x" /></button>
+        </div>
+        <div data-facets><p class="muted" style="padding:16px 0">Загружаем каталог…</p></div>
+        <button class="btn btn-ghost btn-sm" type="button" data-f-reset style="margin-top:12px"><Icon name="x" class="icon-sm" />Сбросить фильтры</button>
+        <button class="btn btn-primary btn-block filters-apply" type="button" data-filters-close>Показать</button>
+      </aside>
+
+      <div>
+        <div class="toolbar">
+          <span class="count" data-status>Загружаем каталог…</span>
+          <div class="right">
+            <button class="btn btn-soft btn-sm btn-filters" type="button" data-filters-open><Icon name="sliders-horizontal" class="icon-sm" />Фильтры</button>
+            <label class="sr-only" for="s-sort">Сортировка</label>
+            <select id="s-sort" data-sort>
+              <option value="default">По релевантности</option>
+              <option value="new">Сначала новые</option>
+              <option value="az">По названию</option>
+            </select>
+          </div>
+        </div>
+        <div class="products" data-grid aria-live="polite"></div>
+        <div class="empty" data-no-results hidden>
+          <span class="ico"><Icon name="search" class="icon-lg" /></span>
+          <h2 class="h3">По запросу ничего не нашлось</h2>
+          <p>Проверьте написание или уберите часть фильтров. Пришлите модель или парт-номер — найдём под заказ и пришлём КП.</p>
+          <button class="btn btn-primary" type="button" data-quote>Запросить позицию</button>
+        </div>
+        <div class="load-more">
+          <button class="btn btn-outline" type="button" data-more hidden>Показать ещё <span class="muted" data-more-n></span></button>
+        </div>
+        <div class="ask-card" style="margin-top:16px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:0">
+          <div>
+            <h3 style="font-size:21px">Не нашли модель или нужен аналог?</h3>
+            <p style="margin-top:6px">Пришлите парт-номер или спецификацию — подберём и проверим совместимость.</p>
+          </div>
+          <a class="btn btn-white" href={u('/request/')}>Отправить спецификацию</a>
+        </div>
+      </div>
     </div>
   </div>
 </Base>
 
 <script>
-  type Row = { t: string; u: string; b: string; s: string; pn: string; c: string; k: string; h?: string; cat?: boolean };
+  import { cardHtml, esc, haystack, type Rec } from '../scripts/card';
+  type Meta = { src: string[]; sec: { num: number; name: string; url: string; subs: { slug: string; name: string; url: string }[] }[] };
+  type Facet = { key: string; title: string; get: (d: Rec) => string | undefined; label?: (v: string) => string; sortBy?: 'count' | 'desc' };
+
+  const PAGE = 24;
+  const root = document.querySelector<HTMLElement>('[data-search]')!;
   const base = document.documentElement.dataset.base || '';
+  const meta: Meta = JSON.parse(root.querySelector('script[data-meta]')!.textContent || '{}');
+  const artSizes: Record<string, [number, number]> = JSON.parse(root.dataset.art || '{}');
   const form = document.querySelector<HTMLFormElement>('[data-search-form]')!;
   const input = form.querySelector<HTMLInputElement>('input')!;
-  const out = document.querySelector<HTMLElement>('[data-search-results]')!;
-  const status = document.querySelector<HTMLElement>('[data-search-status]')!;
-  const empty = document.querySelector<HTMLElement>('[data-search-empty]')!;
-  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const cats = document.querySelector<HTMLElement>('[data-search-cats]')!;
+  const facetsBox = root.querySelector<HTMLElement>('[data-facets]')!;
+  const grid = root.querySelector<HTMLElement>('[data-grid]')!;
+  const status = root.querySelector<HTMLElement>('[data-status]')!;
+  const sort = root.querySelector<HTMLSelectElement>('[data-sort]')!;
+  const none = root.querySelector<HTMLElement>('[data-no-results]')!;
+  const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
+  const moreN = root.querySelector<HTMLElement>('[data-more-n]')!;
+  const filters = root.querySelector<HTMLElement>('[data-filters]')!;
+
+  const secName = new Map(meta.sec.map((s) => [String(s.num), s.name]));
   const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е');
-  let data: Row[] | null = null;
+  const fmt = (n: number) => n.toLocaleString('ru-RU');
+  const modelsWord = (n: number) => {
+    const m10 = n % 10, m100 = n % 100;
+    return m10 === 1 && m100 !== 11 ? 'модель' : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? 'модели' : 'моделей';
+  };
+
+  const FACETS: Facet[] = [
+    { key: 'sec', title: 'Раздел', get: (d) => String(d.c), label: (v) => secName.get(v) ?? v },
+    { key: 'sub', title: 'Категория', get: (d) => d.n },
+    { key: 'brand', title: 'Бренд', get: (d) => d.b },
+    { key: 'refurb', title: 'Состояние', get: (d) => (d.r ? 'Доступно восстановленное' : undefined) },
+    { key: 'year', title: 'Год выхода', get: (d) => (d.y ? String(d.y) : undefined), sortBy: 'desc' },
+  ];
+
+  let all: Rec[] = [];
+  let matched: Rec[] = [];
+  let limit = PAGE;
+  const picked: Record<string, Set<string>> = Object.fromEntries(FACETS.map((f) => [f.key, new Set<string>()]));
+
   async function load() {
-    if (!data) {
-      data = (await (await fetch(`${base}/search-index.json`)).json()) as Row[];
-      data.forEach((r) => {
-        r.h = norm(`${r.t} ${r.b} ${r.s} ${r.pn} ${r.c} ${r.k}`);
-        r.cat = !r.b && !r.pn;
-      });
-    }
-    return data;
+    const parts = await Promise.all(meta.src.map((s) => fetch(s).then((r) => r.json() as Promise<Rec[]>).catch(() => [] as Rec[])));
+    all = parts.flat();
+    all.forEach((d) => (d._q = haystack(d, secName.get(String(d.c)))));
   }
-  async function run(q: string) {
+
+  // Совпадения среди разделов и подкатегорий — ссылками над выдачей.
+  function showCats(words: string[]) {
+    if (!words.length) { cats.hidden = true; cats.innerHTML = ''; return; }
+    const hits: string[] = [];
+    for (const s of meta.sec) {
+      if (words.every((w) => norm(s.name).includes(w))) hits.push(`<a class="chip" href="${esc(s.url)}">${esc(s.name)}<span class="n">раздел</span></a>`);
+      for (const x of s.subs)
+        if (words.every((w) => norm(`${x.name} ${s.name}`).includes(w))) hits.push(`<a class="chip" href="${esc(x.url)}">${esc(x.name)}<span class="n">${esc(s.name)}</span></a>`);
+    }
+    cats.hidden = !hits.length;
+    cats.innerHTML = hits.length ? `<span class="muted">Разделы каталога:</span>${hits.slice(0, 8).join('')}` : '';
+  }
+
+  function renderFacets() {
+    let html = '';
+    for (const f of FACETS) {
+      const counts = new Map<string, number>();
+      for (const d of matched) {
+        const v = f.get(d);
+        if (v) counts.set(v, (counts.get(v) ?? 0) + 1);
+      }
+      // Убираем выбор, которого больше нет в выдаче.
+      for (const v of [...picked[f.key]]) if (!counts.has(v)) picked[f.key].delete(v);
+      const showOne = f.key === 'refurb';
+      if (counts.size < (showOne ? 1 : 2)) continue;
+      const entries = [...counts.entries()].sort((a, b) =>
+        f.sortBy === 'desc' ? Number(b[0]) - Number(a[0]) : f.key === 'sec' ? Number(a[0]) - Number(b[0]) : b[1] - a[1] || a[0].localeCompare(b[0], 'ru'),
+      );
+      html += `<div class="filter-group"><h4>${f.title}</h4><div class="opts"${entries.length > 12 ? ' data-scroll' : ''}>${entries
+        .map(([v, n]) => `<label class="check"><input type="checkbox" data-facet="${f.key}" value="${esc(v)}"${picked[f.key].has(v) ? ' checked' : ''} /><span>${esc(f.label ? f.label(v) : v)}</span><span class="n">${fmt(n)}</span></label>`)
+        .join('')}</div></div>`;
+    }
+    facetsBox.innerHTML = html || '<p class="muted" style="padding:16px 0">Фильтры появятся, когда в выдаче будет из чего выбирать.</p>';
+  }
+
+  function search() {
+    const q = input.value.trim();
     const words = norm(q).split(/\s+/).filter(Boolean);
     history.replaceState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname);
-    if (!words.length) { out.innerHTML = ''; status.textContent = ''; empty.hidden = true; return; }
-    const rows = await load();
+    showCats(words);
     const phrase = words.join(' ');
-    // Сначала разделы каталога, затем совпадения в названии и PN, затем остальные.
-    const rank = (r: Row) => (r.cat ? 0 : norm(`${r.t} ${r.pn}`).includes(phrase) ? 1 : 2);
-    const matched = rows.filter((r) => words.every((w) => r.h!.includes(w))).sort((a, b) => rank(a) - rank(b));
-    const found = matched.slice(0, 100);
-    status.textContent = matched.length
-      ? `Найдено: ${matched.length}${matched.length > found.length ? ` · показаны первые ${found.length}, уточните запрос` : ''}`
-      : '';
-    empty.hidden = matched.length > 0;
-    out.innerHTML = found.map((r) => `<a class="info-card" href="${esc(base + r.u)}" style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center">
-      <span><b style="font-size:17px">${esc(r.t)}</b><br><span class="muted" style="font-size:14px">${esc([r.c, r.b, r.s].filter(Boolean).join(' · '))}</span>${r.pn ? `<br><span class="mono" style="font-size:13px">PN ${esc(r.pn)}</span>` : ''}</span>
-      <span class="link-arrow">Открыть →</span></a>`).join('');
+    // Релевантность: точный PN; фраза с начала слова в названии или PN (H200, но не GH200);
+    // фраза внутри слова; все слова в названии; остальное.
+    const safe = phrase.replace(/[.*+?^$()|[\]{}\\]/g, '\\$&');
+    const atWord = new RegExp('(^|[^a-z0-9а-я])' + safe);
+    const rank = (d: Rec) => {
+      if (!phrase) return 0;
+      if (d.pn && norm(d.pn) === phrase) return 0;
+      const head = norm(`${d.t} ${d.pn ?? ''}`);
+      return atWord.test(head) ? 1 : head.includes(phrase) ? 2 : words.every((w) => head.includes(w)) ? 3 : 4;
+    };
+    matched = all
+      .filter((d) => words.every((w) => d._q!.includes(w)))
+      .map((d, i) => [d, rank(d), i] as const)
+      .sort((a, b) => a[1] - b[1] || a[2] - b[2])
+      .map((x) => x[0]);
+    renderFacets();
+    limit = PAGE;
+    render();
   }
-  form.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); });
+
+  function render() {
+    let list = matched.filter((d) =>
+      FACETS.every((f) => !picked[f.key].size || picked[f.key].has(f.get(d) ?? '')),
+    );
+    if (sort.value === 'new') list = [...list].sort((a, b) => Number(b.y || 0) - Number(a.y || 0));
+    if (sort.value === 'az') list = [...list].sort((a, b) => a.t.localeCompare(b.t, 'ru'));
+    grid.innerHTML = list.slice(0, limit).map((d) => cardHtml(d, base, artSizes)).join('');
+    const q = input.value.trim();
+    status.innerHTML = q
+      ? `Найдено: <b>${fmt(list.length)}</b> ${modelsWord(list.length)}`
+      : `Весь каталог: <b>${fmt(list.length)}</b> ${modelsWord(list.length)}`;
+    none.hidden = list.length > 0;
+    const rest = list.length - Math.min(limit, list.length);
+    more.hidden = rest <= 0;
+    moreN.textContent = String(Math.min(PAGE, rest));
+  }
+
+  form.addEventListener('submit', (e) => { e.preventDefault(); search(); });
   let timer: number | undefined;
-  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => run(input.value), 200); });
-  const q0 = new URLSearchParams(location.search).get('q') || '';
-  input.value = q0;
-  if (q0) run(q0);
-  input.focus();
+  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(search, 200); });
+  facetsBox.addEventListener('change', (e) => {
+    const c = e.target as HTMLInputElement;
+    if (!c.dataset.facet) return;
+    if (c.checked) picked[c.dataset.facet].add(c.value);
+    else picked[c.dataset.facet].delete(c.value);
+    limit = PAGE;
+    render();
+  });
+  sort.addEventListener('change', () => { limit = PAGE; render(); });
+  more.addEventListener('click', () => { limit += PAGE; render(); });
+  root.querySelector('[data-f-reset]')!.addEventListener('click', () => {
+    Object.values(picked).forEach((s) => s.clear());
+    facetsBox.querySelectorAll<HTMLInputElement>('input[type=checkbox]').forEach((c) => (c.checked = false));
+    sort.value = 'default';
+    limit = PAGE;
+    render();
+  });
+  root.querySelectorAll('[data-filters-open]').forEach((b) => b.addEventListener('click', () => filters.classList.add('is-open')));
+  root.querySelectorAll('[data-filters-close]').forEach((b) => b.addEventListener('click', () => filters.classList.remove('is-open')));
+
+  input.value = new URLSearchParams(location.search).get('q') || '';
+  load().then(() => {
+    root.classList.remove('is-loading');
+    search();
+  });
 </script>

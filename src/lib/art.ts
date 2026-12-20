@@ -5,7 +5,7 @@
  */
 const id = 'a';
 
-function server(units: number, bays: number) {
+function server(units: number, bays: number, id = 'a') {
   const W = 660;
   const H = units === 1 ? 64 : units === 2 ? 120 : 236;
   const g = `
@@ -127,6 +127,33 @@ function cable() {
   return { vb: '0 0 360 240', body: s };
 }
 
+/** Первый экран: участок стойки — GPU-сервер, серверы 2U и 1U, коммутатор на рейках. */
+function heroStack() {
+  const W = 660;
+  const gap = 10;
+  const units: [string, { vb: string; body: string }][] = [
+    ['g', server(4, 8, 'g')],
+    ['p', server(2, 24, 'p')],
+    ['s', sw()],
+    ['q', server(1, 10, 'q')],
+    ['r', server(2, 24, 'r')],
+  ];
+  const H = units.reduce((h, [, u]) => h + Number(u.vb.split(' ')[3]), 0) + gap * (units.length - 1);
+  // рейки стойки с отверстиями — видны в промежутках между устройствами
+  let s = `<defs><linearGradient id="rk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a3142"/><stop offset="1" stop-color="#3b4458"/></linearGradient></defs>`;
+  for (const x of [0, W - 26]) {
+    s += `<rect x="${x}" y="-6" width="26" height="${H + 12}" rx="3" fill="url(#rk)"/>`;
+    for (let y = 4; y < H; y += 16) s += `<rect x="${x + 9}" y="${y}" width="8" height="8" rx="1.5" fill="#111521"/>`;
+  }
+  let y = 0;
+  for (const [, u] of units) {
+    const h = Number(u.vb.split(' ')[3]);
+    s += `<svg x="0" y="${y}" width="${W}" height="${h}" viewBox="${u.vb}">${u.body}</svg>`;
+    y += h + gap;
+  }
+  return { vb: `0 -6 ${W} ${H + 12}`, body: s };
+}
+
 const map: Record<string, () => { vb: string; body: string }> = {
   'server-1u': () => server(1, 10),
   'server-2u': () => server(2, 24),
@@ -138,6 +165,7 @@ const map: Record<string, () => { vb: string; body: string }> = {
   chip,
   rack,
   cable,
+  'hero-stack': heroStack,
 };
 
 export const artKinds = Object.keys(map);

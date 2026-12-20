@@ -35,6 +35,8 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      # Старые страницы в кэше (до 10 минут) ссылаются на CSS/JS прошлой сборки — сохраняем их.
+      - run: bash scripts/keep-prev-assets.sh "${{ steps.pages.outputs.base_url }}" dist
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
