@@ -5,13 +5,16 @@ import Icon from '../../components/Icon.astro';
 import ProductArt from '../../components/ProductArt.astro';
 import { site } from '../../config/site';
 import { u } from '../../lib/url';
-import { catalog, cardSpecsOf, type CatalogItem } from '../../lib/catalog';
+import { lifecycle, catalog, cardSpecsOf, type CatalogItem } from '../../lib/catalog';
 
 export function getStaticPaths() {
   return catalog.map((p) => ({ params: { slug: p.slug }, props: { p } }));
 }
 const { p } = Astro.props as { p: CatalogItem };
 const t = site.terms;
+// Ссылку на источник показываем, только если характеристики сверены с сайтом производителя.
+const fromVendor = (p.confidence ?? '').includes('производителя') && !(p.confidence ?? '').startsWith('не ');
+const life = lifecycle(p.status);
 const keySpecs = cardSpecsOf(p);
 const crumbs: [string, string][] = [
   ['Каталог', '/catalog/'],
@@ -87,6 +90,8 @@ const addData = { slug: p.slug, title: p.displayTitle, pn: p.pn ?? '', url: p.ur
             </div>
             <div class="pstatus">
               <div><Icon name="check" />{p.refurbOk ? 'Новое или восстановленное' : 'Новое'}</div>
+              {life === 'eol' && <div class="warn"><Icon name="info" />Снят с производства — поставка из остатков или подбор аналога</div>}
+              {life === 'soon' && <div class="warn"><Icon name="info" />Анонсирован — срок начала поставок уточняем</div>}
               <div><Icon name="clock" />Срок поставки: {t.leadTime}</div>
             </div>
           </div>
@@ -199,7 +204,11 @@ const addData = { slug: p.slug, title: p.displayTitle, pn: p.pn ?? '', url: p.ur
         <p class="prose">{p.keySpecs}</p>
       )}
       <p class="spec-note">
-        Характеристики приведены по данным производителя{p.source && <> (<a href={p.source} target="_blank" rel="noopener nofollow" style="text-decoration:underline">источник</a>)</>} и зависят от конфигурации. Точную комплектацию фиксируем в КП.
+        {fromVendor ? (
+          <>Характеристики приведены по данным производителя{p.source && <> (<a href={p.source} target="_blank" rel="noopener nofollow" style="text-decoration:underline">источник</a>)</>} и зависят от конфигурации. Точную комплектацию фиксируем в КП.</>
+        ) : (
+          <>Характеристики ориентировочные и зависят от конфигурации. Точную комплектацию и парт-номера сверяем с производителем и фиксируем в КП.</>
+        )}
       </p>
     </section>
 

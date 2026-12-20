@@ -1,10 +1,11 @@
 ---
 import ProductArt from './ProductArt.astro';
 import { u } from '../lib/url';
-import { cardSpecsOf, type CatalogItem } from '../lib/catalog';
+import { cardSpecsOf, lifecycle, type CatalogItem } from '../lib/catalog';
 interface Props { p: CatalogItem }
 const { p } = Astro.props;
 const specs = cardSpecsOf(p);
+const life = lifecycle(p.status);
 ---
 <article class="pcard" data-product-card>
   <div class="pcard-top">
@@ -13,7 +14,8 @@ const specs = cardSpecsOf(p);
       {!p.tags?.length && p.sub && <span class="badge">{p.sub.name}</span>}
     </div>
     <div class="pcard-state">
-      Новое{p.refurbOk ? ' / восст.' : ''}<br /><span class="ok">Под заказ</span>
+      Новое{p.refurbOk ? ' / восст.' : ''}<br />
+      {life === 'eol' ? <span class="eol">Снят с произв.</span> : life === 'soon' ? <span class="soon">Анонсирован</span> : <span class="ok">Под заказ</span>}
     </div>
   </div>
   <div class="pcard-art"><ProductArt kind={p.artKind} /></div>

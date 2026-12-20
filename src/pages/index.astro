@@ -9,10 +9,11 @@ import { u } from '../lib/url';
 import { sections } from '../data/taxonomy';
 import { brands } from '../data/brands';
 import { catalog } from '../lib/catalog';
-import { solutions, services, steps, faq } from '../data/content';
+import { solutions, services, steps, faq, popularSlugs } from '../data/content';
 
 const featuredBrands = brands.filter((b) => b.featured);
-const popular = catalog.slice(0, 3);
+// Модели для блока «Популярные модели»: список в src/data/content.ts (popularSlugs).
+const popular = popularSlugs.map((slug) => catalog.find((p) => p.slug === slug)).filter((p) => p !== undefined).slice(0, 3);
 const queries: [string, string[]][] = [
   ['Серверы', ['PowerEdge R760', 'PowerEdge R660', 'ProLiant DL380 Gen11', 'ThinkSystem SR650 V3', 'Supermicro Hyper']],
   ['GPU и ИИ', ['NVIDIA H200 NVL', 'NVIDIA L40S', 'HGX B200', 'AMD Instinct MI325X']],
@@ -26,6 +27,7 @@ const pills = [
   ['Комплектующие', '/catalog/komplektuyushchie/'],
   ['ЗИП', '/catalog/zip/'],
 ];
+import { plural, SUBS } from '../lib/plural';
 ---
 <Base title={site.brand}>
   <div class="container">
@@ -114,7 +116,7 @@ const pills = [
             <span class="ico"><Icon name={s.icon} size="lg" stroke={1.6} /></span>
             <h3>{s.name}</h3>
             <p>{s.lead}</p>
-            <span class="more">{s.subs.length} подкатегорий<Icon name="arrow-right" /></span>
+            <span class="more">{s.subs.length} {plural(s.subs.length, SUBS)}<Icon name="arrow-right" /></span>
           </a>
         ))}
       </div>

@@ -6,13 +6,15 @@ import { u } from '../../lib/url';
 import { sections } from '../../data/taxonomy';
 import { catalog, countIn } from '../../lib/catalog';
 const crumbs: [string, string][] = [['Каталог', '/catalog/']];
+import { plural, SUBS, MODELS } from '../../lib/plural';
+const subTotal = sections.reduce((n, x) => n + x.subs.length, 0);
 ---
 <Base title="Каталог оборудования" description="Каталог серверов, GPU-систем, СХД, сетевого оборудования, комплектующих и ЗИП. Поставка под заказ с НДС по всей России." crumbs={crumbs}>
   <div class="container">
     <Breadcrumbs items={crumbs} />
     <div class="page-head">
       <h1 class="h2">Каталог оборудования</h1>
-      <p class="lead">10 разделов и {sections.reduce((s, x) => s + x.subs.length, 0)} подкатегорий: от серверов и GPU-систем до оптики, ЗИП и электронных компонентов. Позиций на сайте: {catalog.length}. Любую модель можно запросить, даже если её пока нет в каталоге.</p>
+      <p class="lead">10 разделов и {subTotal} {plural(subTotal, SUBS)}: от серверов и GPU-систем до оптики, ЗИП и электронных компонентов. Позиций на сайте: {catalog.length}. Любую модель можно запросить, даже если её пока нет в каталоге.</p>
     </div>
     <div class="grid grid-2" style="margin-top:24px;--gap:12px">
       {sections.map((s) => (
@@ -21,7 +23,7 @@ const crumbs: [string, string][] = [['Каталог', '/catalog/']];
             <span class="ico" style="width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--primary-50);color:var(--primary)"><Icon name={s.icon} class="icon-lg" /></span>
             <div style="flex:1">
               <h2 class="h3"><a href={u(`/catalog/${s.slug}/`)}>{s.name}</a></h2>
-              <span class="muted" style="font-size:14px">{s.subs.length} подкатегорий{countIn(s) ? ` · ${countIn(s)} моделей` : ''}</span>
+              <span class="muted" style="font-size:14px">{s.subs.length} {plural(s.subs.length, SUBS)}{countIn(s) ? ` · ${countIn(s)} ${plural(countIn(s), MODELS)}` : ''}</span>
             </div>
             <a class="icon-btn" href={u(`/catalog/${s.slug}/`)} aria-label={`Открыть раздел ${s.name}`}><Icon name="arrow-right" /></a>
           </div>

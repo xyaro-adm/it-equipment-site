@@ -4,6 +4,10 @@
  *
  *   npm run import:catalog -- путь/к/IT_catalog_main.csv [ещё.csv ...]
  *
+ * Без аргументов берётся catalog/IT_catalog_main.csv из репозитория. Импорт запускается
+ * сам перед `npm run dev` и `npm run build` (predev / prebuild в package.json), так что
+ * для обновления каталога достаточно заменить CSV и закоммитить его.
+ *
  * Формат CSV: UTF-8 (BOM допускается), разделитель «;», поля в кавычках по RFC 4180.
  * Колонки — как в выгрузке каталога:
  *   № ; Раздел ; Подкатегория ; Бренд ; Группа бренда (ваш список) ; Линейка / серия ;
@@ -24,10 +28,16 @@ import { slugify } from '../src/lib/slug.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outFile = path.join(root, 'src/data/catalog.generated.json');
 
+const defaultCsv = path.join(root, 'catalog/IT_catalog_main.csv');
 const inputs = process.argv.slice(2);
 if (!inputs.length) {
-  console.error('Укажите путь к CSV: npm run import:catalog -- ./IT_catalog_main.csv');
-  process.exit(1);
+  if (!fs.existsSync(defaultCsv)) {
+    // Каталога нет — сайт соберётся только с витринными карточками из products.json.
+    if (fs.existsSync(outFile)) fs.rmSync(outFile);
+    console.log('Каталог: catalog/IT_catalog_main.csv не найден, импорт пропущен.');
+    process.exit(0);
+  }
+  inputs.push(defaultCsv);
 }
 
 /** Разбор CSV с кавычками, переводами строк внутри полей и BOM. */

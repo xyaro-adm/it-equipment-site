@@ -106,6 +106,14 @@ export function productsOfBrand(name: string) {
   return catalog.filter((p) => p.brand.toLowerCase() === name.toLowerCase());
 }
 
+/** Жизненный цикл модели по полю «Статус»: в продаже, снята с производства, анонсирована. */
+export function lifecycle(status?: string): 'active' | 'eol' | 'soon' {
+  const v = (status ?? '').toLowerCase();
+  if (v.includes('снят')) return 'eol';
+  if (v.includes('анонс')) return 'soon';
+  return 'active';
+}
+
 /** Ключевые характеристики для карточки: явные или из строки keySpecs. */
 export function cardSpecsOf(p: Product): [string, string][] {
   if (p.cardSpecs?.length) return p.cardSpecs;
@@ -134,6 +142,7 @@ export interface CardRecord {
   g?: string[]; // бейджи
   sp?: [string, string][]; // характеристики в карточке
   cf?: 1; // есть конфигуратор
+  st?: 'eol' | 'soon'; // снят с производства / анонсирован
 }
 
 export function cardRecord(p: CatalogItem): CardRecord {
@@ -152,5 +161,6 @@ export function cardRecord(p: CatalogItem): CardRecord {
     ...(p.tags?.length ? { g: p.tags } : {}),
     ...(specs.length ? { sp: specs } : {}),
     ...(p.configurator ? { cf: 1 as const } : {}),
+    ...(lifecycle(p.status) !== 'active' ? { st: lifecycle(p.status) as 'eol' | 'soon' } : {}),
   };
 }

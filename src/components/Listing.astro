@@ -157,7 +157,7 @@ const artSizes = JSON.stringify(Object.fromEntries(artKinds.map((k) => [k, Objec
 <script>
   type Rec = {
     t: string; u: string; b: string; s?: string; n?: string; c: number; y?: number | string; r?: 1;
-    pn?: string; se?: string; a: string; g?: string[]; sp?: [string, string][]; cf?: 1; _q?: string;
+    pn?: string; se?: string; a: string; g?: string[]; sp?: [string, string][]; cf?: 1; st?: 'eol' | 'soon'; _q?: string;
   };
   const PAGE = 24;
   const root = document.querySelector<HTMLElement>('[data-listing]');
@@ -212,7 +212,7 @@ const artSizes = JSON.stringify(Object.fromEntries(artKinds.map((k) => [k, Objec
         ? `<dl>${d.sp.map(([k, v]) => `<div>${k ? `<dt>${esc(k)}</dt>` : ''}<dd>${esc(v)}</dd></div>`).join('')}</dl>`
         : '';
       return `<article class="pcard" data-product-card>
-  <div class="pcard-top"><div>${badges}</div><div class="pcard-state">Новое${d.r ? ' / восст.' : ''}<br /><span class="ok">Под заказ</span></div></div>
+  <div class="pcard-top"><div>${badges}</div><div class="pcard-state">Новое${d.r ? ' / восст.' : ''}<br />${d.st === 'eol' ? '<span class="eol">Снят с произв.</span>' : d.st === 'soon' ? '<span class="soon">Анонсирован</span>' : '<span class="ok">Под заказ</span>'}</div></div>
   <div class="pcard-art"><img class="art" src="${base}/art/${esc(d.a)}.svg" width="${w}" height="${h}" alt="" loading="lazy" decoding="async" /></div>
   <h3><a href="${esc(base + d.u)}">${esc(d.t)}</a></h3>
   ${sub}${specs}

@@ -4,7 +4,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/import-catalog.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/import-catalog.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "import:catalog": "node scripts/import-catalog.mjs"
