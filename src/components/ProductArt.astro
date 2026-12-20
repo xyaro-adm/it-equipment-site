@@ -22,7 +22,7 @@ const srcset = photo?.sizes.map((s) => `${u(`${photo.dir}${s}.webp`)} ${s}w`).jo
 ---
 {photo ? (
   <img
-    class={['photo', cls].filter(Boolean).join(' ')}
+    class={['photo', photo.wide && 'is-wide', cls].filter(Boolean).join(' ')}
     src={u(`${photo.dir}800.webp`)}
     srcset={srcset}
     sizes={sizes}

@@ -507,8 +507,10 @@ ul, ol { margin: 0; padding: 0; }
 .pcard-state .soon { color: var(--primary); font-weight: 560; }
 .pcard-art { display: grid; place-items: center; height: 180px; margin: 8px 0 14px; }
 .pcard-art .art { width: 86%; height: auto; max-height: 150px; object-fit: contain; }
-/* Фото на белом фоне (холст 4:3 с полями) — занимает всю высоту блока */
+/* Фото на белом фоне (холст 4:3 с полями): строго в высоту блока; широкий товар кадрируем по белым полям */
+.pcard-art.has-photo { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .pcard-art .photo { width: 100%; height: 100%; object-fit: contain; }
+.pcard-art .photo.is-wide { object-fit: cover; }
 .pcard h3 { font-size: 21px; line-height: 1.18; letter-spacing: -0.02em; }
 .pcard h3 a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
 .pcard .pn { margin-top: 6px; font-size: 13px; color: var(--ink-3); }
@@ -569,13 +571,17 @@ ul, ol { margin: 0; padding: 0; }
 .gallery { position: sticky; top: 92px; background: var(--surface); border-radius: var(--radius-xl); border: 1px solid var(--line); padding: 20px; }
 .gallery-main { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); background: linear-gradient(180deg, var(--surface-2), #fff); overflow: hidden; }
 .gallery-main .art { width: 92%; height: auto; transform: perspective(1300px) rotateY(-20deg) rotateX(5deg); filter: drop-shadow(0 34px 30px rgba(16, 24, 40, 0.24)); }
-.gallery-main.has-photo { background: #fff; }
-.gallery-main .photo { width: 100%; height: 100%; object-fit: contain; }
+/* Белый холст фото сливается с фоном сцены (multiply), как у иллюстраций */
+.gallery-main.has-photo { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.gallery-main.has-photo.is-wide { aspect-ratio: 16 / 9; }
+.gallery-main .photo { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.gallery-main .photo.is-wide { object-fit: cover; }
+.gallery .badges-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 .gallery-main .badges { position: absolute; left: 16px; top: 16px; display: flex; gap: 6px; flex-wrap: wrap; }
 .gallery-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
 .gallery-thumbs button { aspect-ratio: 4 / 3; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); display: grid; place-items: center; padding: 8px; }
 .gallery-thumbs button[aria-pressed='true'] { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-100); }
-.gallery-note { margin-top: 12px; font-size: 13px; color: var(--ink-4); text-align: center; }
+.gallery-note { margin-top: 12px; font-size: 13px; color: var(--ink-3); text-align: center; }
 .gallery-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .pinfo { background: var(--surface); border-radius: var(--radius-xl); border: 1px solid var(--line); padding: clamp(22px, 2.6vw, 36px); }
 .pinfo h1 { font-size: clamp(28px, 3vw, 42px); letter-spacing: -0.03em; }
@@ -608,6 +614,7 @@ ul, ol { margin: 0; padding: 0; }
 .trust .icon { color: var(--primary); margin-top: 1px; }
 .trust b { display: block; color: var(--ink); font-size: 14.5px; }
 @media (max-width: 1000px) { .product { grid-template-columns: 1fr; } .gallery { position: static; } }
+@media (max-width: 640px) { .gallery { padding: 12px; } }
 @media (max-width: 520px) { .pbuy-actions, .trust { grid-template-columns: 1fr; } }
 
 .ptabs { position: sticky; top: 84px; z-index: 5; display: flex; gap: 4px; overflow-x: auto; background: var(--surface); border-radius: var(--radius-lg); border: 1px solid var(--line); padding: 6px; margin-top: 16px; scrollbar-width: none; }

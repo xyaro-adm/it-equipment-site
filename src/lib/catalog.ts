@@ -48,6 +48,10 @@ export interface Photo {
   /** Путь к папке без базового префикса: /photos/<slug>/ */
   dir: string;
   sizes: number[];
+  /** Доля высоты холста, занятая товаром. */
+  h?: number;
+  /** Широкий товар (занимает до 70% высоты холста): на сайте кадрируем по белым полям. */
+  wide?: boolean;
   /** Страница производителя, откуда взято фото. */
   page?: string;
   license?: string;
@@ -100,7 +104,7 @@ function enrich(p: Product): CatalogItem | null {
     displayTitle: p.title || p.model,
     artKind: artFor(p, sec),
     brandSlug: brandByName(p.brand)?.slug,
-    ...(photos[p.slug] ? { photo: { dir: `/photos/${p.slug}/`, ...photos[p.slug] } } : {}),
+    ...(photos[p.slug] ? { photo: { dir: `/photos/${p.slug}/`, ...photos[p.slug], wide: (photos[p.slug].h ?? 1) <= 0.7 } } : {}),
   };
 }
 
@@ -155,7 +159,7 @@ export interface CardRecord {
   pn?: string;
   se?: string; // серия
   a: string; // вид иллюстрации
-  ph?: 1; // есть фото: /photos/<slug>/{400,800}.webp
+  ph?: 1 | 2; // есть фото: /photos/<slug>/{400,800}.webp; 2 — широкий товар
   g?: string[]; // бейджи
   sp?: [string, string][]; // характеристики в карточке
   cf?: 1; // есть конфигуратор
@@ -175,7 +179,7 @@ export function cardRecord(p: CatalogItem): CardRecord {
     ...(p.pn ? { pn: p.pn } : {}),
     ...(p.series ? { se: p.series } : {}),
     a: p.artKind,
-    ...(p.photo ? { ph: 1 as const } : {}),
+    ...(p.photo ? { ph: p.photo.wide ? (2 as const) : (1 as const) } : {}),
     ...(p.tags?.length ? { g: p.tags } : {}),
     ...(specs.length ? { sp: specs } : {}),
     ...(p.configurator ? { cf: 1 as const } : {}),

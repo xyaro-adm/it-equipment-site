@@ -25,7 +25,8 @@ const ROOT = new URL('../../', import.meta.url);
 const CACHE = new URL('.photos-cache/', ROOT);
 const OUT = new URL('public/photos/', ROOT);
 const BEFORE = new URL('public/photos/_pilot/before/', ROOT);
-const W = 1600, H = 1200, PAD = 0.07;
+// Поля холста: по бокам 7%, сверху и снизу 10% — чтобы бейдж в галерее не ложился на высокий товар.
+const W = 1600, H = 1200, PADX = 0.07, PADY = 0.1;
 const SIZES = [400, 800, 1600];
 
 const slugs = JSON.parse(readFileSync(process.argv[2], 'utf8'));
@@ -134,12 +135,19 @@ for (const st of items) {
     st.mask = m.fill;
     if (!m.ok) { st.reject = { by: 'auto', why: 'фон не отделился от товара' }; continue; }
   }
+  // Едва заметную тень и остатки фона (непрозрачность ниже 12%) убираем: обрезанная по рамке,
+  // она выглядит на белом как серый прямоугольник.
+  if (st.bg !== 'white') {
+    const { data, info } = await sharp(srcBuf).rotate().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    for (let i = 3; i < data.length; i += 4) if (data[i] < 31) data[i] = 0;
+    srcBuf = await sharp(data, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
+  }
   let flat = await sharp(srcBuf).rotate().flatten({ background: '#ffffff' }).png().toBuffer();
   if (st.bg === 'white') flat = await whiten(flat);
   const trimmed = await sharp(flat).trim({ background: '#ffffff', threshold: 14 }).toBuffer({ resolveWithObject: true }).catch(() => sharp(flat).toBuffer({ resolveWithObject: true }));
   const { width: tw, height: th } = trimmed.info;
   if (Math.max(tw / th, th / tw) > 12) { st.reject = { by: 'auto', why: 'узкая полоса — в карточке не читается' }; continue; }
-  const innerW = Math.round(W * (1 - 2 * PAD)), innerH = Math.round(H * (1 - 2 * PAD));
+  const innerW = Math.round(W * (1 - 2 * PADX)), innerH = Math.round(H * (1 - 2 * PADY));
   const scale = Math.min(innerW / tw, innerH / th);
   // Не растягиваем мелкие фото больше чем в 1,6 раза: размер 1600 тогда не делаем.
   const sizes = scale > 1.6 ? SIZES.filter((s) => s <= 800) : SIZES;
@@ -163,6 +171,8 @@ for (const st of items) {
   manifest[st.slug] = {
     sizes,
     bg: st.bg,
+    // доля высоты холста, занятая товаром: широкие (до 0,7) на сайте можно кадрировать по белым полям
+    h: +(ph / H).toFixed(2),
     page: st.finalUrl || st.page,
     ...(st.license ? { license: st.license, author: st.author, filePage: st.filePage } : {}),
   };

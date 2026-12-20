@@ -5,6 +5,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.33,
   "page": "https://www.dell.com/en-us/shop/cty/pdp/spd/poweredge-r760/pe_r760_tm_vi_vp_sb"
  },
  "hpe-proliant-dl380-gen11": {
@@ -14,6 +15,7 @@
    1600
   ],
   "bg": "transparent",
+  "h": 0.34,
   "page": "https://buy.hpe.com/us/en/compute/rack-servers/proliant-dl300-servers/hpe-proliant-dl380-gen11/p/1014696069"
  },
  "lenovo-thinksystem-sr650-v3": {
@@ -23,6 +25,7 @@
    1600
   ],
   "bg": "removed",
+  "h": 0.28,
   "page": "https://lenovopress.lenovo.com/lp1601-thinksystem-sr650-v3-server"
  },
  "qct-quantagrid-d53x-1u": {
@@ -31,6 +34,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.4,
   "page": "https://www.qct.io/en-US/product/index/Server/rackmount-server/1U-Rackmount-Server/QuantaGrid-D53X-1U"
  },
  "xfusion-fusionserver-2258h-v7": {
@@ -39,6 +43,7 @@
    800
   ],
   "bg": "removed",
+  "h": 0.46,
   "page": "https://www.xfusion.com/en/product/rack-server/fusionserver-2258h-v7"
  },
  "ibm-power-s1022": {
@@ -48,6 +53,7 @@
    1600
   ],
   "bg": "removed",
+  "h": 0.17,
   "page": "https://www.ibm.com/products/power-s1022"
  },
  "kaytus-kr1280v3": {
@@ -57,6 +63,7 @@
    1600
   ],
   "bg": "transparent",
+  "h": 0.27,
   "page": "https://www.kaytus.com/product/server/23466.html"
  },
  "asus-rs700-e10-rs4u": {
@@ -65,6 +72,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.44,
   "page": "https://servers.asus.com/products/servers/rack-servers/RS700-E10-RS4U"
  },
  "asus-q670ei-im-a": {
@@ -74,6 +82,7 @@
    1600
   ],
   "bg": "transparent",
+  "h": 0.8,
   "page": "https://www.asus.com/networking-iot-servers/aiot-industrial-solutions/industrial-motherboards/q670ei-im-a/"
  },
  "amd-instinct-mi250": {
@@ -83,6 +92,7 @@
    1600
   ],
   "bg": "white",
+  "h": 0.78,
   "page": "https://www.amd.com/en/products/accelerators/instinct/mi200/mi250.html"
  },
  "qct-quantagrid-d74f-7u": {
@@ -91,6 +101,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.73,
   "page": "https://www.qct.io/en-US/product/index/Server/rackmount-server/GPGPU-Xeon-Phi/QuantaGrid-D74F-7U"
  },
  "xfusion-fusionserver-g8600-v7": {
@@ -99,6 +110,7 @@
    800
   ],
   "bg": "removed",
+  "h": 0.8,
   "page": "https://www.xfusion.com/en/product/heterogeneous-server/fusionserver-g8600-v7"
  },
  "asus-esc4000a-e11": {
@@ -107,6 +119,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.7,
   "page": "https://servers.asus.com/products/servers/gpu-servers/ESC4000A-E11"
  },
  "nvidia-vera-rubin-nvl72": {
@@ -115,6 +128,7 @@
    800
   ],
   "bg": "removed",
+  "h": 0.8,
   "page": "https://www.nvidia.com/en-us/data-center/vera-rubin-nvl72/"
  },
  "hpe-32gb-1x32gb-dual-rank-x8-ddr5-5600-registered-smart-memory-kit": {
@@ -123,6 +137,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.8,
   "page": "https://buy.hpe.com/us/en/options/enterprise-memory-options/server-memory/hpe-32gb-1x32gb-dual-rank-x8-ddr5-5600-cas-46-45-45-ec8-registered-smart-memory-kit/p/p64706-b21"
  },
  "nvidia-grace-cpu-superchip": {
@@ -131,6 +146,7 @@
    800
   ],
   "bg": "removed",
+  "h": 0.77,
   "page": "https://www.nvidia.com/en-us/data-center/grace-cpu-superchip/"
  },
  "qct-quantavault-jb4603": {
@@ -140,6 +156,7 @@
    1600
   ],
   "bg": "transparent",
+  "h": 0.8,
   "page": "https://www.qct.io/en-US/product/index/Storage/JBOD/4U-JBOD/QuantaVault-JB4603"
  },
  "hpe-cray-supercomputing-storage-systems-k3000": {
@@ -148,6 +165,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.8,
   "page": "https://buy.hpe.com/us/en/compute/cray-systems/cray-supercomputer/hpe-cray-supercomputing-storage-systems-k3000/p/1014903971"
  },
  "asus-vs320d-rs12u": {
@@ -156,6 +174,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.6,
   "page": "https://servers.asus.com/products/storage/unified-storage/VS320D-RS12U"
  },
  "dell-powerscale-f710": {
@@ -165,6 +184,7 @@
    1600
   ],
   "bg": "transparent",
+  "h": 0.26,
   "page": "https://www.dell.com/en-us/shop/powerscale-family/sf/powerscale"
  },
  "inspur-ns8500g2-3-84-tb": {
@@ -173,6 +193,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.8,
   "page": "https://en.ieisystem.com/product/storage/8315.html"
  },
  "sandisk-dc-sn861-1-6tb-u-2": {
@@ -182,6 +203,7 @@
    1600
   ],
   "bg": "transparent",
+  "h": 0.8,
   "page": "https://www.sandisk.com/products/ssd/enterprise-ssd/sandisk-dc-sn861-ssd?sku=0TS2516"
  },
  "western-digital-ultrastar-dc-hc555-14tb-sata": {
@@ -191,6 +213,7 @@
    1600
   ],
   "bg": "transparent",
+  "h": 0.8,
   "page": "https://www.westerndigital.com/products/internal-drives/data-center-drives/ultrastar-data-center-hc555-hdd?sku=0B47741"
  },
  "asus-vs320d-rs12": {
@@ -199,6 +222,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.6,
   "page": "https://servers.asus.com/products/storage/block-storage/VS320D-RS12"
  },
  "solidigm-d3-s4620-960-gb-sata-2-5": {
@@ -207,6 +231,7 @@
    800
   ],
   "bg": "removed",
+  "h": 0.8,
   "page": "https://www.solidigm.com/products/data-center/d3/s4620.html"
  },
  "dell-connectrix-ed-dcx8-4b": {
@@ -216,6 +241,7 @@
    1600
   ],
   "bg": "removed",
+  "h": 0.8,
   "page": "https://www.dell.com/en-us/shop/connectrix/sf/connectrix-san"
  },
  "qct-quantamesh-ta064-ixm": {
@@ -224,6 +250,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.21,
   "page": "https://www.qct.io/en-US/product/index/Switch/Bare-Metal-Switch/Spine-Switch/QuantaMesh_BMS_TA064-IXM"
  },
  "asus-oei-10g-x710-2t": {
@@ -232,6 +259,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.8,
   "page": "https://servers.asus.com/products/servers/server-accessories/OEI-10G-X710-2T"
  },
  "lenovo-thinksmart-bar-180": {
@@ -240,6 +268,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.14,
   "page": "https://www.lenovo.com/us/en/p/smart-devices/smart-office/thinksmart/lenovo-thinksmart-bar-180/12ue0000us"
  },
  "ibm-storage-networking-san256b-8": {
@@ -249,6 +278,7 @@
    1600
   ],
   "bg": "white",
+  "h": 0.6,
   "page": "https://www.ibm.com/products/san-btype-directors"
  },
  "hpe-aruba-networking-cx-6300m-48-port-hpe-smart-rate-1-2-5-5gbe-class-8-poe-2-port-50g-2-p": {
@@ -257,6 +287,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.22,
   "page": "https://buy.hpe.com/us/en/networking/switches/fixed-port-l3-managed-ethernet-switches/hpe-networking-cx6300m-48p-smart-rate-1g-2-5g-5g-class8-poe-2p-50g-2p-25g-switch/p/r8s90a"
  },
  "juniper-acx7020": {
@@ -265,6 +296,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.14,
   "page": "https://buy.hpe.com/us/en/networking/juniper-solutions/juniper-routing-solutions/juniper-acx7020-cloud-metro-router/p/1014920769"
  },
  "qct-quantamesh-t4048-ix8d": {
@@ -273,6 +305,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.1,
   "page": "https://www.qct.io/en-US/product/index/Switch/SONiC-Switch/T4000_Series/QuantaMesh-T4048-IX8D_Enterprise_SONiC_by_QCT1"
  },
  "asus-pei-10g-x710-2t": {
@@ -281,6 +314,7 @@
    800
   ],
   "bg": "transparent",
+  "h": 0.73,
   "page": "https://servers.asus.com/products/servers/server-accessories/PEI-10G-X710-2T"
  },
  "lenovo-thinksystem-nvidia-bluefield-4-b4240-qsfp112-adapter": {
@@ -290,6 +324,7 @@
    1600
   ],
   "bg": "white",
+  "h": 0.8,
   "page": "https://lenovopress.lenovo.com/lp2593-thinksystem-nvidia-bluefield-4-b4240-qsfp112-adapter"
  },
  "sandisk-inand-at-eu752-ufs-4-1-automotive": {
@@ -299,6 +334,7 @@
    1600
   ],
   "bg": "transparent",
+  "h": 0.8,
   "page": "https://www.sandisk.com/products/embedded-flash/automotive-inand-ufs-drives?sku=SDINDDH6-128G-XA2"
  },
  "asus-tinker-board-3n": {
@@ -308,6 +344,7 @@
    1600
   ],
   "bg": "transparent",
+  "h": 0.8,
   "page": "https://www.asus.com/networking-iot-servers/aiot-industrial-solutions/tinker-board-series/tinker-board-3n/"
  },
  "amd-versal-ai-edge-xa-series": {
@@ -316,6 +353,7 @@
    800
   ],
   "bg": "removed",
+  "h": 0.8,
   "page": "https://www.amd.com/en/products/adaptive-socs-and-fpgas/versal/ai-edge-xa-series.html"
  }
 }

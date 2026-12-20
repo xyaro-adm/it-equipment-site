@@ -25,7 +25,7 @@
    "host": "buy.hpe.com",
    "stage": "ok",
    "bg": "transparent",
-   "kb": 51
+   "kb": 53
   },
   {
    "slug": "lenovo-thinksystem-sr650-v3",
@@ -383,7 +383,7 @@
    "host": "www.asus.com",
    "stage": "ok",
    "bg": "transparent",
-   "kb": 296
+   "kb": 260
   },
   {
    "slug": "lenovo-thinkbook-14-gen-3-intel",
@@ -532,7 +532,7 @@
    "host": "www.xfusion.com",
    "stage": "ok",
    "bg": "removed",
-   "kb": 82
+   "kb": 72
   },
   {
    "slug": "asus-esc4000a-e11",
@@ -542,7 +542,7 @@
    "host": "servers.asus.com",
    "stage": "ok",
    "bg": "transparent",
-   "kb": 28
+   "kb": 29
   },
   {
    "slug": "lenovo-thinksystem-nvidia-h200-nvl-141gb-pcie-gen5-passive-gpu",
@@ -560,7 +560,7 @@
    "host": "www.nvidia.com",
    "stage": "ok",
    "bg": "removed",
-   "kb": 17
+   "kb": 15
   },
   {
    "slug": "supermicro-superserver-sys-740gp-tnrbt",
@@ -688,7 +688,7 @@
    "host": "buy.hpe.com",
    "stage": "ok",
    "bg": "transparent",
-   "kb": 38
+   "kb": 35
   },
   {
    "slug": "micron-128gb-ddr5-6400-rdimm-2rx4-32gb-1",
@@ -806,7 +806,7 @@
    "host": "www.qct.io",
    "stage": "ok",
    "bg": "transparent",
-   "kb": 213
+   "kb": 189
   },
   {
    "slug": "gigabyte-ai-top-100e-ssd-2tb",
@@ -893,7 +893,7 @@
    "host": "en.ieisystem.com",
    "stage": "ok",
    "bg": "transparent",
-   "kb": 29
+   "kb": 27
   },
   {
    "slug": "pure-storage-flasharray-e",
@@ -960,7 +960,7 @@
    "host": "www.sandisk.com",
    "stage": "ok",
    "bg": "transparent",
-   "kb": 44
+   "kb": 41
   },
   {
    "slug": "ibm-flashsystem-7300",
@@ -977,7 +977,7 @@
    "host": "www.westerndigital.com",
    "stage": "ok",
    "bg": "transparent",
-   "kb": 42
+   "kb": 39
   },
   {
    "slug": "huawei-oceanstor-dorado-2000",
@@ -1077,7 +1077,7 @@
    "host": "www.dell.com",
    "stage": "ok",
    "bg": "removed",
-   "kb": 280
+   "kb": 250
   },
   {
    "slug": "fujitsu-plan-ep-mcx631102an-adat-2x25gb-sfp28",
@@ -1105,7 +1105,7 @@
    "host": "servers.asus.com",
    "stage": "ok",
    "bg": "transparent",
-   "kb": 53
+   "kb": 49
   },
   {
    "slug": "huawei-airengine-5761r-11e",
@@ -1289,7 +1289,7 @@
    "host": "lenovopress.lenovo.com",
    "stage": "ok",
    "bg": "white",
-   "kb": 40
+   "kb": 37
   },
   {
    "slug": "ibm-32-gb-fc-sfp-plus-shortwave-transceiver-flashsystem",
@@ -1543,7 +1543,7 @@
    "host": "www.sandisk.com",
    "stage": "ok",
    "bg": "transparent",
-   "kb": 57
+   "kb": 53
   },
   {
    "slug": "asus-tinker-board-3n",
@@ -1553,7 +1553,7 @@
    "host": "www.asus.com",
    "stage": "ok",
    "bg": "transparent",
-   "kb": 215
+   "kb": 191
   },
   {
    "slug": "micron-g9-276l-3d-nand-tlc",
@@ -1600,7 +1600,7 @@
    "host": "www.amd.com",
    "stage": "ok",
    "bg": "removed",
-   "kb": 41
+   "kb": 39
   },
   {
    "slug": "dell-powercool-enclosed-rear-door-heat-exchanger-erdhx",

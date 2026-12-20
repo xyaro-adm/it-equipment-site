@@ -55,13 +55,21 @@ const addData = { slug: p.slug, title: p.displayTitle, pn: p.pn ?? '', url: p.ur
 
     <div class="product">
       <div class="gallery">
-        <div class={p.photo ? 'gallery-main has-photo' : 'gallery-main'}>
-          <div class="badges">
+        {p.photo && (
+          <div class="badges badges-row">
             {p.tags?.map((tag) => <span class="badge badge-dark">{tag}</span>)}
             <span class="badge badge-success"><span class="dot"></span>Под заказ</span>
           </div>
+        )}
+        <div class={['gallery-main', p.photo && 'has-photo', p.photo?.wide && 'is-wide'].filter(Boolean).join(' ')}>
+          {!p.photo && (
+            <div class="badges">
+              {p.tags?.map((tag) => <span class="badge badge-dark">{tag}</span>)}
+              <span class="badge badge-success"><span class="dot"></span>Под заказ</span>
+            </div>
+          )}
           {p.photo ? (
-            <ProductArt kind={p.artKind} photo={p.photo} label={p.displayTitle} sizes="(max-width: 1000px) 92vw, 560px" eager />
+            <ProductArt kind={p.artKind} photo={p.photo} label={p.displayTitle} sizes="(max-width: 1000px) 92vw, 640px" eager />
           ) : (
             <ProductArt kind={p.artKind} label={`Иллюстрация: ${p.displayTitle}`} eager />
           )}
@@ -69,9 +77,9 @@ const addData = { slug: p.slug, title: p.displayTitle, pn: p.pn ?? '', url: p.ur
         {p.photo ? (
           <p class="gallery-note">
             {p.photo.license
-              ? <>Фото: {p.photo.author}, <a href={p.photo.filePage} rel="nofollow noopener" target="_blank">{p.photo.license}</a>.</>
-              : <>Фото производителя{p.photo.page && <> (<a href={p.photo.page} rel="nofollow noopener" target="_blank">источник</a>)</>}.</>}
-            Маркировка и комплектация поставки могут отличаться — реальный экземпляр покажем в фотоотчёте входного контроля.
+              ? <>Фото: {p.photo.author}, <a href={p.photo.filePage} rel="nofollow noopener" target="_blank">{p.photo.license}</a>. </>
+              : <>Фото производителя, маркировка может отличаться. </>}
+            Реальный экземпляр — в фотоотчёте входного контроля.
           </p>
         ) : (
           <p class="gallery-note">Иллюстрация. Фото конкретного экземпляра — в фотоотчёте входного контроля.</p>
