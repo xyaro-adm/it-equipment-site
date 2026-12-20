@@ -1,0 +1,15 @@
+{
+ "_": "Ручная проверка пилота. reject — фото не подходит (причина), pick — взять другого кандидата со страницы производителя (номер в списке кандидатов).",
+ "reject": {
+  "wiwynn-ep100": "схема, а не фото",
+  "lenovo-thinkagile-hx645-v3": "схема с выносками",
+  "xfusion-fusionxtation-x3-8000-gen2": "рекламный слайд с текстом",
+  "pure-storage-genai-pod": "абстрактная картинка, не оборудование",
+  "nvidia-drive-agx-thor-soc": "автомобиль вместо чипа"
+ },
+ "pick": {
+  "qct-quantagrid-d53x-1u": 4,
+  "ibm-storage-networking-san256b-8": 1,
+  "nvidia-vera-rubin-nvl72": 2
+ }
+}

@@ -18,7 +18,7 @@ const life = lifecycle(p.status);
       {life === 'eol' ? <span class="eol">Снят с произв.</span> : life === 'soon' ? <span class="soon">Анонсирован</span> : <span class="ok">Под заказ</span>}
     </div>
   </div>
-  <div class="pcard-art"><ProductArt kind={p.artKind} /></div>
+  <div class={p.photo ? 'pcard-art has-photo' : 'pcard-art'}><ProductArt kind={p.artKind} photo={p.photo} label={p.photo ? p.displayTitle : ''} sizes="(max-width: 640px) 88vw, 300px" /></div>
   <h3><a href={u(p.url)}>{p.displayTitle}</a></h3>
   {p.pn ? <div class="pn mono">PN {p.pn}</div> : p.series && <div class="pn">{p.brand} · {p.series}</div>}
   {specs.length > 0 && (

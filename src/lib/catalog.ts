@@ -1,4 +1,5 @@
 import baseProducts from '../data/products.json';
+import photoManifest from '../data/photos.json';
 import { sections, sectionByCsv, subByName, type Section, type Sub } from '../data/taxonomy';
 import { brandByName } from '../data/brands';
 
@@ -42,6 +43,19 @@ export interface Product {
   configurator?: CfgOption[];
 }
 
+/** Фото товара, обработанное scripts/photos/process.mjs: белый фон, холст 4:3, WebP 400/800/1600. */
+export interface Photo {
+  /** Путь к папке без базового префикса: /photos/<slug>/ */
+  dir: string;
+  sizes: number[];
+  /** Страница производителя, откуда взято фото. */
+  page?: string;
+  license?: string;
+  author?: string;
+  filePage?: string;
+}
+const photos = photoManifest as Record<string, Omit<Photo, 'dir'>>;
+
 export interface CatalogItem extends Product {
   sec: Section;
   sub?: Sub;
@@ -49,6 +63,7 @@ export interface CatalogItem extends Product {
   displayTitle: string;
   artKind: string;
   brandSlug?: string;
+  photo?: Photo;
 }
 
 // Сгенерированный из CSV каталог (npm run import:catalog) подхватывается, если файл есть.
@@ -85,6 +100,7 @@ function enrich(p: Product): CatalogItem | null {
     displayTitle: p.title || p.model,
     artKind: artFor(p, sec),
     brandSlug: brandByName(p.brand)?.slug,
+    ...(photos[p.slug] ? { photo: { dir: `/photos/${p.slug}/`, ...photos[p.slug] } } : {}),
   };
 }
 
@@ -139,6 +155,7 @@ export interface CardRecord {
   pn?: string;
   se?: string; // серия
   a: string; // вид иллюстрации
+  ph?: 1; // есть фото: /photos/<slug>/{400,800}.webp
   g?: string[]; // бейджи
   sp?: [string, string][]; // характеристики в карточке
   cf?: 1; // есть конфигуратор
@@ -158,6 +175,7 @@ export function cardRecord(p: CatalogItem): CardRecord {
     ...(p.pn ? { pn: p.pn } : {}),
     ...(p.series ? { se: p.series } : {}),
     a: p.artKind,
+    ...(p.photo ? { ph: 1 as const } : {}),
     ...(p.tags?.length ? { g: p.tags } : {}),
     ...(specs.length ? { sp: specs } : {}),
     ...(p.configurator ? { cf: 1 as const } : {}),

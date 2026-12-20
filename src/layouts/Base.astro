@@ -16,8 +16,10 @@ interface Props {
   crumbs?: [string, string][];
   jsonLd?: Record<string, unknown>[];
   noindex?: boolean;
+  /** Абсолютный адрес картинки для превью ссылки (og:image). */
+  image?: string;
 }
-const { title, description = site.description, crumbs = [], jsonLd = [], noindex = false } = Astro.props;
+const { title, description = site.description, crumbs = [], jsonLd = [], noindex = false, image } = Astro.props;
 const fullTitle = title === site.brand ? `${site.brand} — ${site.brandTagline}` : `${title} — ${site.seo.titleSuffix}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).toString();
 const robots = site.seo.noindex || noindex ? 'noindex, nofollow' : 'index, follow';
@@ -64,6 +66,7 @@ if (crumbs.length) {
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={image} />}
     {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
   </head>
   <body>

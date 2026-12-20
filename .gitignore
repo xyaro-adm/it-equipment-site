@@ -5,3 +5,4 @@ dist/
 *.log
 # Сгенерированный каталог (npm run import:catalog) — по желанию можно коммитить
 src/data/catalog.generated.json
+.photos-cache/

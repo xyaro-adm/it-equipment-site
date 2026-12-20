@@ -15,6 +15,7 @@ export default defineConfig({
   base,
   trailingSlash: isDev ? 'ignore' : 'always',
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  // Служебные страницы с noindex (поиск, пилот фото) в sitemap не попадают.
+  integrations: [sitemap({ filter: (page) => !/\/(search|photo-pilot)\/$/.test(page) })],
   devToolbar: { enabled: false },
 });

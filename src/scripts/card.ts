@@ -4,7 +4,7 @@
  */
 export type Rec = {
   t: string; u: string; b: string; s?: string; n?: string; c: number; y?: number | string; r?: 1;
-  pn?: string; se?: string; a: string; g?: string[]; sp?: [string, string][]; cf?: 1; st?: 'eol' | 'soon';
+  pn?: string; se?: string; a: string; ph?: 1; g?: string[]; sp?: [string, string][]; cf?: 1; st?: 'eol' | 'soon';
   _q?: string;
 };
 
@@ -25,9 +25,13 @@ export function cardHtml(d: Rec, base: string, artSizes: Record<string, [number,
     ? `<dl>${d.sp.map(([k, v]) => `<div>${k ? `<dt>${esc(k)}</dt>` : ''}<dd>${esc(v)}</dd></div>`).join('')}</dl>`
     : '';
   const state = d.st === 'eol' ? '<span class="eol">Снят с произв.</span>' : d.st === 'soon' ? '<span class="soon">Анонсирован</span>' : '<span class="ok">Под заказ</span>';
+  const dir = `${base}/photos/${d.u.split('/')[2]}/`;
+  const pic = d.ph
+    ? `<div class="pcard-art has-photo"><img class="photo" src="${esc(dir)}800.webp" srcset="${esc(dir)}400.webp 400w, ${esc(dir)}800.webp 800w" sizes="(max-width: 640px) 88vw, 300px" width="1600" height="1200" alt="${esc(d.t)}" loading="lazy" decoding="async" /></div>`
+    : `<div class="pcard-art"><img class="art" src="${base}/art/${esc(d.a)}.svg" width="${w}" height="${h}" alt="" loading="lazy" decoding="async" /></div>`;
   return `<article class="pcard" data-product-card>
   <div class="pcard-top"><div>${badges}</div><div class="pcard-state">Новое${d.r ? ' / восст.' : ''}<br />${state}</div></div>
-  <div class="pcard-art"><img class="art" src="${base}/art/${esc(d.a)}.svg" width="${w}" height="${h}" alt="" loading="lazy" decoding="async" /></div>
+  ${pic}
   <h3><a href="${esc(base + d.u)}">${esc(d.t)}</a></h3>
   ${sub}${specs}
   <div class="pcard-grow"></div>

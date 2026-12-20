@@ -1,0 +1,1613 @@
+{
+ "catalog": {
+  "vendor": 4634,
+  "third-party": 938,
+  "none": 2511,
+  "software": 320,
+  "wiki": 384
+ },
+ "items": [
+  {
+   "slug": "dell-poweredge-r760",
+   "section": "1. Серверы",
+   "brand": "Dell",
+   "source": "vendor",
+   "host": "www.dell.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 26
+  },
+  {
+   "slug": "hpe-proliant-dl380-gen11",
+   "section": "1. Серверы",
+   "brand": "HPE",
+   "source": "vendor",
+   "host": "buy.hpe.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 51
+  },
+  {
+   "slug": "lenovo-thinksystem-sr650-v3",
+   "section": "1. Серверы",
+   "brand": "Lenovo",
+   "source": "vendor",
+   "host": "lenovopress.lenovo.com",
+   "stage": "ok",
+   "bg": "removed",
+   "kb": 56
+  },
+  {
+   "slug": "gigabyte-r183-z90",
+   "section": "1. Серверы",
+   "brand": "Gigabyte",
+   "source": "third-party",
+   "host": "happyware.com",
+   "stage": "third-party-source"
+  },
+  {
+   "slug": "cisco-ucs-x210c-m7-compute-node",
+   "section": "1. Серверы",
+   "brand": "Cisco",
+   "source": "third-party",
+   "host": "icd3s.com",
+   "stage": "third-party-source"
+  },
+  {
+   "slug": "hitachi-vantara-hitachi-advanced-server-ha825-g3",
+   "section": "1. Серверы",
+   "brand": "Hitachi Vantara",
+   "source": "vendor",
+   "host": "www.hitachivantara.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "oracle-exadata-storage-server-x10m-extended-xt",
+   "section": "1. Серверы",
+   "brand": "Oracle",
+   "source": "vendor",
+   "host": "docs.oracle.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "inspur-nf5280a7",
+   "section": "1. Серверы",
+   "brand": "Inspur",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "fujitsu-primergy-cx2560-m7",
+   "section": "1. Серверы",
+   "brand": "Fujitsu",
+   "source": "vendor",
+   "host": "www.fsastech.com",
+   "stage": "blocked"
+  },
+  {
+   "slug": "qct-quantagrid-d53x-1u",
+   "section": "1. Серверы",
+   "brand": "QCT",
+   "source": "vendor",
+   "host": "www.qct.io",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 11
+  },
+  {
+   "slug": "hpe-proliant-dl345-gen10-plus",
+   "section": "1. Серверы",
+   "brand": "HPE",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "supermicro-superstorage-ssg-540p-e1ctr45h",
+   "section": "1. Серверы",
+   "brand": "Supermicro",
+   "source": "third-party",
+   "host": "happyware.com",
+   "stage": "third-party-source"
+  },
+  {
+   "slug": "wiwynn-ep100",
+   "section": "1. Серверы",
+   "brand": "Wiwynn",
+   "source": "vendor",
+   "host": "www.wiwynn.com",
+   "stage": "reject-review",
+   "why": "схема, а не фото"
+  },
+  {
+   "slug": "huawei-fusioncube-a3000-training-inference-hyper-converged-appliance",
+   "section": "1. Серверы",
+   "brand": "Huawei",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "arista-cloudvision-appliance-cva",
+   "section": "1. Серверы",
+   "brand": "Arista",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "dell-vxrail-e665",
+   "section": "1. Серверы",
+   "brand": "Dell",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "xfusion-fusionserver-2258h-v7",
+   "section": "1. Серверы",
+   "brand": "xFusion",
+   "source": "vendor",
+   "host": "www.xfusion.com",
+   "stage": "ok",
+   "bg": "removed",
+   "kb": 31
+  },
+  {
+   "slug": "western-digital-ultrastar-edge",
+   "section": "1. Серверы",
+   "brand": "Western Digital",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "lenovo-thinkagile-hx645-v3",
+   "section": "1. Серверы",
+   "brand": "Lenovo",
+   "source": "vendor",
+   "host": "lenovopress.lenovo.com",
+   "stage": "reject-review",
+   "why": "схема с выносками"
+  },
+  {
+   "slug": "ibm-power-s1022",
+   "section": "1. Серверы",
+   "brand": "IBM",
+   "source": "vendor",
+   "host": "www.ibm.com",
+   "stage": "ok",
+   "bg": "removed",
+   "kb": 81
+  },
+  {
+   "slug": "kaytus-kr1280v3",
+   "section": "1. Серверы",
+   "brand": "KAYTUS",
+   "source": "vendor",
+   "host": "www.kaytus.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 40
+  },
+  {
+   "slug": "asus-rs700-e10-rs4u",
+   "section": "1. Серверы",
+   "brand": "ASUS",
+   "source": "vendor",
+   "host": "servers.asus.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 12
+  },
+  {
+   "slug": "gigabyte-e283-z91",
+   "section": "1. Серверы",
+   "brand": "Gigabyte",
+   "source": "third-party",
+   "host": "www.broadberry.eu",
+   "stage": "third-party-source"
+  },
+  {
+   "slug": "cisco-compute-hyperconverged-hcixnx210c-m8-all-nvme-compute-node",
+   "section": "1. Серверы",
+   "brand": "Cisco",
+   "source": "vendor",
+   "host": "www.cisco.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "hitachi-vantara-hitachi-advanced-server-ha805-g3",
+   "section": "1. Серверы",
+   "brand": "Hitachi Vantara",
+   "source": "vendor",
+   "host": "www.hitachivantara.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "oracle-exadata-storage-expansion-rack-x10m",
+   "section": "1. Серверы",
+   "brand": "Oracle",
+   "source": "vendor",
+   "host": "docs.oracle.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "inspur-nf5466g7",
+   "section": "1. Серверы",
+   "brand": "Inspur",
+   "source": "vendor",
+   "host": "en.ieisystem.com",
+   "stage": "image-error",
+   "why": "404 application/json;charset"
+  },
+  {
+   "slug": "oracle-exadata-system-software",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Oracle",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "arista-cloudvision-agni-arista-guardian-for-network-identity-podpiska",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Arista",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "hitachi-vantara-hitachi-everflex",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Hitachi Vantara",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "nvidia-dgx-cloud-lepton",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "NVIDIA",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "pure-storage-evergreen-one-for-ai",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Pure Storage",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "altera-questa-altera-fpga-edition-litsenziya-simulyatora",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Altera",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "amd-vivado-design-suite-core",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "AMD",
+   "source": "software",
+   "host": "www.amd.com",
+   "stage": "software"
+  },
+  {
+   "slug": "intel-nuc-11-pro-tiger-canyon",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Intel",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "xfusion-fusionxtation-x3-8000-gen2",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "xFusion",
+   "source": "vendor",
+   "host": "www.xfusion.com",
+   "stage": "reject-review",
+   "why": "рекламный слайд с текстом"
+  },
+  {
+   "slug": "ibm-z-os-3-2",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "IBM",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "dell-24-monitor-s2425hs",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Dell",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "gigabyte-w773-h5d",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Gigabyte",
+   "source": "third-party",
+   "host": "www.avadirect.com",
+   "stage": "third-party-source"
+  },
+  {
+   "slug": "juniper-junos-flex-premium",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Juniper",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "kaytus-motusai-platforma-ai-devops",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "KAYTUS",
+   "source": "software",
+   "host": "www.businesswire.com",
+   "stage": "software"
+  },
+  {
+   "slug": "supermicro-superworkstation-sys-532aw-tc",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Supermicro",
+   "source": "third-party",
+   "host": "www.avadirect.com",
+   "stage": "third-party-source"
+  },
+  {
+   "slug": "huawei-matebook-b3-420",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Huawei",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "hpe-microsoft-windows-server-2025-datacenter-16-yader-rok-dlya-hpe",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "HPE",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "cisco-secure-access-essentials",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Cisco",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "broadcom-vmware-vsphere-essentials-plus-kit-vvep",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Broadcom",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "asus-q670ei-im-a",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "ASUS",
+   "source": "vendor",
+   "host": "www.asus.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 296
+  },
+  {
+   "slug": "lenovo-thinkbook-14-gen-3-intel",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Lenovo",
+   "source": "vendor",
+   "host": "psref.lenovo.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "fujitsu-esprimo-g6011",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Fujitsu",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "netapp-ai-data-engine-aide",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "NetApp",
+   "source": "software",
+   "host": "www.netapp.com",
+   "stage": "software"
+  },
+  {
+   "slug": "inspur-aistation-platforma-upravleniya-ai-resursami",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Inspur",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "oracle-linux-premier-support",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Oracle",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "arista-edge-threat-management-ng-firewall-podpiska",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Arista",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "hitachi-vantara-hitachi-vsp-360",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Hitachi Vantara",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "nvidia-ai-enterprise-podpiska-1-god-na-gpu",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "NVIDIA",
+   "source": "software",
+   "host": "docs.nvidia.com",
+   "stage": "software"
+  },
+  {
+   "slug": "pure-storage-pure-fusion",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Pure Storage",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "amd-vivado-design-suite-enterprise",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "AMD",
+   "source": "software",
+   "host": "www.amd.com",
+   "stage": "software"
+  },
+  {
+   "slug": "intel-nuc-13-pro-arena-canyon",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Intel",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "xfusion-fusionxtation-x3-8000",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "xFusion",
+   "source": "vendor",
+   "host": "www.xfusion.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "ibm-power-virtual-hmc-vhmc",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "IBM",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "dell-vostro-3890",
+   "section": "10. Рабочие станции и прочее",
+   "brand": "Dell",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "amd-instinct-mi250",
+   "section": "2. GPU-серверы и ускорители",
+   "brand": "AMD",
+   "source": "vendor",
+   "host": "www.amd.com",
+   "stage": "ok",
+   "bg": "white",
+   "kb": 117
+  },
+  {
+   "slug": "qct-quantagrid-d74f-7u",
+   "section": "2. GPU-серверы и ускорители",
+   "brand": "QCT",
+   "source": "vendor",
+   "host": "www.qct.io",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 81
+  },
+  {
+   "slug": "gigabyte-xv24-sx0",
+   "section": "2. GPU-серверы и ускорители",
+   "brand": "Gigabyte",
+   "source": "third-party",
+   "host": "happyware.com",
+   "stage": "third-party-source"
+  },
+  {
+   "slug": "intel-arc-pro-a60",
+   "section": "2. GPU-серверы и ускорители",
+   "brand": "Intel",
+   "source": "wiki",
+   "host": "en.wikipedia.org",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "xfusion-fusionserver-g8600-v7",
+   "section": "2. GPU-серверы и ускорители",
+   "brand": "xFusion",
+   "source": "vendor",
+   "host": "www.xfusion.com",
+   "stage": "ok",
+   "bg": "removed",
+   "kb": 82
+  },
+  {
+   "slug": "asus-esc4000a-e11",
+   "section": "2. GPU-серверы и ускорители",
+   "brand": "ASUS",
+   "source": "vendor",
+   "host": "servers.asus.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 28
+  },
+  {
+   "slug": "lenovo-thinksystem-nvidia-h200-nvl-141gb-pcie-gen5-passive-gpu",
+   "section": "2. GPU-серверы и ускорители",
+   "brand": "Lenovo",
+   "source": "vendor",
+   "host": "lenovopress.lenovo.com",
+   "stage": "image-error"
+  },
+  {
+   "slug": "nvidia-vera-rubin-nvl72",
+   "section": "2. GPU-серверы и ускорители",
+   "brand": "NVIDIA",
+   "source": "vendor",
+   "host": "www.nvidia.com",
+   "stage": "ok",
+   "bg": "removed",
+   "kb": 17
+  },
+  {
+   "slug": "supermicro-superserver-sys-740gp-tnrbt",
+   "section": "2. GPU-серверы и ускорители",
+   "brand": "Supermicro",
+   "source": "third-party",
+   "host": "happyware.com",
+   "stage": "third-party-source"
+  },
+  {
+   "slug": "fujitsu-primergy-gx2560-m8s",
+   "section": "2. GPU-серверы и ускорители",
+   "brand": "Fujitsu",
+   "source": "vendor",
+   "host": "www.fsastech.com",
+   "stage": "blocked"
+  },
+  {
+   "slug": "pure-storage-genai-pod",
+   "section": "2. GPU-серверы и ускорители",
+   "brand": "Pure Storage",
+   "source": "vendor",
+   "host": "www.everpuredata.com",
+   "stage": "reject-review",
+   "why": "абстрактная картинка, не оборудование"
+  },
+  {
+   "slug": "hpe-cray-ex255a-accelerator-blade",
+   "section": "2. GPU-серверы и ускорители",
+   "brand": "HPE",
+   "source": "vendor",
+   "host": "buy.hpe.com",
+   "stage": "image-error"
+  },
+  {
+   "slug": "hitachi-vantara-hitachi-iq-ai-infrastruktura-s-nvidia-dgx-hgx",
+   "section": "2. GPU-серверы и ускорители",
+   "brand": "Hitachi Vantara",
+   "source": "vendor",
+   "host": "www.hitachivantara.com",
+   "stage": "image-error"
+  },
+  {
+   "slug": "ibm-power11-ddimm-64-gb-ddr5",
+   "section": "3. Комплектующие",
+   "brand": "IBM",
+   "source": "vendor",
+   "host": "www.ibm.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "lenovo-thinksystem-intel-vroc-vmd-nvme-raid-standard-premium-upgrade",
+   "section": "3. Комплектующие",
+   "brand": "Lenovo",
+   "source": "vendor",
+   "host": "lenovopress.lenovo.com",
+   "stage": "image-error"
+  },
+  {
+   "slug": "dell-protsessornyy-komplekt-dell-intel-xeon-e-2400",
+   "section": "3. Комплектующие",
+   "brand": "Dell",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "samsung-32gb-ddr5-5600-rdimm-1rx4",
+   "section": "3. Комплектующие",
+   "brand": "Samsung",
+   "source": "vendor",
+   "host": "semiconductor.samsung.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "gigabyte-b850-ai-top",
+   "section": "3. Комплектующие",
+   "brand": "Gigabyte",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "xfusion-moduli-pamyati-ddr4-3200-rdimm-dlya-xfusion-fusionserver-v6",
+   "section": "3. Комплектующие",
+   "brand": "xFusion",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "asus-z13pp-d32",
+   "section": "3. Комплектующие",
+   "brand": "ASUS",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "intel-xeon-platinum-8360y",
+   "section": "3. Комплектующие",
+   "brand": "Intel",
+   "source": "wiki",
+   "host": "en.wikipedia.org",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "fujitsu-psas-cp600i",
+   "section": "3. Комплектующие",
+   "brand": "Fujitsu",
+   "source": "vendor",
+   "host": "www.fsastech.com",
+   "stage": "blocked"
+  },
+  {
+   "slug": "broadcom-megaraid-9562-16i",
+   "section": "3. Комплектующие",
+   "brand": "Broadcom",
+   "source": "vendor",
+   "host": "www.broadcom.com",
+   "stage": "image-error",
+   "why": "мелкое 250×250"
+  },
+  {
+   "slug": "hpe-32gb-1x32gb-dual-rank-x8-ddr5-5600-registered-smart-memory-kit",
+   "section": "3. Комплектующие",
+   "brand": "HPE",
+   "source": "vendor",
+   "host": "buy.hpe.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 38
+  },
+  {
+   "slug": "micron-128gb-ddr5-6400-rdimm-2rx4-32gb-1",
+   "section": "3. Комплектующие",
+   "brand": "Micron",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "nvidia-grace-cpu-superchip",
+   "section": "3. Комплектующие",
+   "brand": "NVIDIA",
+   "source": "vendor",
+   "host": "www.nvidia.com",
+   "stage": "ok",
+   "bg": "removed",
+   "kb": 74
+  },
+  {
+   "slug": "netapp-hic-4-12gb-sas-dlya-e4000",
+   "section": "3. Комплектующие",
+   "brand": "NetApp",
+   "source": "vendor",
+   "host": "docs.netapp.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "sk-hynix-cmm-ddr5-96gb-cxl-2-0",
+   "section": "3. Комплектующие",
+   "brand": "SK hynix",
+   "source": "vendor",
+   "host": "product.skhynix.com",
+   "stage": "robots-disallow"
+  },
+  {
+   "slug": "amd-epyc-9365",
+   "section": "3. Комплектующие",
+   "brand": "AMD",
+   "source": "vendor",
+   "host": "www.amd.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "oracle-64-gb-ddr4-3200-rdimm-dlya-oracle-server-x9-2-x9-2l",
+   "section": "3. Комплектующие",
+   "brand": "Oracle",
+   "source": "vendor",
+   "host": "docs.oracle.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "supermicro-x12stl-if",
+   "section": "3. Комплектующие",
+   "brand": "Supermicro",
+   "source": "third-party",
+   "host": "viperatech.com",
+   "stage": "third-party-source"
+  },
+  {
+   "slug": "cisco-ucs-x10c-front-mezzanine-nvme-pass-through",
+   "section": "3. Комплектующие",
+   "brand": "Cisco",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "ibm-power10-4-core-processor-module-dlya-power-s1014",
+   "section": "3. Комплектующие",
+   "brand": "IBM",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "lenovo-thinksystem-emulex-lpe36002-64gb-2-port-pcie-fibre-channel-adapter",
+   "section": "3. Комплектующие",
+   "brand": "Lenovo",
+   "source": "vendor",
+   "host": "lenovopress.lenovo.com",
+   "stage": "image-error"
+  },
+  {
+   "slug": "dell-protsessornyy-komplekt-dell-intel-xeon-6-s-p-yadrami-6700p-6500p-granite-rapids",
+   "section": "3. Комплектующие",
+   "brand": "Dell",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "samsung-64gb-ddr5-5600-rdimm-2rx4",
+   "section": "3. Комплектующие",
+   "brand": "Samsung",
+   "source": "vendor",
+   "host": "semiconductor.samsung.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "gigabyte-mx34-bs0",
+   "section": "3. Комплектующие",
+   "brand": "Gigabyte",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "xfusion-moduli-pamyati-ddr5-6400-rdimm-dlya-xfusion-fusionserver-v8",
+   "section": "3. Комплектующие",
+   "brand": "xFusion",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "qct-quantavault-jb4603",
+   "section": "4. Накопители и СХД",
+   "brand": "QCT",
+   "source": "vendor",
+   "host": "www.qct.io",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 213
+  },
+  {
+   "slug": "gigabyte-ai-top-100e-ssd-2tb",
+   "section": "4. Накопители и СХД",
+   "brand": "Gigabyte",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "samsung-pm1743-3-84-tb-e3-s-nvme-pcie-5-0",
+   "section": "4. Накопители и СХД",
+   "brand": "Samsung",
+   "source": "vendor",
+   "host": "semiconductor.samsung.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "hpe-cray-supercomputing-storage-systems-k3000",
+   "section": "4. Накопители и СХД",
+   "brand": "HPE",
+   "source": "vendor",
+   "host": "buy.hpe.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 8
+  },
+  {
+   "slug": "netapp-afx-2k",
+   "section": "4. Накопители и СХД",
+   "brand": "NetApp",
+   "source": "vendor",
+   "host": "docs.netapp.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "asus-vs320d-rs12u",
+   "section": "4. Накопители и СХД",
+   "brand": "ASUS",
+   "source": "vendor",
+   "host": "servers.asus.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 17
+  },
+  {
+   "slug": "solidigm-d5-p5336-7-68-tb-e3-s-7-5mm-nvme",
+   "section": "4. Накопители и СХД",
+   "brand": "Solidigm",
+   "source": "vendor",
+   "host": "www.solidigm.com",
+   "stage": "reject-auto",
+   "why": "фон не отделился от товара"
+  },
+  {
+   "slug": "intel-optane-ssd-p1600x-58-gb-m-2",
+   "section": "4. Накопители и СХД",
+   "brand": "Intel",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "dell-powerscale-f710",
+   "section": "4. Накопители и СХД",
+   "brand": "Dell",
+   "source": "vendor",
+   "host": "www.dell.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 52
+  },
+  {
+   "slug": "micron-7500-pro-3-84-tb-u-3-nvme",
+   "section": "4. Накопители и СХД",
+   "brand": "Micron",
+   "source": "vendor",
+   "host": "www.micron.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "inspur-ns8500g2-3-84-tb",
+   "section": "4. Накопители и СХД",
+   "brand": "Inspur",
+   "source": "vendor",
+   "host": "en.ieisystem.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 29
+  },
+  {
+   "slug": "pure-storage-flasharray-e",
+   "section": "4. Накопители и СХД",
+   "brand": "Pure Storage",
+   "source": "vendor",
+   "host": "www.everpuredata.com",
+   "stage": "reject-auto",
+   "why": "фон не отделился от товара"
+  },
+  {
+   "slug": "fujitsu-ssd-sata-6g-1-92tb-mixed-use-2-5-h-p-ep",
+   "section": "4. Накопители и СХД",
+   "brand": "Fujitsu",
+   "source": "vendor",
+   "host": "www.fsastech.com",
+   "stage": "blocked"
+  },
+  {
+   "slug": "sk-hynix-ps1010-e3-s-nvme-pcie-5-0",
+   "section": "4. Накопители и СХД",
+   "brand": "SK hynix",
+   "source": "vendor",
+   "host": "product.skhynix.com",
+   "stage": "robots-disallow"
+  },
+  {
+   "slug": "xfusion-ssd-sata-sas-dlya-xfusion-fusionserver-oem",
+   "section": "4. Накопители и СХД",
+   "brand": "xFusion",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "hitachi-vantara-hitachi-vsp-one-file-34",
+   "section": "4. Накопители и СХД",
+   "brand": "Hitachi Vantara",
+   "source": "vendor",
+   "host": "www.hitachivantara.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "seagate-ironwolf-pro-10tb",
+   "section": "4. Накопители и СХД",
+   "brand": "Seagate",
+   "source": "vendor",
+   "host": "www.seagate.com",
+   "stage": "reject-auto",
+   "why": "фон не отделился от товара"
+  },
+  {
+   "slug": "lenovo-thinksystem-2-5-pm897a-3-84tb-mixed-use-sata-6gb-hs-ssd",
+   "section": "4. Накопители и СХД",
+   "brand": "Lenovo",
+   "source": "vendor",
+   "host": "lenovopress.lenovo.com",
+   "stage": "image-error"
+  },
+  {
+   "slug": "sandisk-dc-sn861-1-6tb-u-2",
+   "section": "4. Накопители и СХД",
+   "brand": "SanDisk",
+   "source": "vendor",
+   "host": "www.sandisk.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 44
+  },
+  {
+   "slug": "ibm-flashsystem-7300",
+   "section": "4. Накопители и СХД",
+   "brand": "IBM",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "western-digital-ultrastar-dc-hc555-14tb-sata",
+   "section": "4. Накопители и СХД",
+   "brand": "Western Digital",
+   "source": "vendor",
+   "host": "www.westerndigital.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 42
+  },
+  {
+   "slug": "huawei-oceanstor-dorado-2000",
+   "section": "4. Накопители и СХД",
+   "brand": "Huawei",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "supermicro-superstorage-ssg-136r-4mu32jbf",
+   "section": "4. Накопители и СХД",
+   "brand": "Supermicro",
+   "source": "third-party",
+   "host": "happyware.com",
+   "stage": "third-party-source"
+  },
+  {
+   "slug": "kaytus-kr4086v2",
+   "section": "4. Накопители и СХД",
+   "brand": "KAYTUS",
+   "source": "vendor",
+   "host": "www.kaytus.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "oracle-flash-accelerator-f680-pcie-card",
+   "section": "4. Накопители и СХД",
+   "brand": "Oracle",
+   "source": "vendor",
+   "host": "docs.oracle.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "qct-qxstor-red-hat-ceph-storage-edition",
+   "section": "4. Накопители и СХД",
+   "brand": "QCT",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "gigabyte-ai-top-100e-ssd-1tb",
+   "section": "4. Накопители и СХД",
+   "brand": "Gigabyte",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "samsung-pm1743-15-36-tb-e3-s-nvme-pcie-5-0",
+   "section": "4. Накопители и СХД",
+   "brand": "Samsung",
+   "source": "vendor",
+   "host": "semiconductor.samsung.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "hpe-800gb-sas-24g-write-intensive-sff-bc-multi-vendor-ssd",
+   "section": "4. Накопители и СХД",
+   "brand": "HPE",
+   "source": "third-party",
+   "host": "icd3s.com",
+   "stage": "third-party-source"
+  },
+  {
+   "slug": "netapp-storagegrid-sgf6212",
+   "section": "4. Накопители и СХД",
+   "brand": "NetApp",
+   "source": "vendor",
+   "host": "docs.netapp.com",
+   "stage": "reject-auto",
+   "why": "фон не отделился от товара"
+  },
+  {
+   "slug": "asus-vs320d-rs12",
+   "section": "4. Накопители и СХД",
+   "brand": "ASUS",
+   "source": "vendor",
+   "host": "servers.asus.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 17
+  },
+  {
+   "slug": "solidigm-d3-s4620-960-gb-sata-2-5",
+   "section": "4. Накопители и СХД",
+   "brand": "Solidigm",
+   "source": "vendor",
+   "host": "www.solidigm.com",
+   "stage": "ok",
+   "bg": "removed",
+   "kb": 12
+  },
+  {
+   "slug": "dell-connectrix-ed-dcx8-4b",
+   "section": "5. Сетевое оборудование",
+   "brand": "Dell",
+   "source": "vendor",
+   "host": "www.dell.com",
+   "stage": "ok",
+   "bg": "removed",
+   "kb": 280
+  },
+  {
+   "slug": "fujitsu-plan-ep-mcx631102an-adat-2x25gb-sfp28",
+   "section": "5. Сетевое оборудование",
+   "brand": "Fujitsu",
+   "source": "vendor",
+   "host": "www.fsastech.com",
+   "stage": "blocked"
+  },
+  {
+   "slug": "qct-quantamesh-ta064-ixm",
+   "section": "5. Сетевое оборудование",
+   "brand": "QCT",
+   "source": "vendor",
+   "host": "www.qct.io",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 20
+  },
+  {
+   "slug": "asus-oei-10g-x710-2t",
+   "section": "5. Сетевое оборудование",
+   "brand": "ASUS",
+   "source": "vendor",
+   "host": "servers.asus.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 53
+  },
+  {
+   "slug": "huawei-airengine-5761r-11e",
+   "section": "5. Сетевое оборудование",
+   "brand": "Huawei",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "supermicro-aoc-mcx631102an-adat-connectx-6-lx",
+   "section": "5. Сетевое оборудование",
+   "brand": "Supermicro",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "lenovo-thinksmart-bar-180",
+   "section": "5. Сетевое оборудование",
+   "brand": "Lenovo",
+   "source": "vendor",
+   "host": "www.lenovo.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 5
+  },
+  {
+   "slug": "oracle-dual-port-25-100-gb-ethernet-adapter-mellanox",
+   "section": "5. Сетевое оборудование",
+   "brand": "Oracle",
+   "source": "vendor",
+   "host": "docs.oracle.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "ibm-storage-networking-san256b-8",
+   "section": "5. Сетевое оборудование",
+   "brand": "IBM",
+   "source": "vendor",
+   "host": "www.ibm.com",
+   "stage": "ok",
+   "bg": "white",
+   "kb": 267
+  },
+  {
+   "slug": "intel-ipu-e2100",
+   "section": "5. Сетевое оборудование",
+   "brand": "Intel",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "nvidia-bluefield-2-p-series-2-100gbe-pcie-4-0-x16-fhhl-bez-crypto",
+   "section": "5. Сетевое оборудование",
+   "brand": "NVIDIA",
+   "source": "vendor",
+   "host": "networking-docs.nvidia.com",
+   "stage": "image-error"
+  },
+  {
+   "slug": "hpe-aruba-networking-cx-6300m-48-port-hpe-smart-rate-1-2-5-5gbe-class-8-poe-2-port-50g-2-p",
+   "section": "5. Сетевое оборудование",
+   "brand": "HPE",
+   "source": "vendor",
+   "host": "buy.hpe.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 19
+  },
+  {
+   "slug": "amd-pensando-pollara-400-ai-nic-ocp-3-0",
+   "section": "5. Сетевое оборудование",
+   "brand": "AMD",
+   "source": "vendor",
+   "host": "www.amd.com",
+   "stage": "reject-auto",
+   "why": "фон не отделился от товара"
+  },
+  {
+   "slug": "cisco-catalyst-8200-ucpe-c8200-ucpe-1n8",
+   "section": "5. Сетевое оборудование",
+   "brand": "Cisco",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "arista-awe-5310",
+   "section": "5. Сетевое оборудование",
+   "brand": "Arista",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "juniper-acx7020",
+   "section": "5. Сетевое оборудование",
+   "brand": "Juniper",
+   "source": "vendor",
+   "host": "buy.hpe.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 9
+  },
+  {
+   "slug": "netapp-i-o-modul-400gbe-dlya-afx-1k-afx-2k",
+   "section": "5. Сетевое оборудование",
+   "brand": "NetApp",
+   "source": "vendor",
+   "host": "docs.netapp.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "broadcom-velocloud-sd-wan-edge-4100",
+   "section": "5. Сетевое оборудование",
+   "brand": "Broadcom",
+   "source": "software",
+   "stage": "software"
+  },
+  {
+   "slug": "inspur-cn93xx-fiksirovannye-kommutatory-tsod",
+   "section": "5. Сетевое оборудование",
+   "brand": "Inspur",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "dell-intel-i350-quad-port-1gbe",
+   "section": "5. Сетевое оборудование",
+   "brand": "Dell",
+   "source": "vendor",
+   "host": "www.dell.com",
+   "stage": "reject-auto",
+   "why": "та же картинка, что у другой модели"
+  },
+  {
+   "slug": "fujitsu-plan-ep-e810-xxvda2-2x25gb-sfp28",
+   "section": "5. Сетевое оборудование",
+   "brand": "Fujitsu",
+   "source": "vendor",
+   "host": "www.fsastech.com",
+   "stage": "blocked"
+  },
+  {
+   "slug": "qct-quantamesh-t4048-ix8d",
+   "section": "5. Сетевое оборудование",
+   "brand": "QCT",
+   "source": "vendor",
+   "host": "www.qct.io",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 12
+  },
+  {
+   "slug": "asus-pei-10g-x710-2t",
+   "section": "5. Сетевое оборудование",
+   "brand": "ASUS",
+   "source": "vendor",
+   "host": "servers.asus.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 35
+  },
+  {
+   "slug": "huawei-cloudengine-s5735-l24p4x-a1",
+   "section": "5. Сетевое оборудование",
+   "brand": "Huawei",
+   "source": "third-party",
+   "host": "icd3s.com",
+   "stage": "third-party-source"
+  },
+  {
+   "slug": "supermicro-aoc-mcx75310aas-heat-connectx-7-ndr200",
+   "section": "5. Сетевое оборудование",
+   "brand": "Supermicro",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "lenovo-thinksystem-nvidia-bluefield-4-b4240-qsfp112-adapter",
+   "section": "5. Сетевое оборудование",
+   "brand": "Lenovo",
+   "source": "vendor",
+   "host": "lenovopress.lenovo.com",
+   "stage": "ok",
+   "bg": "white",
+   "kb": 40
+  },
+  {
+   "slug": "ibm-32-gb-fc-sfp-plus-shortwave-transceiver-flashsystem",
+   "section": "6. Оптика и кабели",
+   "brand": "IBM",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "fujitsu-vnutrennie-kabeli-sas-nvme-slimsas-mcio-dlya-primergy-m6-m7-m8",
+   "section": "6. Оптика и кабели",
+   "brand": "Fujitsu",
+   "source": "vendor",
+   "host": "www.fsastech.com",
+   "stage": "blocked"
+  },
+  {
+   "slug": "intel-silicon-photonics-400g-fr4-qsfp-dd",
+   "section": "6. Оптика и кабели",
+   "brand": "Intel",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "lenovo-thinksystem-ndr-osfp800-ib-multi-mode-twin-transceiver",
+   "section": "6. Оптика и кабели",
+   "brand": "Lenovo",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "cisco-qdd-4x100g-lr-s-qsfp-dd-transceiver",
+   "section": "6. Оптика и кабели",
+   "brand": "Cisco",
+   "source": "third-party",
+   "host": "icd3s.com",
+   "stage": "third-party-source"
+  },
+  {
+   "slug": "xfusion-bloki-pitaniya-dlya-xfusion-fusionserver-v6",
+   "section": "7. ЗИП",
+   "brand": "xFusion",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "fujitsu-ventilyator-modul-okhlazhdeniya-dlya-fujitsu-primergy-cx400-m6-cx2550-m6-cx2560-m6",
+   "section": "7. ЗИП",
+   "brand": "Fujitsu",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "juniper-modul-fpc-juniper-qfx5k-fpc-16c-dlya-qfx5700",
+   "section": "7. ЗИП",
+   "brand": "Juniper",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "inspur-sistemnaya-plata-dlya-serverov-inspur-m6-ice-lake-amd-milan",
+   "section": "7. ЗИП",
+   "brand": "Inspur",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "arista-blok-pitaniya-dlya-modulnogo-kampusnogo-shassi-arista-750-series",
+   "section": "7. ЗИП",
+   "brand": "Arista",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "ibm-sistemnaya-plata-system-backplane-protsessornaya-plata-dlya-ibm-power10-scale-out-s101",
+   "section": "7. ЗИП",
+   "brand": "IBM",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "intel-rayzer-karty-pcie-4-0-dlya-intel-server-system-m50cyp-1u-2u",
+   "section": "7. ЗИП",
+   "brand": "Intel",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "pure-storage-shassi-pure-storage-flashblade-s-5u-na-10-bleydov",
+   "section": "7. ЗИП",
+   "brand": "Pure Storage",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "netapp-modul-nvram12-ex-dlya-netapp-afx-1k-afx-2k",
+   "section": "7. ЗИП",
+   "brand": "NetApp",
+   "source": "vendor",
+   "host": "docs.netapp.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "hpe-komplekty-ventilyatorov-dlya-hpe-proliant-ml110-gen11-i-ml30-gen11",
+   "section": "7. ЗИП",
+   "brand": "HPE",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "qct-blok-pitaniya-crps-dlya-qct-quantagrid-d53-ice-lake",
+   "section": "7. ЗИП",
+   "brand": "QCT",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "huawei-npu-moduli-i-sistemnye-platy-dlya-huawei-atlas-800t-800i-a2",
+   "section": "7. ЗИП",
+   "brand": "Huawei",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "oracle-ventilyatornyy-modul-dlya-oracle-server-x9-2l",
+   "section": "7. ЗИП",
+   "brand": "Oracle",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "supermicro-ventilyator-supermicro-40-mm-dlya-1u-serverov-x12-x13-x14-h12-h13-h14",
+   "section": "7. ЗИП",
+   "brand": "Supermicro",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "kaytus-rayzer-karta-pcie-dlya-serverov-kaytus-v2",
+   "section": "7. ЗИП",
+   "brand": "KAYTUS",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "gigabyte-blok-pitaniya-3000-vt-80-plus-titanium-dlya-gpu-serverov-gigabyte-g593-g893",
+   "section": "7. ЗИП",
+   "brand": "Gigabyte",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "nvidia-blok-pitaniya-ac-hot-swap-dlya-kommutatorov-nvidia-quantum-2-qm9700-qm9790-1u-ndr",
+   "section": "7. ЗИП",
+   "brand": "NVIDIA",
+   "source": "vendor",
+   "host": "networking-docs.nvidia.com",
+   "stage": "image-error"
+  },
+  {
+   "slug": "dell-ventilyatory-dlya-poweredge-16g-1u-r660-r660xs-r6615-r6625-hs5610",
+   "section": "7. ЗИП",
+   "brand": "Dell",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "seagate-modul-ventilyatorov-dlya-seagate-exos-e-4u106-i-exos-corvault",
+   "section": "7. ЗИП",
+   "brand": "Seagate",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "lenovo-obedinitelnye-platy-lenovo-dlya-sr850-v3-sr860-v3",
+   "section": "7. ЗИП",
+   "brand": "Lenovo",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "cisco-ucs-c225-c245-m8-cpu-heatsink",
+   "section": "7. ЗИП",
+   "brand": "Cisco",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "hitachi-vantara-hitachi-ssd-sas-15-tb-2-5-dlya-vsp-e-h-5000-h",
+   "section": "7. ЗИП",
+   "brand": "Hitachi Vantara",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "xfusion-radiatory-protsessora-dlya-xfusion-fusionserver-v8",
+   "section": "7. ЗИП",
+   "brand": "xFusion",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "fujitsu-blok-pitaniya-dlya-fujitsu-primergy-rx1440-m2-rx2450-m2",
+   "section": "7. ЗИП",
+   "brand": "Fujitsu",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "juniper-ventilyatornyy-modul-dlya-juniper-ex4400",
+   "section": "7. ЗИП",
+   "brand": "Juniper",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "inspur-diskovaya-korzina-modul-zadnikh-srednikh-otsekov-dlya-serverov-inspur-m6-ice-lake-a",
+   "section": "7. ЗИП",
+   "brand": "Inspur",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "arista-blok-pitaniya-vysokoy-moshchnosti-2-3-kvt-ac-hvdc-dlya-400g-800g-kommutatorov-arist",
+   "section": "7. ЗИП",
+   "brand": "Arista",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "ibm-salazki-carrier-dlya-nvme-u-2-dlya-ibm-power10-scale-out-s1014-s1022-s1022s-s1024-l102",
+   "section": "7. ЗИП",
+   "brand": "IBM",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "nvidia-drive-agx-thor-soc",
+   "section": "8. Микросхемы и электронные компоненты",
+   "brand": "NVIDIA",
+   "source": "vendor",
+   "host": "www.nvidia.com",
+   "stage": "reject-review",
+   "why": "автомобиль вместо чипа"
+  },
+  {
+   "slug": "sandisk-inand-at-eu752-ufs-4-1-automotive",
+   "section": "8. Микросхемы и электронные компоненты",
+   "brand": "SanDisk",
+   "source": "vendor",
+   "host": "www.sandisk.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 57
+  },
+  {
+   "slug": "asus-tinker-board-3n",
+   "section": "8. Микросхемы и электронные компоненты",
+   "brand": "ASUS",
+   "source": "vendor",
+   "host": "www.asus.com",
+   "stage": "ok",
+   "bg": "transparent",
+   "kb": 215
+  },
+  {
+   "slug": "micron-g9-276l-3d-nand-tlc",
+   "section": "8. Микросхемы и электронные компоненты",
+   "brand": "Micron",
+   "source": "vendor",
+   "host": "www.micron.com",
+   "stage": "no-image-on-page"
+  },
+  {
+   "slug": "sk-hynix-lpddr5x-hkmg",
+   "section": "8. Микросхемы и электронные компоненты",
+   "brand": "SK hynix",
+   "source": "vendor",
+   "host": "product.skhynix.com",
+   "stage": "robots-disallow"
+  },
+  {
+   "slug": "altera-agilex-5-fpga-e-series-065b-premium-development-kit",
+   "section": "8. Микросхемы и электронные компоненты",
+   "brand": "Altera",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "intel-pentium-g7400e",
+   "section": "8. Микросхемы и электронные компоненты",
+   "brand": "Intel",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "huawei-atlas-200i-dk-a2-developer-kit",
+   "section": "8. Микросхемы и электронные компоненты",
+   "brand": "Huawei",
+   "source": "none",
+   "stage": "no-source"
+  },
+  {
+   "slug": "amd-versal-ai-edge-xa-series",
+   "section": "8. Микросхемы и электронные компоненты",
+   "brand": "AMD",
+   "source": "vendor",
+   "host": "www.amd.com",
+   "stage": "ok",
+   "bg": "removed",
+   "kb": 41
+  },
+  {
+   "slug": "dell-powercool-enclosed-rear-door-heat-exchanger-erdhx",
+   "section": "9. Стойки, питание, охлаждение",
+   "brand": "Dell",
+   "source": "none",
+   "stage": "no-source"
+  }
+ ]
+}

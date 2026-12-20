@@ -22,6 +22,8 @@ const crumbs: [string, string][] = [
   ...(p.sub ? ([[p.sub.name, `/catalog/${p.sec.slug}/${p.sub.slug}/`]] as [string, string][]) : []),
   [p.model, p.url],
 ];
+// Фото производителя (scripts/photos) — в микроразметку и превью ссылки.
+const photoUrl = p.photo ? new URL(u(`${p.photo.dir}${Math.max(...p.photo.sizes.filter((s) => s <= 1600))}.webp`), Astro.site).toString() : undefined;
 const description = p.summary || `${p.displayTitle}: ${p.keySpecs ?? ''}. Поставка под заказ, цена и срок — в КП.`;
 const jsonLd = [{
   '@context': 'https://schema.org',
@@ -33,6 +35,7 @@ const jsonLd = [{
   category: [p.sec.name, p.sub?.name].filter(Boolean).join(' / '),
   description,
   url: new URL(u(p.url), Astro.site).toString(),
+  ...(photoUrl ? { image: photoUrl } : {}),
 }];
 const related = [
   ['Процессоры', '/catalog/komplektuyushchie/protsessory/'],
@@ -46,20 +49,33 @@ const related = [
 ];
 const addData = { slug: p.slug, title: p.displayTitle, pn: p.pn ?? '', url: p.url, art: p.artKind };
 ---
-<Base title={`${p.displayTitle} — купить под заказ`} description={description} crumbs={crumbs} jsonLd={jsonLd}>
+<Base title={`${p.displayTitle} — купить под заказ`} description={description} crumbs={crumbs} jsonLd={jsonLd} image={photoUrl}>
   <div class="container">
     <Breadcrumbs items={crumbs} />
 
     <div class="product">
       <div class="gallery">
-        <div class="gallery-main">
+        <div class={p.photo ? 'gallery-main has-photo' : 'gallery-main'}>
           <div class="badges">
             {p.tags?.map((tag) => <span class="badge badge-dark">{tag}</span>)}
             <span class="badge badge-success"><span class="dot"></span>Под заказ</span>
           </div>
-          <ProductArt kind={p.artKind} label={`Иллюстрация: ${p.displayTitle}`} eager />
+          {p.photo ? (
+            <ProductArt kind={p.artKind} photo={p.photo} label={p.displayTitle} sizes="(max-width: 1000px) 92vw, 560px" eager />
+          ) : (
+            <ProductArt kind={p.artKind} label={`Иллюстрация: ${p.displayTitle}`} eager />
+          )}
         </div>
-        <p class="gallery-note">Иллюстрация. Фото конкретного экземпляра — в фотоотчёте входного контроля.</p>
+        {p.photo ? (
+          <p class="gallery-note">
+            {p.photo.license
+              ? <>Фото: {p.photo.author}, <a href={p.photo.filePage} rel="nofollow noopener" target="_blank">{p.photo.license}</a>.</>
+              : <>Фото производителя{p.photo.page && <> (<a href={p.photo.page} rel="nofollow noopener" target="_blank">источник</a>)</>}.</>}
+            Маркировка и комплектация поставки могут отличаться — реальный экземпляр покажем в фотоотчёте входного контроля.
+          </p>
+        ) : (
+          <p class="gallery-note">Иллюстрация. Фото конкретного экземпляра — в фотоотчёте входного контроля.</p>
+        )}
       </div>
 
       <div class="pinfo">
