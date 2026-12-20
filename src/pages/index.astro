@@ -27,7 +27,9 @@ const pills = [
   ['Комплектующие', '/catalog/komplektuyushchie/'],
   ['ЗИП', '/catalog/zip/'],
 ];
-import { plural, SUBS } from '../lib/plural';
+import { plural, SUBS, MODELS } from '../lib/plural';
+// Подсказки в поиске на первом экране
+const heroQueries = ['DL380 Gen11', 'SR650 V3', 'H200', 'QM9700'];
 ---
 <Base title={site.brand}>
   <div class="container">
@@ -52,12 +54,35 @@ import { plural, SUBS } from '../lib/plural';
           <button class="btn btn-outline btn-lg" type="button" data-quote>Подобрать с инженером</button>
         </div>
       </div>
-      <div class="hero-art">
-        <ProductArt kind="server-2u" class="server-3d" label="Иллюстрация: стоечный сервер 2U" eager />
-        <div class="hero-badge">
-          <span class="ico"><Icon name="badge-check" /></span>
-          <span><b>Входной контроль</b>серийные номера и фотоотчёт в каждой поставке</span>
+      <div class="hero-side">
+        <div class="hero-art">
+          <ProductArt kind="server-2u" class="server-3d" label="Иллюстрация: стоечный сервер 2U" eager />
+          <div class="hero-badge">
+            <span class="ico"><Icon name="badge-check" /></span>
+            <span><b>Входной контроль</b>серийные номера и фотоотчёт в каждой поставке</span>
+          </div>
         </div>
+        <form class="hero-find" action={u('/search/')} method="get" role="search">
+          <div class="hero-find-head">
+            <span class="eyebrow">Поиск по каталогу</span>
+            <span class="hero-find-count"><b>{catalog.length.toLocaleString('ru-RU')}</b> {plural(catalog.length, MODELS)}</span>
+          </div>
+          <h2 class="hero-find-title">Найдите модель или парт‑номер</h2>
+          <div class="hero-find-field">
+            <Icon name="search" />
+            <input name="q" type="search" placeholder="Например, DL380 Gen11 или P52499-B21" aria-label="Модель или парт-номер" required />
+            <button class="btn btn-primary" type="submit">Найти</button>
+          </div>
+          <div class="hero-find-chips">
+            <span>Часто ищут:</span>
+            {heroQueries.map((q) => <a class="chip" href={u(`/search/?q=${encodeURIComponent(q)}`)}>{q}</a>)}
+          </div>
+          <a class="hero-find-foot" href={u('/request/')}>
+            <span class="ico"><Icon name="file-spreadsheet" /></span>
+            <span><b>Есть список позиций?</b>Загрузите спецификацию — ответим КП {site.terms.quoteTime}</span>
+            <Icon name="arrow-right" class="icon-sm" />
+          </a>
+        </form>
       </div>
     </section>
 
@@ -220,7 +245,7 @@ import { plural, SUBS } from '../lib/plural';
 
     <!-- Подлинность + госзаказ -->
     <section class="section">
-      <div class="two-col">
+      <div class="two-col eq">
         <div class="dark-panel">
           <span class="eyebrow">Подлинность и документы</span>
           <h2 class="h2" style="margin-top:12px">Каждая поставка — с доказательствами</h2>
@@ -231,7 +256,7 @@ import { plural, SUBS } from '../lib/plural';
             <li><Icon name="check" />Декларации и сертификаты ЕАЭС, где они требуются</li>
             <li><Icon name="check" />Возврат, если подлинность не подтверждена</li>
           </ul>
-          <a class="btn btn-white" style="margin-top:26px" href={u('/authenticity/')}>Подробнее</a>
+          <div class="panel-end"><a class="btn btn-white" href={u('/authenticity/')}>Подробнее</a></div>
         </div>
         <div class="panel" style="border:1px solid var(--line)">
           <span class="eyebrow">Для бизнеса и госсектора</span>
@@ -242,7 +267,7 @@ import { plural, SUBS } from '../lib/plural';
             <div><Icon name="clock" class="icon-lg" /><h3 class="h4" style="margin-top:10px">Цена фиксируется</h3><p class="muted" style="margin-top:6px;font-size:15px">Срок действия цены указан в КП — успеете согласовать закупку.</p></div>
             <div><Icon name="boxes" class="icon-lg" /><h3 class="h4" style="margin-top:10px">Одно КП на всё</h3><p class="muted" style="margin-top:6px;font-size:15px">Серверы, сеть, оптика и ЗИП — одной заявкой и одним договором.</p></div>
           </div>
-          <a class="btn btn-primary" style="margin-top:26px" href={u('/government/')}>Госзаказчикам</a>
+          <div class="panel-end"><a class="btn btn-primary" href={u('/government/')}>Госзаказчикам</a></div>
         </div>
       </div>
     </section>

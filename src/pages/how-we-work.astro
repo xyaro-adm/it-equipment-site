@@ -19,7 +19,7 @@ const leadTimes = [
     <PageHead crumbs={crumbs} title="Как мы работаем" lead="Мы поставляем под заказ и не держим склад. Поэтому заранее показываем этапы, сроки и условия — без «уточняйте у менеджера»." />
     <ol class="steps">{steps.map((s) => <li class="step"><h3>{s.title}</h3><p>{s.text}</p><span class="time">{s.time}</span></li>)}</ol>
 
-    <div class="two-col" style="margin-top:16px">
+    <div class="two-col eq" style="margin-top:16px">
       <section class="panel" style="border:1px solid var(--line)">
         <h2 class="h3">Ориентировочные сроки поставки</h2>
         <p class="muted" style="margin:8px 0 18px">Точный срок по каждой позиции — в КП. Сроки зависят от производителя и логистики.</p>
@@ -41,7 +41,7 @@ const leadTimes = [
           <li><Icon name="check" />Статус заказа сообщаем на каждом этапе</li>
           <li><Icon name="check" />Товар, поставленный по индивидуальной спецификации, возврату не подлежит, кроме случаев брака</li>
         </ul>
-        <button class="btn btn-primary" type="button" data-quote style="margin-top:24px">Запросить КП</button>
+        <div class="panel-end"><button class="btn btn-primary" type="button" data-quote>Запросить КП</button></div>
       </section>
     </div>
   </div>

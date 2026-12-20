@@ -216,6 +216,7 @@ const artSizes = JSON.stringify(Object.fromEntries(artKinds.map((k) => [k, Objec
   <div class="pcard-art"><img class="art" src="${base}/art/${esc(d.a)}.svg" width="${w}" height="${h}" alt="" loading="lazy" decoding="async" /></div>
   <h3><a href="${esc(base + d.u)}">${esc(d.t)}</a></h3>
   ${sub}${specs}
+  <div class="pcard-grow"></div>
   <div class="pcard-price"><b>Цена по запросу</b><span>Срок и цена — в КП · с НДС</span></div>
   <div class="pcard-actions">
     <button class="btn btn-outline" type="button" data-quote data-product="${esc(d.t)}">Запросить КП</button>
