@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+import RequestForm from './RequestForm.astro';
+import { site } from '../config/site';
+import { u } from '../lib/url';
+const { telegram, max } = site.contacts;
+---
+<dialog class="modal" id="quote-modal" aria-labelledby="quote-title">
+  <div class="modal-head">
+    <div>
+      <h2 id="quote-title">Получить коммерческое предложение</h2>
+      <p>Опишите, что нужно, — подберём конфигурацию и пришлём КП {site.terms.quoteTime}.</p>
+    </div>
+    <button class="icon-btn" type="button" data-modal-close aria-label="Закрыть"><Icon name="x" /></button>
+  </div>
+  <div class="modal-body">
+    <div class="modal-item" data-modal-item hidden>
+      <Icon name="package" /><span data-modal-item-text></span>
+    </div>
+    <RequestForm id="modal" variant="compact" submitLabel="Получить КП" source="modal" />
+  </div>
+</dialog>
+
+<div class="fab">
+  {max && <a class="fab-max" href={max} target="_blank" rel="noopener" aria-label="Написать в MAX"><Icon name="message-circle" /></a>}
+  {telegram && <a class="fab-tg" href={telegram} target="_blank" rel="noopener" aria-label="Написать в Telegram"><Icon name="send" /></a>}
+  <button class="fab-chat" type="button" data-quote aria-label="Оставить заявку"><Icon name="message-circle" /></button>
+</div>
+
+{site.cookieBanner && (
+  <div class="cookie" data-cookie role="region" aria-label="Уведомление о cookie">
+    Мы используем cookie, чтобы сайт работал. Аналитические cookie включаются только с вашего согласия.
+    <a href={u('/legal/cookies/')}>Подробнее</a>
+    <div class="row">
+      <button class="btn btn-sm btn-white" type="button" data-cookie-accept="all">Принять все</button>
+      <button class="btn btn-sm" style="background:rgba(255,255,255,.1);color:#fff" type="button" data-cookie-accept="necessary">Только необходимые</button>
+    </div>
+  </div>
+)}
+
+<div class="toast" data-toast role="status" aria-live="polite">
+  <Icon name="check" /><span data-toast-text></span>
+</div>

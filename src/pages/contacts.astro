@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import RequestForm from '../components/RequestForm.astro';
+import { site } from '../config/site';
+import { u, phoneHref } from '../lib/url';
+const c = site.contacts;
+const crumbs: [string, string][] = [['Контакты', '/contacts/']];
+---
+<Base title="Контакты" description={`Контакты ${site.brand}: телефон, e-mail, адрес и реквизиты.`} crumbs={crumbs}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title="Контакты" />
+    <div class="two-col">
+      <div style="display:grid;gap:12px">
+        <a class="info-card" href={phoneHref(c.phone)} style="display:flex;gap:16px;align-items:center"><Icon name="phone" class="icon-lg" /><span><span class="muted" style="font-size:14px">Телефон</span><br /><b style="font-size:22px">{c.phone}</b></span></a>
+        <a class="info-card" href={`mailto:${c.email}`} style="display:flex;gap:16px;align-items:center"><Icon name="mail" class="icon-lg" /><span><span class="muted" style="font-size:14px">E-mail для заявок</span><br /><b style="font-size:22px">{c.email}</b></span></a>
+        {c.max && <a class="info-card" href={c.max} style="display:flex;gap:16px;align-items:center"><Icon name="message-circle" class="icon-lg" /><b>MAX</b></a>}
+        {c.telegram && <a class="info-card" href={c.telegram} style="display:flex;gap:16px;align-items:center"><Icon name="send" class="icon-lg" /><b>Telegram</b></a>}
+        <div class="info-card" style="display:flex;gap:16px;align-items:center"><Icon name="clock" class="icon-lg" /><span><span class="muted" style="font-size:14px">Режим работы</span><br /><b>{c.hours}</b></span></div>
+        <div class="info-card" style="display:flex;gap:16px;align-items:center"><Icon name="map-pin" class="icon-lg" /><span><span class="muted" style="font-size:14px">Офис</span><br /><b>{c.address}</b></span></div>
+        <a class="link-arrow" href={u('/requisites/')}>Реквизиты компании <Icon name="arrow-right" class="icon-sm" /></a>
+      </div>
+      <div class="panel" style="border:1px solid var(--line)">
+        <h2 class="h3">Написать нам</h2>
+        <p class="muted" style="margin:6px 0 18px">Ответим {site.terms.quoteTime}.</p>
+        <RequestForm id="contacts" variant="compact" submitLabel="Отправить" source="contacts" />
+      </div>
+    </div>
+  </div>
+</Base>

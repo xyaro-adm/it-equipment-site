@@ -1,0 +1,80 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+import { u, phoneHref } from '../lib/url';
+import { sections } from '../data/taxonomy';
+
+const { phone, email, hours, address, telegram, max } = site.contacts;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <Logo />
+          <p>{site.brandTagline}. Работаем с юрлицами и ИП по всей России, НДС {site.terms.vatRate}%, ЭДО.</p>
+          <div class="row" style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap">
+            <button class="btn btn-accent btn-sm" type="button" data-quote>Получить КП</button>
+            <a class="btn btn-sm" style="background:rgba(255,255,255,.08);color:#fff" href={u('/request/')}>Отправить спецификацию</a>
+          </div>
+        </div>
+        <div>
+          <h4>Каталог</h4>
+          <ul>
+            {sections.slice(0, 7).map((s) => <li><a href={u(`/catalog/${s.slug}/`)}>{s.name}</a></li>)}
+            <li><a href={u('/catalog/')}>Все разделы</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Покупателям</h4>
+          <ul>
+            <li><a href={u('/how-we-work/')}>Как мы работаем</a></li>
+            <li><a href={u('/authenticity/')}>Подлинность и документы</a></li>
+            <li><a href={u('/delivery/')}>Доставка и оплата</a></li>
+            <li><a href={u('/warranty/')}>Гарантия и сервис</a></li>
+            <li><a href={u('/government/')}>Госзаказчикам</a></li>
+            <li><a href={u('/faq/')}>Вопросы и ответы</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Компания</h4>
+          <ul>
+            <li><a href={u('/about/')}>О компании</a></li>
+            <li><a href={u('/services/')}>Услуги</a></li>
+            <li><a href={u('/solutions/')}>Решения</a></li>
+            <li><a href={u('/brands/')}>Бренды</a></li>
+            <li><a href={u('/requisites/')}>Реквизиты</a></li>
+            <li><a href={u('/contacts/')}>Контакты</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Контакты</h4>
+          <div class="footer-contacts">
+            <a href={phoneHref(phone)}><Icon name="phone" />{phone}</a>
+            <a href={`mailto:${email}`}><Icon name="mail" />{email}</a>
+            {max && <a href={max} target="_blank" rel="noopener"><Icon name="message-circle" />MAX</a>}
+            {telegram && <a href={telegram} target="_blank" rel="noopener"><Icon name="send" />Telegram</a>}
+            <span>{hours}</span>
+            <span>{address}</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© {year} {site.legalName}. ИНН {site.requisites.inn}, ОГРН {site.requisites.ogrn}</span>
+        <div class="legal">
+          <a href={u('/legal/privacy/')}>Политика обработки персональных данных</a>
+          <a href={u('/legal/consent/')}>Согласие на обработку данных</a>
+          <a href={u('/legal/cookies/')}>Cookie</a>
+          <a href={u('/legal/terms/')}>Условия использования</a>
+        </div>
+      </div>
+      <p class="footer-disclaimer">
+        Информация на сайте носит справочный характер и не является публичной офертой (ст. 437 ГК РФ). Цена, срок поставки и комплектация
+        подтверждаются коммерческим предложением и договором. Названия брендов и моделей — товарные знаки их правообладателей; они
+        используются только для обозначения товаров.
+      </p>
+    </div>
+  </div>
+</footer>

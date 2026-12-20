@@ -1,0 +1,123 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../config/site';
+import { u } from '../lib/url';
+
+interface Props {
+  variant?: 'full' | 'compact';
+  id: string;
+  submitLabel?: string;
+  /** Прикладывать позиции из списка запроса (страница /request/) */
+  withItems?: boolean;
+  source?: string;
+}
+const { variant = 'compact', id, submitLabel = 'Отправить заявку', withItems = false, source = '' } = Astro.props;
+const full = variant === 'full';
+const f = (name: string) => `${id}-${name}`;
+---
+<form class="form" data-request-form data-endpoint={site.forms.endpoint} data-with-items={withItems ? '1' : undefined} enctype="multipart/form-data" method="post" novalidate={false}>
+  <div class="form-body form">
+    <input type="hidden" name="source" value={source} />
+    <input type="hidden" name="product" value="" data-field-product />
+    <input type="hidden" name="items" value="" data-field-items />
+    <input type="hidden" name="page" value="" data-field-page />
+    <div class="hp" aria-hidden="true">
+      <label>Не заполняйте это поле <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    </div>
+
+    <div class="form-grid">
+      {full && (
+        <label class="field">
+          <span>Компания</span>
+          <input id={f('company')} name="company" type="text" autocomplete="organization" placeholder="ООО «Компания»" />
+        </label>
+      )}
+      {full && (
+        <label class="field">
+          <span>ИНН</span>
+          <input id={f('inn')} name="inn" type="text" inputmode="numeric" pattern="\d{10}|\d{12}" placeholder="10 или 12 цифр" />
+        </label>
+      )}
+      <label class="field">
+        <span>Имя <i>*</i></span>
+        <input id={f('name')} name="name" type="text" autocomplete="name" required placeholder="Как к вам обращаться" />
+      </label>
+      <label class="field">
+        <span>Телефон <i>*</i></span>
+        <input id={f('phone')} name="phone" type="tel" autocomplete="tel" required placeholder="+7 900 000-00-00" pattern="[\d\s()+\-]{10,20}" />
+      </label>
+      <label class:list={['field', { full: !full }]}>
+        <span>E-mail{full && <i> *</i>}</span>
+        <input id={f('email')} name="email" type="email" autocomplete="email" required={full} placeholder="name@company.ru" />
+      </label>
+      {full && (
+        <label class="field">
+          <span>Город доставки</span>
+          <input id={f('city')} name="city" type="text" autocomplete="address-level2" placeholder="Москва" />
+        </label>
+      )}
+      {full && (
+        <label class="field">
+          <span>Тип закупки</span>
+          <select id={f('ptype')} name="purchase_type">
+            <option>Коммерческая закупка</option>
+            <option>44-ФЗ</option>
+            <option>223-ФЗ</option>
+            <option>КП для обоснования начальной цены</option>
+            <option>Пока изучаю варианты</option>
+          </select>
+        </label>
+      )}
+      {full && (
+        <label class="field">
+          <span>Желаемый срок поставки</span>
+          <input id={f('date')} name="deadline" type="text" placeholder="например, до конца квартала" />
+        </label>
+      )}
+      {full && (
+        <label class="field full">
+          <span>Список парт-номеров или моделей</span>
+          <textarea id={f('pns')} name="pn_list" rows="4" placeholder={'По одной позиции в строке, можно с количеством:\nDell PowerEdge R760 — 2 шт.\nP52499-B21 — 8 шт.'}></textarea>
+        </label>
+      )}
+      <label class="field full">
+        <span>{full ? 'Комментарий или описание задачи' : 'Что нужно'}</span>
+        <textarea id={f('comment')} name="comment" rows={full ? 4 : 3} placeholder={full ? 'Задача, требования, бюджет, совместимость с текущим оборудованием' : 'Модель, количество, конфигурация или задача'} data-field-comment></textarea>
+      </label>
+      <div class="field full">
+        <span>Спецификация, ТЗ или фото шильдика</span>
+        <label class="dropzone" data-dropzone>
+          <Icon name="upload" />
+          <span><b>Перетащите файлы</b> или нажмите, чтобы выбрать</span>
+          <span class="hint">XLSX, CSV, PDF, DOCX, JPG — до 20 МБ</span>
+          <input id={f('files')} name="files" type="file" multiple accept=".xlsx,.xls,.csv,.pdf,.doc,.docx,.txt,.jpg,.jpeg,.png" />
+        </label>
+        <ul class="file-list" data-file-list></ul>
+      </div>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" name="consent_pd" value="yes" required />
+      <span>
+        Даю <a href={u('/legal/consent/')} target="_blank">согласие на обработку персональных данных</a> в соответствии с
+        <a href={u('/legal/privacy/')} target="_blank">политикой</a> <i style="color:var(--danger);font-style:normal">*</i>
+      </span>
+    </label>
+    {full && (
+      <label class="check">
+        <input type="checkbox" name="consent_marketing" value="yes" />
+        <span>Согласен получать новости и предложения (<a href={u('/legal/marketing/')} target="_blank">согласие на рассылку</a>) — необязательно</span>
+      </label>
+    )}
+    <div class="form-error" role="alert">Не удалось отправить заявку. Попробуйте ещё раз или напишите на <a href={`mailto:${site.contacts.email}`}>{site.contacts.email}</a>.</div>
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-lg" type="submit">{submitLabel}</button>
+      <span class="form-note">Ответим {site.terms.quoteTime}. Цена и срок — в коммерческом предложении.</span>
+    </div>
+  </div>
+  <div class="form-success" role="status" aria-live="polite">
+    <b style="display:flex;align-items:center;gap:8px;font-size:18px"><Icon name="badge-check" />Заявка принята</b>
+    <p style="margin-top:6px">Номер заявки: <b class="mono" data-ticket>—</b>. Менеджер свяжется с вами {site.terms.quoteTime}.</p>
+    <p style="margin-top:6px;font-size:13.5px" data-demo-note hidden>Демо-режим: обработчик форм не подключён, данные никуда не отправлены (см. <span class="mono">src/config/site.ts → forms.endpoint</span>).</p>
+  </div>
+</form>

@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+const crumbs: [string, string][] = [['Подлинность и документы', '/authenticity/']];
+const items = [
+  ['list', 'Серийные номера в документах', 'В спецификации к УПД указываем серийные номера каждой единицы оборудования и ключевых компонентов.'],
+  ['badge-check', 'Фотоотчёт входного контроля', 'Фотографируем упаковку, пломбы, шильдики и серийные номера до отгрузки и отправляем вам.'],
+  ['server-cog', 'Тестирование', 'Серверы, которые собираем сами, тестируем под нагрузкой и прикладываем протокол.'],
+  ['file-check-2', 'Декларации и сертификаты', 'Предоставляем декларации и сертификаты ЕАЭС там, где они требуются для категории товара.'],
+  ['shield', 'Документы для сетевого оборудования', 'Для оборудования с функциями шифрования — сведения о нотификации, если она требуется.'],
+  ['handshake', 'Возврат при сомнениях', 'Если подлинность не подтверждена — заменим оборудование или вернём деньги по условиям договора.'],
+];
+---
+<Base title="Подлинность и документы" description="Как мы подтверждаем подлинность оборудования: серийные номера в УПД, фотоотчёт входного контроля, протокол тестирования, декларации ЕАЭС." crumbs={crumbs}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title="Подлинность и документы" lead="Контрафакт в серверных компонентах — одна из главных проблем рынка. Поэтому мы не просим верить на слово, а показываем, что именно вы получаете с каждой поставкой." />
+    <div class="grid grid-3" style="--gap:12px">
+      {items.map(([icon, title, text]) => (
+        <section class="info-card" style="padding:28px">
+          <span style="width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--success-50);color:var(--success)"><Icon name={icon} class="icon-lg" /></span>
+          <h2 class="h4" style="margin:16px 0 8px">{title}</h2>
+          <p>{text}</p>
+        </section>
+      ))}
+    </div>
+    <div class="two-col" style="margin-top:16px">
+      <section class="panel" style="border:1px solid var(--line)">
+        <h2 class="h3">Состояние товара — всегда явно</h2>
+        <div class="table-wrap" style="margin-top:18px">
+          <table class="table">
+            <thead><tr><th>Маркировка в КП</th><th>Что это значит</th></tr></thead>
+            <tbody>
+              <tr><td><span class="badge badge-success">Новое</span></td><td>Новое оборудование в заводской упаковке</td></tr>
+              <tr><td><span class="badge badge-primary">Новое, вскрытая упаковка</span></td><td>Новое, упаковка вскрыта для сборки, тестирования или проверки</td></tr>
+              <tr><td><span class="badge badge-warn">Восстановленное</span></td><td>Бывшее в эксплуатации, проверенное и протестированное, с нашей гарантией</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section class="dark-panel">
+        <h2 class="h3">Проверьте сами</h2>
+        <p class="lead" style="margin-top:8px">Серийный номер можно сверить на сайте производителя или в утилитах управления сервером (iDRAC, iLO, XClarity и др.). Если нужна помощь — подскажем, как это сделать.</p>
+        <button class="btn btn-white" type="button" data-quote style="margin-top:22px">Задать вопрос</button>
+      </section>
+    </div>
+    <p class="muted" style="margin-top:14px;font-size:13px">Состав документов зависит от категории товара и условий поставки и фиксируется в договоре. Формулировки о происхождении товара согласуйте с юристом перед запуском.</p>
+  </div>
+</Base>

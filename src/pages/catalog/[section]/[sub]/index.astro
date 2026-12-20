@@ -1,0 +1,37 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import Breadcrumbs from '../../../../components/Breadcrumbs.astro';
+import Listing from '../../../../components/Listing.astro';
+import { u } from '../../../../lib/url';
+import { sections, type Section, type Sub } from '../../../../data/taxonomy';
+import { productsIn, countIn } from '../../../../lib/catalog';
+
+export function getStaticPaths() {
+  return sections.flatMap((section) =>
+    section.subs.map((sub) => ({ params: { section: section.slug, sub: sub.slug }, props: { section, sub } })),
+  );
+}
+const { section, sub } = Astro.props as { section: Section; sub: Sub };
+const items = productsIn(section, sub);
+const crumbs: [string, string][] = [
+  ['Каталог', '/catalog/'],
+  [section.name, `/catalog/${section.slug}/`],
+  [sub.name, `/catalog/${section.slug}/${sub.slug}/`],
+];
+---
+<Base title={`${sub.name} — купить под заказ`} description={`${sub.name}: поставка под заказ для юрлиц, подбор конфигурации, НДС, доставка по России. Раздел «${section.name}».`} crumbs={crumbs}>
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    <div class="page-head">
+      <h1 class="h2">{sub.name}</h1>
+      <p class="lead">Раздел «{section.name}». Подберём модель и конфигурацию, пришлём КП с ценой и сроком поставки.</p>
+      <div class="subcats">
+        <a class="chip" href={u(`/catalog/${section.slug}/`)}>Все в разделе</a>
+        {section.subs.map((s) => (
+          <a class:list={['chip', { 'is-active': s.slug === sub.slug }]} href={u(`/catalog/${section.slug}/${s.slug}/`)}>{s.name}{countIn(section, s) > 0 && <span class="n">{countIn(section, s)}</span>}</a>
+        ))}
+      </div>
+    </div>
+    <Listing items={items} scopeName={sub.name} formId={`sub-${section.slug}-${sub.slug}`} dataUrl={`/catalog-data/${section.slug}.json`} sub={sub.slug} />
+  </div>
+</Base>

@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { site } from '../config/site';
+const r = site.requisites;
+const crumbs: [string, string][] = [['Реквизиты', '/requisites/']];
+const rows: [string, string][] = [
+  ['Полное наименование', site.legalName],
+  ['ИНН', r.inn],
+  ['КПП', r.kpp],
+  ['ОГРН', r.ogrn],
+  ['Юридический адрес', r.legalAddress],
+  ['Фактический адрес', site.contacts.address],
+  ['Телефон', site.contacts.phone],
+  ['E-mail', site.contacts.email],
+];
+---
+<Base title="Реквизиты" description={`Реквизиты ${site.legalName}.`} crumbs={crumbs}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title="Реквизиты" lead="Для заведения контрагента и подготовки договора. Карточку организации пришлём по запросу." />
+    <div class="table-wrap" style="max-width:860px">
+      <table class="table"><tbody>{rows.map(([k, v]) => <tr><th style="width:40%">{k}</th><td>{v}</td></tr>)}</tbody></table>
+    </div>
+    <p class="placeholder-note" style="margin-top:12px">Реквизиты — заглушки в src/config/site.ts</p>
+  </div>
+</Base>

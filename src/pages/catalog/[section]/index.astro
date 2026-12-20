@@ -1,0 +1,31 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import Listing from '../../../components/Listing.astro';
+import { u } from '../../../lib/url';
+import { sections, type Section } from '../../../data/taxonomy';
+import { productsIn, countIn } from '../../../lib/catalog';
+
+export function getStaticPaths() {
+  return sections.map((section) => ({ params: { section: section.slug }, props: { section } }));
+}
+const { section } = Astro.props as { section: Section };
+const items = productsIn(section);
+const crumbs: [string, string][] = [['Каталог', '/catalog/'], [section.name, `/catalog/${section.slug}/`]];
+---
+<Base title={`${section.name} — купить под заказ`} description={`${section.lead} Цена и срок поставки — в коммерческом предложении.`} crumbs={crumbs}>
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    <div class="page-head">
+      <h1 class="h2">{section.name}</h1>
+      <p class="lead">{section.lead}</p>
+      <div class="subcats">
+        <a class="chip is-active" href={u(`/catalog/${section.slug}/`)}>Все <span class="n">{items.length}</span></a>
+        {section.subs.map((sub) => (
+          <a class="chip" href={u(`/catalog/${section.slug}/${sub.slug}/`)}>{sub.name}{countIn(section, sub) > 0 && <span class="n">{countIn(section, sub)}</span>}</a>
+        ))}
+      </div>
+    </div>
+    <Listing items={items} scopeName={section.name} formId={`sec-${section.slug}`} dataUrl={`/catalog-data/${section.slug}.json`} />
+  </div>
+</Base>

@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import RequestForm from '../components/RequestForm.astro';
+import { site } from '../config/site';
+import { u } from '../lib/url';
+const crumbs: [string, string][] = [['Запрос КП', '/request/']];
+---
+<Base title="Запрос коммерческого предложения" description="Отправьте список моделей, парт-номера или спецификацию — пришлём КП с ценой и сроком поставки." crumbs={crumbs}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title="Запрос коммерческого предложения" lead={`Добавьте позиции из каталога, вставьте список парт-номеров или приложите спецификацию. Ответим ${site.terms.quoteTime}.`} />
+    <div class="aside-layout">
+      <div style="display:grid;gap:16px">
+        <section class="panel" style="border:1px solid var(--line)" data-req-page>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+            <h2 class="h3">Позиции в запросе <span class="muted" data-req-total></span></h2>
+            <button class="btn btn-ghost btn-sm" type="button" data-req-clear hidden><Icon name="trash-2" class="icon-sm" />Очистить</button>
+          </div>
+          <div data-req-list style="display:grid;gap:10px"></div>
+          <div class="empty" data-req-empty hidden>
+            <span class="ico"><Icon name="clipboard-list" class="icon-lg" /></span>
+            <h3 class="h4">Список запроса пуст</h3>
+            <p>Добавляйте модели из каталога кнопкой «В запрос» — или просто перечислите позиции в форме ниже.</p>
+            <a class="btn btn-soft" href={u('/catalog/')}>Перейти в каталог</a>
+          </div>
+        </section>
+        <section class="panel" style="border:1px solid var(--line)">
+          <h2 class="h3" style="margin-bottom:18px">Контакты и детали</h2>
+          <RequestForm id="request" variant="full" withItems submitLabel="Отправить запрос" source="request-page" />
+        </section>
+      </div>
+      <aside>
+        <div class="info-card">
+          <h3>Что будет дальше</h3>
+          <ol class="prose" style="padding-left:18px;font-size:15px">
+            <li>Инженер проверит совместимость и предложит аналоги, если позиция недоступна.</li>
+            <li>Менеджер пришлёт КП: цена с НДС, срок поставки, срок действия цены.</li>
+            <li>Согласуем договор или счёт и начнём поставку.</li>
+          </ol>
+        </div>
+        <div class="info-card">
+          <h3>Шаблон спецификации</h3>
+          <p>Удобнее всего — таблица с колонками: модель или PN, количество, комментарий.</p>
+          <a class="btn btn-soft btn-sm" style="margin-top:12px" href={u('/bom-template.csv')} download><Icon name="hard-drive-download" class="icon-sm" />Скачать шаблон CSV</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { getItems, setQty, removeItem, clearItems, onChange } from '../scripts/request-store';
+  const root = document.querySelector<HTMLElement>('[data-req-page]');
+  const base = document.documentElement.dataset.base || '';
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  function render() {
+    if (!root) return;
+    const items = getItems();
+    const list = root.querySelector<HTMLElement>('[data-req-list]')!;
+    root.querySelector<HTMLElement>('[data-req-empty]')!.hidden = items.length > 0;
+    root.querySelector<HTMLElement>('[data-req-clear]')!.hidden = items.length === 0;
+    root.querySelector('[data-req-total]')!.textContent = items.length ? `· ${items.length}` : '';
+    list.innerHTML = items
+      .map(
+        (i) => `<div class="req-item" data-key="${esc(i.key)}">
+          <div class="art"><svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" style="color:var(--ink-3)"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg></div>
+          <div><h3>${i.url ? `<a href="${esc(base + i.url)}">${esc(i.title)}</a>` : esc(i.title)}</h3>
+          ${i.pn ? `<div class="mono muted" style="font-size:13px;margin-top:4px">PN ${esc(i.pn)}</div>` : ''}
+          ${i.config ? `<div class="cfg-text">${esc(i.config)}</div>` : ''}</div>
+          <div class="qty"><button type="button" data-q="-1" aria-label="Меньше">−</button><input type="number" min="1" value="${i.qty}" aria-label="Количество" data-qi /><button type="button" data-q="1" aria-label="Больше">+</button></div>
+          <button class="icon-btn remove" type="button" data-rm aria-label="Удалить"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg></button>
+        </div>`,
+      )
+      .join('');
+  }
+  root?.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const row = t.closest<HTMLElement>('[data-key]');
+    if (t.closest('[data-req-clear]')) return clearItems();
+    if (!row) return;
+    const key = row.dataset.key!;
+    const input = row.querySelector<HTMLInputElement>('[data-qi]')!;
+    const q = t.closest<HTMLElement>('[data-q]');
+    if (q) setQty(key, Number(input.value) + Number(q.dataset.q));
+    if (t.closest('[data-rm]')) removeItem(key);
+  });
+  root?.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    const row = t.closest<HTMLElement>('[data-key]');
+    if (row && t.matches('[data-qi]')) setQty(row.dataset.key!, Number(t.value));
+  });
+  document.addEventListener('request:sent', () => clearItems());
+  onChange(render);
+  render();
+</script>

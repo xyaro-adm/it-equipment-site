@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Icon from '../../components/Icon.astro';
+import { u } from '../../lib/url';
+import { solutions } from '../../data/content';
+const crumbs: [string, string][] = [['Решения', '/solutions/']];
+---
+<Base title="Решения по задачам" description="Инфраструктура для ИИ, виртуализации, 1С и СУБД, хранения и резервного копирования, сети ЦОД и ЗИП для парка оборудования." crumbs={crumbs}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title="Решения по задачам" lead="Расскажите, что нужно запустить, — подберём серверы, хранение и сеть целиком и пришлём одно КП на весь проект." />
+    <div class="grid grid-3" style="--gap:12px">
+      {solutions.map((s, i) => (
+        <a class:list={['sol-card', { light: i > 0 }]} href={u(`/solutions/${s.slug}/`)}>
+          <div>
+            <span class="ico"><Icon name={s.icon} size="lg" stroke={1.6} /></span>
+            <h2 class="h3" style="margin-top:20px">{s.title}</h2>
+            <p>{s.short}</p>
+          </div>
+          <span class="link-arrow">Подробнее <Icon name="arrow-right" class="icon-sm" /></span>
+        </a>
+      ))}
+    </div>
+  </div>
+</Base>

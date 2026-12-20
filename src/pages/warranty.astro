@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+const t = site.terms;
+const crumbs: [string, string][] = [['Гарантия и сервис', '/warranty/']];
+---
+<Base title="Гарантия и сервис" description="Гарантия на новое и восстановленное оборудование, порядок обращения, подменный фонд и ЗИП." crumbs={crumbs}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title="Гарантия и сервис" lead="Гарантию фиксируем в договоре и сопровождаем оборудование после поставки." />
+    <div class="two-col">
+      <section class="panel" style="border:1px solid var(--line)">
+        <h2 class="h3">Сроки гарантии</h2>
+        <div class="table-wrap" style="margin-top:18px">
+          <table class="table">
+            <thead><tr><th>Состояние</th><th>Гарантия</th></tr></thead>
+            <tbody>
+              <tr><td>Новое оборудование</td><td>{t.warrantyNew}</td></tr>
+              <tr><td>Восстановленное оборудование</td><td>{t.warrantyRefurb}</td></tr>
+              <tr><td>Расширенная гарантия и сервисный контракт</td><td>по договору</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="placeholder-note" style="margin-top:12px"><Icon name="info" class="icon-sm" />Сроки — заглушка в src/config/site.ts</p>
+      </section>
+      <section class="panel" style="border:1px solid var(--line)">
+        <h2 class="h3">Как обратиться по гарантии</h2>
+        <ol class="prose" style="margin-top:12px;padding-left:20px">
+          <li>Напишите на {site.contacts.email} или позвоните: модель, серийный номер, описание проблемы, логи или фото.</li>
+          <li>Инженер проведёт удалённую диагностику.</li>
+          <li>Отправим замену из подменного фонда или примем оборудование на диагностику.</li>
+          <li>Срок рассмотрения обращения указан в положении о гарантии.</li>
+        </ol>
+      </section>
+    </div>
+    <div class="grid grid-3" style="--gap:12px;margin-top:16px">
+      <div class="info-card"><Icon name="refresh-cw" class="icon-lg" /><h3 style="margin-top:12px">Подменный фонд</h3><p>Для критичных позиций — замена до диагностики (advance replacement) по договору.</p></div>
+      <div class="info-card"><Icon name="wrench" class="icon-lg" /><h3 style="margin-top:12px">ЗИП для парка</h3><p>Поставка запчастей для оборудования без действующей поддержки производителя.</p></div>
+      <div class="info-card"><Icon name="headset" class="icon-lg" /><h3 style="margin-top:12px">Инженерная поддержка</h3><p>Консультации по прошивкам, совместимости и настройке.</p></div>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,192 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { site } from '../config/site';
+import { u, phoneHref } from '../lib/url';
+import { mainMenu, rightMenu, companyLinks } from '../data/menu';
+import { sections } from '../data/taxonomy';
+
+const { phone, email, telegram, max } = site.contacts;
+---
+{site.demoBanner && (
+  <div class="demo-bar">
+    <b>Демо-версия сайта.</b>{" "}<span class="demo-more">Название, контакты, реквизиты и условия — временные заглушки.{" "}</span>Заявки никуда не отправляются.
+  </div>
+)}
+
+<header class="site-header">
+  <div class="container">
+    <div class="hdr-top">
+      <button class="icon-btn mnav-toggle" type="button" data-mnav-open aria-label="Открыть меню" aria-controls="mnav">
+        <Icon name="menu" />
+      </button>
+      <Logo />
+      <span class="hdr-sep"></span>
+      <form class="hdr-search" action={u('/search/')} method="get" role="search">
+        <label class="sr-only" for="hdr-q">Поиск по модели или парт-номеру</label>
+        <input id="hdr-q" name="q" type="search" placeholder="Модель или парт-номер, например R760" autocomplete="off" />
+        <button type="submit" aria-label="Найти"><Icon name="search" /></button>
+      </form>
+      <span class="hdr-sep"></span>
+      <div class="hdr-contacts">
+        <a href={phoneHref(phone)} class="hdr-phone"><Icon name="phone" class="icon-sm" />{phone}</a>
+        <a href={`mailto:${email}`} class="hdr-mail">{email}</a>
+      </div>
+      <div class="hdr-actions">
+        <a class="icon-btn only-mobile" href={u('/search/')} aria-label="Поиск"><Icon name="search" /></a>
+        {max && <a class="icon-btn" href={max} target="_blank" rel="noopener" aria-label="Написать в MAX"><Icon name="message-circle" /></a>}
+        {telegram && <a class="icon-btn" href={telegram} target="_blank" rel="noopener" aria-label="Написать в Telegram"><Icon name="send" /></a>}
+        <a class="icon-btn" href={u('/request/')} aria-label="Список запроса">
+          <Icon name="clipboard-list" /><span class="count" data-req-count data-count="0"></span>
+        </a>
+        <button class="btn btn-accent" type="button" data-quote>Получить КП</button>
+      </div>
+    </div>
+
+    <nav class="hdr-nav" aria-label="Основное меню">
+      <button class="btn btn-primary btn-catalog" type="button" data-catalog-toggle aria-expanded="false" aria-controls="catalog-panel">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Каталог
+      </button>
+      <ul class="nav-list">
+        {mainMenu.map((item) => (
+          <li class:list={['nav-item', { 'has-drop': !!item.cols }]}>
+            {item.cols ? (
+              <>
+                <a class="nav-link" href={u(item.href)} data-drop-toggle aria-expanded="false">
+                  {item.label}<Icon name="chevron-down" />
+                </a>
+                <div class="dropdown">
+                  <div class="drop-cols">
+                    {item.cols.map((col) => (
+                      <div class="drop-col">
+                        {col.title && <h4>{col.href ? <a href={u(col.href)}>{col.title}</a> : col.title}</h4>}
+                        <ul>
+                          {col.links.map((l) => (
+                            <li><a class:list={{ all: l.all }} href={u(l.href)}>{l.label}</a></li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                  {item.foot && (
+                    <div class="drop-foot">
+                      <span>{item.foot}</span>
+                      <a class="link-arrow" href={u('/request/')}>Отправить спецификацию <Icon name="arrow-right" class="icon-sm" /></a>
+                    </div>
+                  )}
+                </div>
+              </>
+            ) : (
+              <a class="nav-link" href={u(item.href)}>{item.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+      <ul class="nav-list right">
+        {rightMenu.map((item) => (
+          <li class:list={['nav-item', { 'has-drop': !!item.cols }]}>
+            {item.cols ? (
+              <>
+                <a class="nav-link" href={u(item.href)} data-drop-toggle aria-expanded="false">{item.label}<Icon name="chevron-down" /></a>
+                <div class="dropdown compact">
+                  <ul class="drop-links">
+                    {companyLinks.map((l) => (
+                      <li><a href={u(l.href)}><Icon name={l.icon} />{l.label}</a></li>
+                    ))}
+                  </ul>
+                </div>
+              </>
+            ) : (
+              <a class="nav-link" href={u(item.href)}>{item.label}</a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- Компактная шапка при прокрутке -->
+<div class="hdr-sticky" data-sticky aria-hidden="true">
+  <div class="container">
+    <div class="hdr-top">
+      <button class="icon-btn mnav-toggle" type="button" data-mnav-open aria-label="Открыть меню" tabindex="-1"><Icon name="menu" /></button>
+      <Logo />
+      <button class="btn btn-primary btn-catalog" type="button" data-catalog-toggle aria-expanded="false" aria-controls="catalog-panel" tabindex="-1">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Каталог
+      </button>
+      <form class="hdr-search" action={u('/search/')} method="get" role="search">
+        <input name="q" type="search" placeholder="Модель или парт-номер" autocomplete="off" aria-label="Поиск" tabindex="-1" />
+        <button type="submit" aria-label="Найти" tabindex="-1"><Icon name="search" /></button>
+      </form>
+      <div class="hdr-actions">
+        <a class="icon-btn" href={u('/request/')} aria-label="Список запроса" tabindex="-1">
+          <Icon name="clipboard-list" /><span class="count" data-req-count data-count="0"></span>
+        </a>
+        <button class="btn btn-accent" type="button" data-quote tabindex="-1">Получить КП</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Каталог: мегаменю -->
+<div class="catalog-panel" id="catalog-panel" data-catalog-panel>
+  <div class="container">
+    <div class="catalog-inner">
+      <ul class="cat-list">
+        {sections.map((sec, i) => (
+          <li>
+            <a href={u(`/catalog/${sec.slug}/`)} data-cat-tab={sec.slug} class:list={{ 'is-active': i === 0 }}>
+              <Icon name={sec.icon} />{sec.name}<Icon name="chevron-right" class="chev" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      {sections.map((sec, i) => (
+        <div class="cat-pane" data-cat-pane={sec.slug} hidden={i !== 0}>
+          <div class="cat-pane-head">
+            <h3>{sec.name}</h3>
+            <a class="link-arrow" href={u(`/catalog/${sec.slug}/`)}>Весь раздел <Icon name="arrow-right" class="icon-sm" /></a>
+          </div>
+          <p>{sec.lead}</p>
+          <ul class="cat-subs">
+            {sec.subs.map((sub) => (
+              <li><a href={u(`/catalog/${sec.slug}/${sub.slug}/`)}>{sub.name}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+<div class="backdrop" data-backdrop></div>
+
+<!-- Мобильное меню -->
+<aside class="mnav" id="mnav" data-mnav aria-label="Меню" inert>
+  <div class="mnav-head">
+    <Logo />
+    <button class="icon-btn" type="button" data-mnav-close aria-label="Закрыть меню"><Icon name="x" /></button>
+  </div>
+  <div class="mnav-body">
+    <form class="hdr-search" action={u('/search/')} method="get" role="search" style="max-width:none;margin-bottom:10px">
+      <input name="q" type="search" placeholder="Модель или парт-номер" aria-label="Поиск" />
+      <button type="submit" aria-label="Найти"><Icon name="search" /></button>
+    </form>
+    <!-- Разделы каталога собираются скриптом из мегаменю (без дублирования разметки) -->
+    <div data-mnav-cats></div>
+    <template data-mnav-chev><Icon name="chevron-down" class="chev icon-sm" /></template>
+    <ul class="mnav-links">
+      <li><a href={u('/brands/')}>Бренды</a></li>
+      <li><a href={u('/solutions/')}>Решения</a></li>
+      <li><a href={u('/services/')}>Услуги</a></li>
+      <li><a href={u('/government/')}>Госзаказчикам</a></li>
+      {companyLinks.map((l) => <li><a href={u(l.href)}>{l.label}</a></li>)}
+    </ul>
+    <div class="mnav-contacts">
+      <a href={phoneHref(phone)}><Icon name="phone" />{phone}</a>
+      <a href={`mailto:${email}`}><Icon name="mail" />{email}</a>
+      <span class="muted">{site.contacts.hours}</span>
+      <button class="btn btn-accent btn-block" type="button" data-quote>Получить КП</button>
+    </div>
+  </div>
+</aside>

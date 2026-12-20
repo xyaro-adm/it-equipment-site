@@ -1,0 +1,12 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+interface Props { crumbs: [string, string][]; title: string; lead?: string; eyebrow?: string }
+const { crumbs, title, lead, eyebrow } = Astro.props;
+---
+<Breadcrumbs items={crumbs} />
+<div class="page-head" style="margin-bottom:24px">
+  {eyebrow && <span class="eyebrow" style="margin-bottom:10px">{eyebrow}</span>}
+  <h1 class="h2">{title}</h1>
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
+</div>

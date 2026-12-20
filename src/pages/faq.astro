@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { faq } from '../data/content';
+const crumbs: [string, string][] = [['Вопросы и ответы', '/faq/']];
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.join(' ') } })),
+}];
+---
+<Base title="Вопросы и ответы" description="Ответы на частые вопросы о поставке оборудования под заказ: цены, сроки, НДС, гарантия, подлинность, госзакупки." crumbs={crumbs} jsonLd={jsonLd}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title="Вопросы и ответы" />
+    <div class="aside-layout">
+      <div class="faq">
+        {faq.map((f, i) => (
+          <details open={i === 0}>
+            <summary>{f.q}<Icon name="plus" /></summary>
+            <div class="answer">{f.a.map((p) => <p>{p}</p>)}</div>
+          </details>
+        ))}
+      </div>
+      <aside>
+        <div class="dark-panel" style="padding:28px">
+          <h2 class="h3">Не нашли ответ?</h2>
+          <p class="lead" style="margin-top:8px;font-size:16px">Задайте вопрос — ответим в рабочее время.</p>
+          <button class="btn btn-white" type="button" data-quote style="margin-top:18px">Задать вопрос</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</Base>

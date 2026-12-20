@@ -1,0 +1,282 @@
+---
+/**
+ * Список товаров с фильтрами.
+ * В HTML отдаются первые PAGE карточек (их видят поисковики и пользователь без JS).
+ * Полный набор для фильтров, сортировки и «Показать ещё» — компактный JSON:
+ * при небольшом списке он встроен в страницу, при большом подгружается из dataUrl.
+ */
+import Icon from './Icon.astro';
+import ProductCard from './ProductCard.astro';
+import RequestForm from './RequestForm.astro';
+import { u } from '../lib/url';
+import { cardRecord, type CatalogItem } from '../lib/catalog';
+import { artKinds, artSize } from '../lib/art';
+import { sections } from '../data/taxonomy';
+
+interface Props {
+  items: CatalogItem[];
+  /** Название раздела для пустого состояния */
+  scopeName: string;
+  formId: string;
+  /** JSON со всеми товарами раздела или бренда (src/pages/catalog-data/[key].json.ts) */
+  dataUrl: string;
+  /** Оставить из dataUrl только эту подкатегорию */
+  sub?: string;
+}
+const { items, scopeName, formId, dataUrl, sub } = Astro.props;
+const PAGE = 24;
+
+const brandCounts = new Map<string, number>();
+items.forEach((p) => brandCounts.set(p.brand, (brandCounts.get(p.brand) ?? 0) + 1));
+const brandsSorted = [...brandCounts.entries()].sort((a, b) => b[1] - a[1]);
+const secCounts = sections
+  .map((s) => [s, items.filter((p) => p.sec.num === s.num).length] as const)
+  .filter(([, n]) => n > 0);
+const years = [...new Set(items.map((p) => Number(p.year)).filter(Boolean))].sort((a, b) => b - a);
+const refurbCount = items.filter((p) => p.refurbOk).length;
+const inline = items.length <= PAGE;
+const json = inline ? JSON.stringify(items.map(cardRecord)).replace(/</g, '\\u003c') : '';
+const artSizes = JSON.stringify(Object.fromEntries(artKinds.map((k) => [k, Object.values(artSize(k))])));
+---
+{items.length === 0 ? (
+  <div class="two-col" style="margin-top:18px">
+    <div class="empty">
+      <span class="ico"><Icon name="package" class="icon-lg" /></span>
+      <h2 class="h3">Раздел «{scopeName}» наполняется</h2>
+      <p>Каталог моделей этого раздела появится на сайте в ближайшее время. Уже сейчас можно запросить любую позицию: пришлите модель, парт-номер или спецификацию — подберём и пришлём КП.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <a class="btn btn-soft" href={u('/search/')}><Icon name="search" />Поиск по PN</a>
+        <a class="btn btn-outline" href={u('/catalog/')}>Другие разделы</a>
+      </div>
+    </div>
+    <div class="panel" style="border:1px solid var(--line)">
+      <h2 class="h3">Запросить позиции из раздела</h2>
+      <p class="muted" style="margin:8px 0 20px">Ответим с ценой и сроком поставки.</p>
+      <RequestForm id={formId} variant="compact" submitLabel="Запросить КП" source={`catalog:${scopeName}`} />
+    </div>
+  </div>
+) : (
+  <div
+    class="listing"
+    data-listing
+    data-total={items.length}
+    data-src={inline ? undefined : u(dataUrl)}
+    data-sub={sub}
+    data-art={artSizes}
+  >
+    {inline && <script type="application/json" data-items set:html={json} />}
+    <aside class="filters" data-filters aria-label="Фильтры">
+      <div class="filter-head">
+        <b>Фильтры</b>
+        <button class="icon-btn" type="button" data-filters-close aria-label="Закрыть фильтры"><Icon name="x" /></button>
+      </div>
+      <div class="filter-group">
+        <h4>Поиск в разделе</h4>
+        <input class="input" type="search" data-f-q placeholder="Модель, серия, PN" style="height:44px" />
+      </div>
+      {secCounts.length > 1 && (
+        <div class="filter-group">
+          <h4>Раздел</h4>
+          <div class="opts">
+            {secCounts.map(([s, n]) => (
+              <label class="check"><input type="checkbox" data-f-sec value={String(s.num)} /><span>{s.name}</span><span class="n">{n}</span></label>
+            ))}
+          </div>
+        </div>
+      )}
+      {brandsSorted.length > 1 && (
+        <div class="filter-group">
+          <h4>Бренд</h4>
+          <div class="opts" data-scroll={brandsSorted.length > 12 ? '' : undefined}>
+            {brandsSorted.map(([b, n]) => (
+              <label class="check"><input type="checkbox" data-f-brand value={b} /><span>{b}</span><span class="n">{n}</span></label>
+            ))}
+          </div>
+        </div>
+      )}
+      {refurbCount > 0 && (
+        <div class="filter-group">
+          <h4>Состояние</h4>
+          <div class="opts">
+            <label class="check"><input type="checkbox" data-f-refurb /><span>Доступно восстановленное</span><span class="n">{refurbCount}</span></label>
+          </div>
+        </div>
+      )}
+      {years.length > 1 && (
+        <div class="filter-group">
+          <h4>Год выхода</h4>
+          <div class="opts">
+            {years.map((y) => (
+              <label class="check"><input type="checkbox" data-f-year value={String(y)} /><span>{y}</span></label>
+            ))}
+          </div>
+        </div>
+      )}
+      <button class="btn btn-ghost btn-sm" type="button" data-f-reset style="margin-top:12px"><Icon name="x" class="icon-sm" />Сбросить фильтры</button>
+      <button class="btn btn-primary btn-block filters-apply" type="button" data-filters-close>Показать</button>
+    </aside>
+
+    <div>
+      <div class="toolbar">
+        <span class="count">Найдено: <b data-count>{items.length}</b></span>
+        <div class="right">
+          <button class="btn btn-soft btn-sm btn-filters" type="button" data-filters-open><Icon name="sliders-horizontal" class="icon-sm" />Фильтры</button>
+          <label class="sr-only" for={`${formId}-sort`}>Сортировка</label>
+          <select id={`${formId}-sort`} data-sort>
+            <option value="default">По популярности</option>
+            <option value="new">Сначала новые</option>
+            <option value="az">По названию</option>
+          </select>
+        </div>
+      </div>
+      <div class="products" data-grid aria-live="polite">
+        {items.slice(0, PAGE).map((p) => <ProductCard p={p} />)}
+      </div>
+      <div class="empty" data-no-results hidden style="margin-top:12px">
+        <span class="ico"><Icon name="search" class="icon-lg" /></span>
+        <h2 class="h3">Ничего не нашлось</h2>
+        <p>Попробуйте изменить фильтры или пришлите запрос — найдём модель под заказ.</p>
+        <button class="btn btn-primary" type="button" data-quote>Оставить заявку</button>
+      </div>
+      <div class="load-more">
+        <button class="btn btn-outline" type="button" data-more hidden={items.length <= PAGE}>
+          Показать ещё <span class="muted" data-more-n>{Math.min(PAGE, items.length - PAGE)}</span>
+        </button>
+      </div>
+      <div class="ask-card" style="margin-top:16px;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;min-height:0">
+        <div>
+          <h3 style="font-size:21px">Не нашли модель или нужен аналог?</h3>
+          <p style="margin-top:6px">Пришлите парт-номер или спецификацию — подберём и проверим совместимость.</p>
+        </div>
+        <a class="btn btn-white" href={u('/request/')}>Отправить спецификацию</a>
+      </div>
+    </div>
+  </div>
+)}
+
+<script>
+  type Rec = {
+    t: string; u: string; b: string; s?: string; n?: string; c: number; y?: number | string; r?: 1;
+    pn?: string; se?: string; a: string; g?: string[]; sp?: [string, string][]; cf?: 1; _q?: string;
+  };
+  const PAGE = 24;
+  const root = document.querySelector<HTMLElement>('[data-listing]');
+  if (root) {
+    const base = document.documentElement.dataset.base || '';
+    const artSizes: Record<string, [number, number]> = JSON.parse(root.dataset.art || '{}');
+    const grid = root.querySelector<HTMLElement>('[data-grid]')!;
+    const q = root.querySelector<HTMLInputElement>('[data-f-q]')!;
+    const sort = root.querySelector<HTMLSelectElement>('[data-sort]')!;
+    const count = root.querySelector('[data-count]')!;
+    const none = root.querySelector<HTMLElement>('[data-no-results]')!;
+    const more = root.querySelector<HTMLButtonElement>('[data-more]')!;
+    const moreN = root.querySelector<HTMLElement>('[data-more-n]')!;
+    const filters = root.querySelector<HTMLElement>('[data-filters]')!;
+    let limit = PAGE;
+    let data: Rec[] | null = null;
+    let loading: Promise<Rec[]> | null = null;
+
+    const esc = (s: unknown) =>
+      String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+    function load(): Promise<Rec[]> {
+      if (data) return Promise.resolve(data);
+      if (!loading) {
+        const inline = root!.querySelector('script[data-items]');
+        const src = root!.dataset.src;
+        const sub = root!.dataset.sub;
+        loading = (inline ? Promise.resolve(JSON.parse(inline.textContent || '[]')) : fetch(src!).then((r) => r.json()))
+          .then((rows: Rec[]) => {
+            data = sub ? rows.filter((d) => d.s === sub) : rows;
+            data.forEach((d) => {
+              d._q = [d.t, d.pn, d.b, d.se, d.n, ...(d.sp ?? []).map((x) => x[1])].filter(Boolean).join(' ').toLowerCase();
+            });
+            return data;
+          })
+          .catch(() => {
+            loading = null;
+            return [];
+          });
+      }
+      return loading;
+    }
+
+    // Разметка совпадает с src/components/ProductCard.astro.
+    function card(d: Rec): string {
+      const [w, h] = artSizes[d.a] ?? [660, 120];
+      const badges = d.g?.length
+        ? d.g.map((t) => `<span class="badge badge-dark">${esc(t)}</span>`).join('')
+        : d.n ? `<span class="badge">${esc(d.n)}</span>` : '';
+      const sub = d.pn ? `<div class="pn mono">PN ${esc(d.pn)}</div>` : d.se ? `<div class="pn">${esc(d.b)} · ${esc(d.se)}</div>` : '';
+      const specs = d.sp?.length
+        ? `<dl>${d.sp.map(([k, v]) => `<div>${k ? `<dt>${esc(k)}</dt>` : ''}<dd>${esc(v)}</dd></div>`).join('')}</dl>`
+        : '';
+      return `<article class="pcard" data-product-card>
+  <div class="pcard-top"><div>${badges}</div><div class="pcard-state">Новое${d.r ? ' / восст.' : ''}<br /><span class="ok">Под заказ</span></div></div>
+  <div class="pcard-art"><img class="art" src="${base}/art/${esc(d.a)}.svg" width="${w}" height="${h}" alt="" loading="lazy" decoding="async" /></div>
+  <h3><a href="${esc(base + d.u)}">${esc(d.t)}</a></h3>
+  ${sub}${specs}
+  <div class="pcard-price"><b>Цена по запросу</b><span>Срок и цена — в КП · с НДС</span></div>
+  <div class="pcard-actions">
+    <button class="btn btn-outline" type="button" data-quote data-product="${esc(d.t)}">Запросить КП</button>
+    <a class="btn btn-primary" href="${esc(base + d.u + (d.cf ? '#config' : ''))}">${d.cf ? 'Конфигурировать' : 'Подробнее'}</a>
+  </div>
+</article>`;
+    }
+
+    const checked = (sel: string) =>
+      Array.from(root.querySelectorAll<HTMLInputElement>(sel)).filter((c) => c.checked).map((c) => c.value);
+
+    async function apply() {
+      root!.classList.add('is-loading');
+      const all = await load();
+      root!.classList.remove('is-loading');
+      if (!all.length) return;
+      const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const brands = checked('[data-f-brand]');
+      const secs = checked('[data-f-sec]');
+      const years = checked('[data-f-year]');
+      const refurb = root!.querySelector<HTMLInputElement>('[data-f-refurb]')?.checked;
+      let list = all.filter(
+        (d) =>
+          words.every((w) => d._q!.includes(w)) &&
+          (!brands.length || brands.includes(d.b)) &&
+          (!secs.length || secs.includes(String(d.c))) &&
+          (!years.length || years.includes(String(d.y ?? ''))) &&
+          (!refurb || d.r === 1),
+      );
+      if (sort.value === 'new') list = [...list].sort((a, b) => Number(b.y || 0) - Number(a.y || 0));
+      if (sort.value === 'az') list = [...list].sort((a, b) => a.t.localeCompare(b.t, 'ru'));
+      grid.innerHTML = list.slice(0, limit).map(card).join('');
+      count.textContent = String(list.length);
+      none.hidden = list.length > 0;
+      const rest = list.length - Math.min(limit, list.length);
+      more.hidden = rest <= 0;
+      moreN.textContent = String(Math.min(PAGE, rest));
+    }
+
+    const reset = () => { limit = PAGE; apply(); };
+    root.addEventListener('change', (e) => {
+      if ((e.target as HTMLElement).matches('input[type=checkbox], select')) reset();
+    });
+    let t: number | undefined;
+    q.addEventListener('input', () => { clearTimeout(t); t = window.setTimeout(reset, 150); });
+    more.addEventListener('click', () => { limit += PAGE; apply(); });
+    root.querySelector('[data-f-reset]')?.addEventListener('click', () => {
+      root.querySelectorAll<HTMLInputElement>('.filters input[type=checkbox]').forEach((c) => (c.checked = false));
+      q.value = '';
+      sort.value = 'default';
+      reset();
+    });
+    root.querySelectorAll('[data-filters-open]').forEach((b) => b.addEventListener('click', () => filters.classList.add('is-open')));
+    root.querySelectorAll('[data-filters-close]').forEach((b) => b.addEventListener('click', () => filters.classList.remove('is-open')));
+
+    // Фильтры из адреса: ?q=…&brand=…
+    const params = new URLSearchParams(location.search);
+    const brandParam = params.get('brand');
+    if (params.get('q')) q.value = params.get('q')!;
+    if (brandParam)
+      root.querySelectorAll<HTMLInputElement>('[data-f-brand]').forEach((c) => (c.checked = c.value.toLowerCase() === brandParam.toLowerCase()));
+    if (params.get('q') || brandParam) apply();
+  }
+</script>

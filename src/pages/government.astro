@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import RequestForm from '../components/RequestForm.astro';
+import { u } from '../lib/url';
+import { site } from '../config/site';
+const crumbs: [string, string][] = [['Госзаказчикам', '/government/']];
+---
+<Base title="Госзаказчикам: 44-ФЗ и 223-ФЗ" description="КП для обоснования начальной цены, документы для заявки и поставка оборудования по 44-ФЗ и 223-ФЗ с учётом национального режима." crumbs={crumbs}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title="Госзаказчикам и тендерным отделам" lead="Помогаем на всех этапах закупки: от обоснования начальной цены до поставки и закрывающих документов." />
+    <div class="aside-layout">
+      <div style="display:grid;gap:16px">
+        <section class="grid grid-2" style="--gap:12px">
+          <div class="info-card"><Icon name="receipt-text" class="icon-lg" /><h3 style="margin-top:12px">КП для обоснования НМЦК</h3><p>Коммерческое предложение в нужной форме с реквизитами, сроком действия и подписью — обычно за 1 рабочий день.</p></div>
+          <div class="info-card"><Icon name="file-text" class="icon-lg" /><h3 style="margin-top:12px">Документы для заявки</h3><p>Карточка организации, выписки, шаблоны договора, спецификации и описание объекта закупки.</p></div>
+          <div class="info-card"><Icon name="landmark" class="icon-lg" /><h3 style="margin-top:12px">44-ФЗ и 223-ФЗ</h3><p>Участвуем в закупках на электронных площадках, работаем по ЭДО, предоставляем обеспечение по условиям закупки.</p></div>
+          <div class="info-card"><Icon name="scale" class="icon-lg" /><h3 style="margin-top:12px">Помощь с ТЗ</h3><p>Поможем сформулировать технические требования без привязки к одному производителю.</p></div>
+        </section>
+        <section class="panel" style="border:1px solid var(--line)">
+          <h2 class="h3">Важно про национальный режим</h2>
+          <div class="prose" style="margin-top:12px">
+            <p>Для части радиоэлектронной продукции, включая серверное оборудование, действуют запреты и ограничения на допуск иностранных товаров в закупках по 44-ФЗ и 223-ФЗ (постановление Правительства РФ № 1875). Поэтому мы заранее проверяем, какие позиции можно поставить по вашей закупке, и честно говорим, если иностранное оборудование не подходит.</p>
+            <p>Если закупка требует товаров российского происхождения, подскажем, где искать варианты, или подготовим КП только на те позиции, для которых ограничения не действуют.</p>
+          </div>
+          <p class="placeholder-note" style="margin-top:12px"><Icon name="info" class="icon-sm" />Текст раздела согласуйте с юристом перед запуском</p>
+        </section>
+      </div>
+      <aside>
+        <div class="panel" style="border:1px solid var(--line);padding:24px">
+          <h2 class="h3">Запросить КП для закупки</h2>
+          <p class="muted" style="margin:6px 0 18px;font-size:15px">Укажите номер закупки или приложите ТЗ.</p>
+          <RequestForm id="gov" variant="compact" submitLabel="Запросить КП" source="government" />
+        </div>
+        <a class="info-card" href={u('/requisites/')} style="display:flex;align-items:center;gap:12px"><Icon name="building-2" /><span><b>Реквизиты {site.legalName}</b><br /><span class="muted" style="font-size:14px">Карточка организации</span></span></a>
+      </aside>
+    </div>
+  </div>
+</Base>

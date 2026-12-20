@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { u } from '../lib/url';
+const crumbs: [string, string][] = [['Поиск', '/search/']];
+---
+<Base title="Поиск по каталогу" description="Поиск оборудования по модели, серии и парт-номеру." crumbs={crumbs} noindex>
+  <div class="container">
+    <PageHead crumbs={crumbs} title="Поиск по каталогу" lead="Ищите по модели, серии, бренду или парт-номеру. Не нашли — отправьте запрос, найдём под заказ." />
+    <form class="hdr-search" style="max-width:760px" data-search-form role="search">
+      <label class="sr-only" for="s-q">Запрос</label>
+      <input id="s-q" name="q" type="search" placeholder="Например: R760, ProLiant Gen11, ConnectX-7" autocomplete="off" style="height:56px;font-size:17px;background:#fff;border-color:var(--line-2)" />
+      <button type="submit" aria-label="Найти" style="top:8px"><Icon name="search" /></button>
+    </form>
+    <p class="muted" style="margin-top:14px" data-search-status></p>
+    <div style="display:grid;gap:10px;margin-top:14px" data-search-results></div>
+    <div class="empty" data-search-empty hidden style="margin-top:14px">
+      <span class="ico"><Icon name="search" class="icon-lg" /></span>
+      <h2 class="h3">По запросу ничего не нашлось</h2>
+      <p>Каталог на сайте ещё пополняется. Отправьте модель или парт-номер — найдём под заказ и пришлём КП.</p>
+      <button class="btn btn-primary" type="button" data-quote>Запросить позицию</button>
+    </div>
+  </div>
+</Base>
+
+<script>
+  type Row = { t: string; u: string; b: string; s: string; pn: string; c: string; k: string; h?: string; cat?: boolean };
+  const base = document.documentElement.dataset.base || '';
+  const form = document.querySelector<HTMLFormElement>('[data-search-form]')!;
+  const input = form.querySelector<HTMLInputElement>('input')!;
+  const out = document.querySelector<HTMLElement>('[data-search-results]')!;
+  const status = document.querySelector<HTMLElement>('[data-search-status]')!;
+  const empty = document.querySelector<HTMLElement>('[data-search-empty]')!;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е');
+  let data: Row[] | null = null;
+  async function load() {
+    if (!data) {
+      data = (await (await fetch(`${base}/search-index.json`)).json()) as Row[];
+      data.forEach((r) => {
+        r.h = norm(`${r.t} ${r.b} ${r.s} ${r.pn} ${r.c} ${r.k}`);
+        r.cat = !r.b && !r.pn;
+      });
+    }
+    return data;
+  }
+  async function run(q: string) {
+    const words = norm(q).split(/\s+/).filter(Boolean);
+    history.replaceState(null, '', q ? `?q=${encodeURIComponent(q)}` : location.pathname);
+    if (!words.length) { out.innerHTML = ''; status.textContent = ''; empty.hidden = true; return; }
+    const rows = await load();
+    const phrase = words.join(' ');
+    // Сначала разделы каталога, затем совпадения в названии и PN, затем остальные.
+    const rank = (r: Row) => (r.cat ? 0 : norm(`${r.t} ${r.pn}`).includes(phrase) ? 1 : 2);
+    const matched = rows.filter((r) => words.every((w) => r.h!.includes(w))).sort((a, b) => rank(a) - rank(b));
+    const found = matched.slice(0, 100);
+    status.textContent = matched.length
+      ? `Найдено: ${matched.length}${matched.length > found.length ? ` · показаны первые ${found.length}, уточните запрос` : ''}`
+      : '';
+    empty.hidden = matched.length > 0;
+    out.innerHTML = found.map((r) => `<a class="info-card" href="${esc(base + r.u)}" style="display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center">
+      <span><b style="font-size:17px">${esc(r.t)}</b><br><span class="muted" style="font-size:14px">${esc([r.c, r.b, r.s].filter(Boolean).join(' · '))}</span>${r.pn ? `<br><span class="mono" style="font-size:13px">PN ${esc(r.pn)}</span>` : ''}</span>
+      <span class="link-arrow">Открыть →</span></a>`).join('');
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); run(input.value); });
+  let timer: number | undefined;
+  input.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => run(input.value), 200); });
+  const q0 = new URLSearchParams(location.search).get('q') || '';
+  input.value = q0;
+  if (q0) run(q0);
+  input.focus();
+</script>

@@ -1,0 +1,26 @@
+---
+/**
+ * Иллюстрация оборудования: внешний SVG-файл /art/<вид>.svg (рисунки — в src/lib/art.ts).
+ * Когда появятся фото, сюда можно передать src фотографии.
+ */
+import { artSize } from '../lib/art';
+import { u } from '../lib/url';
+interface Props {
+  kind?: string;
+  class?: string;
+  label?: string;
+  /** Первая иллюстрация на экране — грузить сразу. */
+  eager?: boolean;
+}
+const { kind = 'server-2u', class: cls = '', label = '', eager = false } = Astro.props;
+const { w, h } = artSize(kind);
+---
+<img
+  class={['art', cls].filter(Boolean).join(' ')}
+  src={u(`/art/${kind}.svg`)}
+  width={w}
+  height={h}
+  alt={label}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+/>

@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { u } from '../../lib/url';
+import { brands } from '../../data/brands';
+import { productsOfBrand } from '../../lib/catalog';
+const crumbs: [string, string][] = [['Бренды', '/brands/']];
+const groups = [...new Set(brands.map((b) => b.group))];
+---
+<Base title="Бренды и производители" description="Производители серверов, СХД, сетевого оборудования и компонентов в каталоге: Dell, HPE, Lenovo, Supermicro, Cisco, NVIDIA, AMD, Intel и другие." crumbs={crumbs}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title="Бренды" lead={`${brands.length} производителей серверов, систем хранения, сетевого оборудования и компонентов. Поставляем под заказ и подбираем аналоги, если модель недоступна.`} />
+    <div class="brand-grid" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr))">
+      {brands.map((b) => (
+        <a class="brand-tile" style="height:auto;min-height:128px;align-items:flex-start;text-align:left;padding:18px" href={u(`/brands/${b.slug}/`)}>
+          <b>{b.name}</b>
+          <span>{b.lines.slice(0, 4).join(' · ')}</span>
+          {productsOfBrand(b.name).length > 0 && <span class="badge badge-primary" style="margin-top:6px">{productsOfBrand(b.name).length} в каталоге</span>}
+        </a>
+      ))}
+    </div>
+    <p class="muted" style="margin-top:20px;font-size:13.5px">Группы брендов: {groups.length}. Названия и товарные знаки принадлежат их правообладателям и используются для обозначения товаров. Статус официального партнёра на сайте не заявляется.</p>
+  </div>
+</Base>

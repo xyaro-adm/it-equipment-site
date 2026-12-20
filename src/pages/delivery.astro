@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+import { u } from '../lib/url';
+const t = site.terms;
+const crumbs: [string, string][] = [['Доставка и оплата', '/delivery/']];
+---
+<Base title="Доставка и оплата" description={`Доставка оборудования по России, оплата по счёту с НДС ${t.vatRate}%, документы через ЭДО.`} crumbs={crumbs}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title="Доставка и оплата" lead="Работаем с юрлицами и ИП по всей России. Все условия фиксируем в КП и договоре." />
+    <div class="grid grid-3" style="--gap:12px">
+      <section class="info-card" style="padding:28px">
+        <Icon name="truck" class="icon-lg" /><h2 class="h4" style="margin:14px 0 10px">Доставка</h2>
+        <ul class="checklist" style="gap:8px;font-size:15px">
+          <li><Icon name="check" class="icon-sm" />Транспортные компании — в любой город России</li>
+          <li><Icon name="check" class="icon-sm" />Курьер по городу присутствия</li>
+          <li><Icon name="check" class="icon-sm" />Доставка в дата-центр с подъёмом и заносом</li>
+          <li><Icon name="check" class="icon-sm" />Страхование груза и надёжная упаковка</li>
+        </ul>
+      </section>
+      <section class="info-card" style="padding:28px">
+        <Icon name="wallet" class="icon-lg" /><h2 class="h4" style="margin:14px 0 10px">Оплата</h2>
+        <ul class="checklist" style="gap:8px;font-size:15px">
+          <li><Icon name="check" class="icon-sm" />Безналичный расчёт по счёту или договору</li>
+          <li><Icon name="check" class="icon-sm" />Цены с НДС {t.vatRate}%</li>
+          <li><Icon name="check" class="icon-sm" />Предоплата или поэтапная оплата</li>
+          <li><Icon name="check" class="icon-sm" />Отсрочка — для постоянных клиентов по договору</li>
+        </ul>
+      </section>
+      <section class="info-card" style="padding:28px">
+        <Icon name="file-text" class="icon-lg" /><h2 class="h4" style="margin:14px 0 10px">Документы</h2>
+        <ul class="checklist" style="gap:8px;font-size:15px">
+          <li><Icon name="check" class="icon-sm" />Договор поставки, счёт, УПД</li>
+          <li><Icon name="check" class="icon-sm" />Электронный документооборот (ЭДО)</li>
+          <li><Icon name="check" class="icon-sm" />Спецификация с серийными номерами</li>
+          <li><Icon name="check" class="icon-sm" />Гарантийный талон</li>
+        </ul>
+      </section>
+    </div>
+    <section class="panel" style="border:1px solid var(--line);margin-top:16px">
+      <h2 class="h3">Сроки</h2>
+      <p class="prose" style="margin-top:10px">Типичный срок поставки под заказ — {t.leadTime}. Точный срок по каждой позиции указываем в КП, о статусе заказа сообщаем на каждом этапе. Подробнее — в разделе <a href={u('/how-we-work/')}>«Как мы работаем»</a>.</p>
+    </section>
+  </div>
+</Base>

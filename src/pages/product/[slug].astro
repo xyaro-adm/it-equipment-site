@@ -1,0 +1,295 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import Icon from '../../components/Icon.astro';
+import ProductArt from '../../components/ProductArt.astro';
+import { site } from '../../config/site';
+import { u } from '../../lib/url';
+import { catalog, cardSpecsOf, type CatalogItem } from '../../lib/catalog';
+
+export function getStaticPaths() {
+  return catalog.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: CatalogItem };
+const t = site.terms;
+const keySpecs = cardSpecsOf(p);
+const crumbs: [string, string][] = [
+  ['Каталог', '/catalog/'],
+  [p.sec.name, `/catalog/${p.sec.slug}/`],
+  ...(p.sub ? ([[p.sub.name, `/catalog/${p.sec.slug}/${p.sub.slug}/`]] as [string, string][]) : []),
+  [p.model, p.url],
+];
+const description = p.summary || `${p.displayTitle}: ${p.keySpecs ?? ''}. Поставка под заказ, цена и срок — в КП.`;
+const jsonLd = [{
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: p.displayTitle,
+  brand: { '@type': 'Brand', name: p.brand },
+  model: p.model,
+  ...(p.pn ? { sku: p.pn, mpn: p.pn } : {}),
+  category: [p.sec.name, p.sub?.name].filter(Boolean).join(' / '),
+  description,
+  url: new URL(u(p.url), Astro.site).toString(),
+}];
+const related = [
+  ['Процессоры', '/catalog/komplektuyushchie/protsessory/'],
+  ['Серверная память', '/catalog/komplektuyushchie/servernaya-pamyat/'],
+  ['RAID-контроллеры', '/catalog/komplektuyushchie/raid-kontrollery/'],
+  ['SSD NVMe', '/catalog/nakopiteli-i-skhd/ssd-nvme/'],
+  ['Сетевые карты', '/catalog/setevoe-oborudovanie/setevye-karty-ethernet/'],
+  ['Трансиверы', '/catalog/optika-i-kabeli/opticheskie-transivery/'],
+  ['Блоки питания', '/catalog/zip/bloki-pitaniya/'],
+  ['Рельсы', '/catalog/zip/relsy-i-kabel-organayzery/'],
+];
+const addData = { slug: p.slug, title: p.displayTitle, pn: p.pn ?? '', url: p.url, art: p.artKind };
+---
+<Base title={`${p.displayTitle} — купить под заказ`} description={description} crumbs={crumbs} jsonLd={jsonLd}>
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+
+    <div class="product">
+      <div class="gallery">
+        <div class="gallery-main">
+          <div class="badges">
+            {p.tags?.map((tag) => <span class="badge badge-dark">{tag}</span>)}
+            <span class="badge badge-success"><span class="dot"></span>Под заказ</span>
+          </div>
+          <ProductArt kind={p.artKind} label={`Иллюстрация: ${p.displayTitle}`} eager />
+        </div>
+        <p class="gallery-note">Иллюстрация. Фото конкретного экземпляра — в фотоотчёте входного контроля.</p>
+      </div>
+
+      <div class="pinfo">
+        <h1>{p.displayTitle}</h1>
+        <div class="pmeta">
+          <span>Бренд: {p.brandSlug ? <a href={u(`/brands/${p.brandSlug}/`)}><b>{p.brand}</b></a> : <b>{p.brand}</b>}</span>
+          {p.series && <span>Серия: <b>{p.series}</b></span>}
+          {p.year && <span>Год выхода: <b>{p.year}</b></span>}
+          {p.pn ? (
+            <button class="pn-copy" type="button" data-copy={p.pn} title="Скопировать парт-номер">PN {p.pn}<Icon name="copy" /></button>
+          ) : (
+            <span>Парт-номер: <b>подбирается под конфигурацию</b></span>
+          )}
+        </div>
+        {p.summary && <p class="psummary">{p.summary}</p>}
+        {keySpecs.length > 0 && (
+          <dl class="kv">
+            {keySpecs.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+          </dl>
+        )}
+        <a class="link-arrow" style="margin-top:12px" href="#specs">Все характеристики <Icon name="arrow-right" class="icon-sm" /></a>
+
+        <div class="pbuy">
+          <div class="pbuy-row">
+            <div class="pprice">
+              <b>Цена по запросу</b>
+              <span>С НДС {t.vatRate}% · цена фиксируется в КП на {t.priceValidity}</span>
+            </div>
+            <div class="pstatus">
+              <div><Icon name="check" />{p.refurbOk ? 'Новое или восстановленное' : 'Новое'}</div>
+              <div><Icon name="clock" />Срок поставки: {t.leadTime}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap">
+            <div class="qty">
+              <button type="button" data-step="-1" aria-label="Меньше"><Icon name="minus" class="icon-sm" /></button>
+              <input id="buy-qty" type="number" min="1" max="999" value="1" aria-label="Количество" />
+              <button type="button" data-step="1" aria-label="Больше"><Icon name="plus" class="icon-sm" /></button>
+            </div>
+            <span class="muted" style="font-size:14px">шт. — от 1 единицы, {t.minOrder}</span>
+          </div>
+          <div class="pbuy-actions">
+            <button class="btn btn-primary btn-lg" type="button" data-quote data-product={p.displayTitle} data-qty="#buy-qty">Запросить КП</button>
+            <button class="btn btn-outline btn-lg" type="button" data-add-request data-qty="#buy-qty" {...Object.fromEntries(Object.entries(addData).map(([k, v]) => [`data-${k}`, v]))}>
+              <Icon name="clipboard-list" />В запрос
+            </button>
+          </div>
+          {p.configurator && <a class="btn btn-ghost btn-block" style="margin-top:8px" href="#config"><Icon name="settings-2" />Собрать конфигурацию</a>}
+        </div>
+
+        <div class="trust">
+          <div><Icon name="badge-check" /><span><b>Подлинность</b>серийные номера и фотоотчёт</span></div>
+          <div><Icon name="shield-check" /><span><b>Гарантия</b>новое — {t.warrantyNew}, восст. — {t.warrantyRefurb}</span></div>
+          <div><Icon name="truck" /><span><b>Доставка по России</b>транспортной компанией</span></div>
+          <div><Icon name="file-text" /><span><b>Оплата по счёту</b>НДС {t.vatRate}%, УПД, ЭДО</span></div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="ptabs" data-ptabs aria-label="Разделы карточки">
+      {p.configurator && <a href="#config">Конфигуратор</a>}
+      <a href="#specs">Характеристики</a>
+      {p.description && <a href="#about">Описание</a>}
+      <a href="#docs">Документы</a>
+      <a href="#delivery">Доставка и гарантия</a>
+      <a href="#related">Комплектующие</a>
+    </nav>
+
+    {p.configurator && (
+      <section class="psection anchor-offset" id="config">
+        <h2>Конфигуратор</h2>
+        <p class="muted" style="margin:-8px 0 20px;max-width:760px">Выберите компоненты — инженер проверит совместимость и пришлёт КП. Нет нужного варианта? Опишите его в комментарии к заявке.</p>
+        <div class="cfg" data-cfg>
+          <div class="cfg-steps">
+            {p.configurator.map((o) => (
+              <div class="cfg-row" data-cfg-row data-label={o.label} data-type={o.type}>
+                <label class="name" for={o.type === 'select' ? `cfg-${o.id}` : undefined}>{o.label}{o.optional && <small>необязательно</small>}</label>
+                {o.type === 'select' && (
+                  <select id={`cfg-${o.id}`} data-cfg-value>
+                    {o.optional && <option value="">— не требуется —</option>}
+                    {o.options.map((opt) => <option>{opt}</option>)}
+                  </select>
+                )}
+                {o.type === 'segmented' && (
+                  <div class="seg" role="radiogroup" aria-label={o.label}>
+                    {o.options.map((opt, i) => (
+                      <label><input type="radio" name={`cfg-${o.id}`} value={opt} checked={i === 0} data-cfg-value /><span>{opt}</span></label>
+                    ))}
+                  </div>
+                )}
+                {o.type === 'checks' && (
+                  <div class="checks">
+                    {o.options.map((opt) => (
+                      <label class="check"><input type="checkbox" value={opt} data-cfg-value /><span>{opt}</span></label>
+                    ))}
+                  </div>
+                )}
+                {o.qty ? (
+                  <div class="qty" title="Количество">
+                    <button type="button" data-step="-1" aria-label="Меньше"><Icon name="minus" class="icon-sm" /></button>
+                    <input type="number" min={o.qty[0]} max={o.qty[1]} value={Math.max(o.qty[0], o.id === 'ram' ? 8 : o.id === 'disks' ? 4 : o.qty[1] === 2 ? 2 : 1)} data-cfg-qty aria-label={`${o.label}: количество`} />
+                    <button type="button" data-step="1" aria-label="Больше"><Icon name="plus" class="icon-sm" /></button>
+                  </div>
+                ) : <span></span>}
+              </div>
+            ))}
+          </div>
+          <aside class="cfg-summary">
+            <h3>Ваша конфигурация</h3>
+            <ol data-cfg-list></ol>
+            <pre id="cfg-text" hidden></pre>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:16px">
+              <div class="qty">
+                <button type="button" data-step="-1" aria-label="Меньше"><Icon name="minus" class="icon-sm" /></button>
+                <input id="cfg-qty" type="number" min="1" max="999" value="1" aria-label="Количество серверов" />
+                <button type="button" data-step="1" aria-label="Больше"><Icon name="plus" class="icon-sm" /></button>
+              </div>
+              <span class="muted" style="font-size:14px">серверов</span>
+            </div>
+            <button class="btn btn-primary btn-block" type="button" data-quote data-product={p.displayTitle} data-config="#cfg-text" data-qty="#cfg-qty">Получить КП на конфигурацию</button>
+            <button class="btn btn-outline btn-block" type="button" data-add-request data-config="#cfg-text" data-qty="#cfg-qty" {...Object.fromEntries(Object.entries(addData).map(([k, v]) => [`data-${k}`, v]))}>Добавить в запрос</button>
+            <p class="note">Цена зависит от конфигурации и сроков — её пришлём в КП. Совместимость компонентов проверяет инженер.</p>
+          </aside>
+        </div>
+      </section>
+    )}
+
+    <section class="psection anchor-offset" id="specs">
+      <h2>Характеристики</h2>
+      {p.specs ? (
+        <div class="specs">
+          {p.specs.map((g) => (
+            <div class="spec-group">
+              <h3>{g.group}</h3>
+              <dl>{g.items.map(([k, v]) => <div class="row"><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p class="prose">{p.keySpecs}</p>
+      )}
+      <p class="spec-note">
+        Характеристики приведены по данным производителя{p.source && <> (<a href={p.source} target="_blank" rel="noopener nofollow" style="text-decoration:underline">источник</a>)</>} и зависят от конфигурации. Точную комплектацию фиксируем в КП.
+      </p>
+    </section>
+
+    {p.description && (
+      <section class="psection anchor-offset" id="about">
+        <h2>Описание</h2>
+        <div class="prose">{p.description.map((para) => <p>{para}</p>)}</div>
+      </section>
+    )}
+
+    <section class="psection anchor-offset" id="docs">
+      <h2>Документы</h2>
+      <div class="grid grid-3">
+        <div class="info-card" style="background:var(--surface-2);border:0">
+          <Icon name="file-text" class="icon-lg" />
+          <h3 style="margin-top:12px">Документы поставки</h3>
+          <p>УПД, договор или счёт, спецификация с серийными номерами, гарантийный талон.</p>
+        </div>
+        <div class="info-card" style="background:var(--surface-2);border:0">
+          <Icon name="badge-check" class="icon-lg" />
+          <h3 style="margin-top:12px">Входной контроль</h3>
+          <p>Фотоотчёт: упаковка, шильдики, серийные номера. Протокол тестирования — при сборке у нас.</p>
+        </div>
+        <div class="info-card" style="background:var(--surface-2);border:0">
+          <Icon name="file-check-2" class="icon-lg" />
+          <h3 style="margin-top:12px">Сертификаты</h3>
+          <p>Декларации и сертификаты ЕАЭС и другие документы — по запросу, если они требуются для вашей закупки.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="psection anchor-offset" id="delivery">
+      <h2>Доставка, оплата и гарантия</h2>
+      <div class="grid grid-2" style="--gap:24px">
+        <ul class="checklist">
+          <li><Icon name="check" />Доставка по России транспортной компанией или курьером, страхование груза</li>
+          <li><Icon name="check" />Оплата по счёту с НДС {t.vatRate}%, документы через ЭДО</li>
+          <li><Icon name="check" />Срок поставки {t.leadTime}; точный — в КП</li>
+        </ul>
+        <ul class="checklist">
+          <li><Icon name="check" />Гарантия на новое оборудование — {t.warrantyNew}</li>
+          <li><Icon name="check" />Гарантия на восстановленное — {t.warrantyRefurb}</li>
+          <li><Icon name="check" />Подменный фонд и ЗИП — по договору</li>
+        </ul>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
+        <a class="btn btn-soft btn-sm" href={u('/delivery/')}>Доставка и оплата</a>
+        <a class="btn btn-soft btn-sm" href={u('/warranty/')}>Гарантия и сервис</a>
+        <a class="btn btn-soft btn-sm" href={u('/how-we-work/')}>Как мы работаем</a>
+      </div>
+    </section>
+
+    <section class="psection anchor-offset" id="related">
+      <h2>Комплектующие и ЗИП</h2>
+      <p class="muted" style="margin:-8px 0 18px">Подберём совместимые компоненты и запчасти под эту модель.</p>
+      <div class="subcats" style="margin-top:0">
+        {related.map(([label, href]) => <a class="chip" href={u(href)}>{label}</a>)}
+      </div>
+    </section>
+  </div>
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-cfg]');
+  if (root) {
+    const list = root.querySelector('[data-cfg-list]')!;
+    const out = document.getElementById('cfg-text')!;
+    const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
+    function render() {
+      const lines: [string, string][] = [];
+      root!.querySelectorAll<HTMLElement>('[data-cfg-row]').forEach((row) => {
+        const label = row.dataset.label || '';
+        const qty = row.querySelector<HTMLInputElement>('[data-cfg-qty]');
+        const n = qty ? Number(qty.value) || 0 : 1;
+        const type = row.dataset.type;
+        if (type === 'select') {
+          const v = row.querySelector<HTMLSelectElement>('select')!.value;
+          if (v && n > 0) lines.push([`${label}: ${v}`, qty ? `× ${n}` : '']);
+        } else if (type === 'segmented') {
+          const v = row.querySelector<HTMLInputElement>('input:checked')?.value;
+          if (v) lines.push([`${label}: ${v}`, '']);
+        } else {
+          row.querySelectorAll<HTMLInputElement>('input:checked').forEach((c) => lines.push([c.value, '']));
+        }
+      });
+      list.innerHTML = lines.map(([a, b]) => `<li><span>${esc(a)}</span><span>${esc(b)}</span></li>`).join('');
+      out.textContent = lines.map(([a, b]) => `${a}${b ? ` ${b}` : ''}`).join('\n');
+    }
+    root.addEventListener('change', render);
+    root.addEventListener('input', render);
+    render();
+  }
+</script>

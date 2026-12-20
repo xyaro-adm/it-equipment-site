@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Icon from '../../components/Icon.astro';
+import Listing from '../../components/Listing.astro';
+import RequestForm from '../../components/RequestForm.astro';
+import { u } from '../../lib/url';
+import { brands, type Brand } from '../../data/brands';
+import { productsOfBrand } from '../../lib/catalog';
+import { sections } from '../../data/taxonomy';
+
+export function getStaticPaths() {
+  return brands.map((brand) => ({ params: { brand: brand.slug }, props: { brand } }));
+}
+const { brand } = Astro.props as { brand: Brand };
+const items = productsOfBrand(brand.name);
+const secs = sections.filter((s) => items.some((p) => p.sec.num === s.num));
+const crumbs: [string, string][] = [['Бренды', '/brands/'], [brand.name, `/brands/${brand.slug}/`]];
+---
+<Base title={`${brand.name} — оборудование под заказ`} description={`${brand.name}: ${brand.about} Поставка под заказ, подбор конфигурации, НДС, доставка по России.`} crumbs={crumbs}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title={`Оборудование ${brand.name}`} lead={brand.about}>
+      <div class="subcats">
+        {brand.lines.map((l) => <a class="chip" href={u(`/search/?q=${encodeURIComponent(`${brand.name} ${l}`)}`)}>{l}</a>)}
+      </div>
+    </PageHead>
+
+    {items.length > 0 && (
+      <section class="section-tight">
+        <div class="section-head" style="margin-bottom:16px">
+          <h2 class="h3">В каталоге: {items.length}</h2>
+          <div class="kpi-row">{secs.map((s) => <a class="chip" href={u(`/catalog/${s.slug}/?brand=${encodeURIComponent(brand.name)}`)}>{s.name}</a>)}</div>
+        </div>
+        <Listing items={items} scopeName={brand.name} formId={`brandlist-${brand.slug}`} dataUrl={`/catalog-data/brand-${brand.slug}.json`} />
+      </section>
+    )}
+
+    <section class="section-tight">
+      <div class="two-col">
+        <div class="panel" style="border:1px solid var(--line)">
+          <h2 class="h3">Что можно заказать</h2>
+          <ul class="checklist" style="margin-top:18px">
+            <li><Icon name="check" />Новое оборудование {brand.name} и восстановленное — с явной маркировкой состояния</li>
+            <li><Icon name="check" />Конфигурации под задачу и совместимые комплектующие</li>
+            <li><Icon name="check" />ЗИП для парка {brand.name}, в том числе без действующей поддержки производителя</li>
+            <li><Icon name="check" />Подбор аналогов, если модель снята с производства или недоступна</li>
+          </ul>
+          <p class="muted" style="margin-top:18px;font-size:13.5px">{brand.name} — товарный знак правообладателя. Мы не заявляем статус официального партнёра; происхождение и документы на каждую поставку указываем в КП.</p>
+        </div>
+        <div class="panel" style="border:1px solid var(--line)">
+          <h2 class="h3">Запросить оборудование {brand.name}</h2>
+          <p class="muted" style="margin:8px 0 20px">Модель, парт-номер или задача — пришлём КП.</p>
+          <RequestForm id={`brand-${brand.slug}`} variant="compact" submitLabel="Запросить КП" source={`brand:${brand.name}`} />
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

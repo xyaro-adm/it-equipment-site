@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+import { u } from '../lib/url';
+const crumbs: [string, string][] = [['О компании', '/about/']];
+---
+<Base title="О компании" description={`${site.brand} — поставщик серверного, сетевого и ИИ-оборудования под заказ для бизнеса и госсектора.`} crumbs={crumbs}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title={`О компании ${site.brand}`} lead="Поставляем серверное, сетевое и ИИ-оборудование под заказ для компаний и госзаказчиков по всей России." />
+    <div class="two-col">
+      <section class="panel" style="border:1px solid var(--line)">
+        <div class="prose">
+          <p>Мы работаем по модели «под заказ»: не ограничены складом и можем предложить любую модель из каталога, а также подобрать аналог, если позиция недоступна.</p>
+          <p>Главное для нас — прозрачность: понятные этапы и сроки, фиксированная цена в КП, документы и подтверждение подлинности для каждой поставки.</p>
+          <p class="placeholder-note"><Icon name="info" class="icon-sm" />Добавьте историю компании, команду и реальные кейсы — только проверяемые факты</p>
+        </div>
+      </section>
+      <section class="dark-panel">
+        <h2 class="h3">Принципы</h2>
+        <ul class="checklist light" style="margin-top:18px">
+          <li><Icon name="check" />Не делаем вид, что всё есть на складе</li>
+          <li><Icon name="check" />Пишем состояние оборудования прямо: новое или восстановленное</li>
+          <li><Icon name="check" />Подтверждаем подлинность документами</li>
+          <li><Icon name="check" />Одна заявка — весь проект</li>
+        </ul>
+        <div style="display:flex;gap:10px;margin-top:24px;flex-wrap:wrap">
+          <a class="btn btn-white" href={u('/requisites/')}>Реквизиты</a>
+          <a class="btn" style="background:rgba(255,255,255,.1);color:#fff" href={u('/contacts/')}>Контакты</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</Base>

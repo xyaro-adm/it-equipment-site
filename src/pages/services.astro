@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { services } from '../data/content';
+const crumbs: [string, string][] = [['Услуги', '/services/']];
+---
+<Base title="Услуги" description="Подбор конфигурации, проверка спецификаций, сборка и тестирование серверов, доставка по России, монтаж, гарантия и ЗИП." crumbs={crumbs}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title="Услуги" lead="Берём на себя всё, что вокруг поставки: от проверки спецификации до установки в стойку и сервиса." />
+    <div class="grid grid-3" style="--gap:12px">
+      {services.map((s, i) => (
+        <section class="info-card" style="padding:28px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <span style="width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--primary-50);color:var(--primary)"><Icon name={s.icon} class="icon-lg" /></span>
+            <span class="mono muted" style="font-size:13px">{String(i + 1).padStart(2, '0')}</span>
+          </div>
+          <h2 class="h3" style="margin:18px 0 10px">{s.title}</h2>
+          <p>{s.text}</p>
+        </section>
+      ))}
+    </div>
+    <div class="dark-panel" style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap">
+      <div>
+        <h2 class="h3">Нужна услуга без поставки?</h2>
+        <p class="lead" style="margin-top:8px">Проверим вашу спецификацию или подберём ЗИП к уже установленному оборудованию.</p>
+      </div>
+      <button class="btn btn-accent btn-lg" type="button" data-quote>Оставить заявку</button>
+    </div>
+    <p class="muted" style="margin-top:14px;font-size:13px">Перечень и условия услуг уточняются в КП.</p>
+  </div>
+</Base>

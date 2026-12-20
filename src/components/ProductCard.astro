@@ -1,0 +1,37 @@
+---
+import ProductArt from './ProductArt.astro';
+import { u } from '../lib/url';
+import { cardSpecsOf, type CatalogItem } from '../lib/catalog';
+interface Props { p: CatalogItem }
+const { p } = Astro.props;
+const specs = cardSpecsOf(p);
+---
+<article class="pcard" data-product-card>
+  <div class="pcard-top">
+    <div>
+      {p.tags?.map((t) => <span class="badge badge-dark">{t}</span>)}
+      {!p.tags?.length && p.sub && <span class="badge">{p.sub.name}</span>}
+    </div>
+    <div class="pcard-state">
+      Новое{p.refurbOk ? ' / восст.' : ''}<br /><span class="ok">Под заказ</span>
+    </div>
+  </div>
+  <div class="pcard-art"><ProductArt kind={p.artKind} /></div>
+  <h3><a href={u(p.url)}>{p.displayTitle}</a></h3>
+  {p.pn ? <div class="pn mono">PN {p.pn}</div> : p.series && <div class="pn">{p.brand} · {p.series}</div>}
+  {specs.length > 0 && (
+    <dl>
+      {specs.map(([k, v]) => (
+        <div>{k && <dt>{k}</dt>}<dd>{v}</dd></div>
+      ))}
+    </dl>
+  )}
+  <div class="pcard-price">
+    <b>Цена по запросу</b>
+    <span>Срок и цена — в КП · с НДС</span>
+  </div>
+  <div class="pcard-actions">
+    <button class="btn btn-outline" type="button" data-quote data-product={p.displayTitle}>Запросить КП</button>
+    <a class="btn btn-primary" href={u(`${p.url}${p.configurator ? '#config' : ''}`)}>{p.configurator ? 'Конфигурировать' : 'Подробнее'}</a>
+  </div>
+</article>

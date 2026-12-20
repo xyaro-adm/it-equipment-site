@@ -1,0 +1,35 @@
+---
+import Base from './Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { u } from '../lib/url';
+interface Props { title: string; path: string; description?: string }
+const { title, path, description } = Astro.props;
+const crumbs: [string, string][] = [['Документы', '/legal/privacy/'], [title, path]];
+const docs = [
+  ['Политика обработки персональных данных', '/legal/privacy/'],
+  ['Согласие на обработку персональных данных', '/legal/consent/'],
+  ['Согласие на получение рассылки', '/legal/marketing/'],
+  ['Политика использования cookie', '/legal/cookies/'],
+  ['Условия использования сайта', '/legal/terms/'],
+];
+---
+<Base title={title} description={description ?? title} crumbs={crumbs}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title={title} />
+    <div class="aside-layout">
+      <article class="panel" style="border:1px solid var(--line)">
+        <p class="placeholder-note" style="margin-bottom:18px"><Icon name="info" class="icon-sm" />Шаблон документа. Перед запуском заполните реквизиты и согласуйте текст с юристом.</p>
+        <div class="prose"><slot /></div>
+      </article>
+      <aside>
+        <nav class="info-card" aria-label="Документы">
+          <h3>Документы</h3>
+          <ul class="drop-links" style="margin:0 -12px">
+            {docs.map(([t, p]) => <li><a href={u(p)} aria-current={p === path ? 'page' : undefined} style={p === path ? 'color:var(--primary)' : ''}>{t}</a></li>)}
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </div>
+</Base>

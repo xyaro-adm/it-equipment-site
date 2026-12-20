@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { u } from '../lib/url';
+---
+<Base title="Страница не найдена" noindex>
+  <div class="container">
+    <div class="empty" style="margin-top:32px;padding:72px 24px">
+      <span class="ico"><Icon name="search" class="icon-lg" /></span>
+      <h1 class="h2">Страница не найдена</h1>
+      <p>Возможно, ссылка устарела. Найдите модель через поиск или перейдите в каталог.</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+        <a class="btn btn-primary" href={u('/catalog/')}>Каталог</a>
+        <a class="btn btn-outline" href={u('/search/')}>Поиск</a>
+        <a class="btn btn-ghost" href={u('/')}>На главную</a>
+      </div>
+    </div>
+  </div>
+</Base>

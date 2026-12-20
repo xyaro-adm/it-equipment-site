@@ -1,0 +1,63 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Icon from '../../components/Icon.astro';
+import RequestForm from '../../components/RequestForm.astro';
+import { u } from '../../lib/url';
+import { solutions, type Solution } from '../../data/content';
+
+export function getStaticPaths() {
+  return solutions.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Solution };
+const crumbs: [string, string][] = [['Решения', '/solutions/'], [s.title, `/solutions/${s.slug}/`]];
+const others = solutions.filter((x) => x.slug !== s.slug).slice(0, 3);
+---
+<Base title={s.title} description={`${s.lead}`} crumbs={crumbs}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title={s.title} lead={s.lead} eyebrow="Решение" />
+    <div class="aside-layout">
+      <div style="display:grid;gap:16px">
+        <section class="panel" style="border:1px solid var(--line)">
+          <h2 class="h3">Какие задачи решаем</h2>
+          <ul class="checklist" style="margin-top:18px">{s.tasks.map((t) => <li><Icon name="check" />{t}</li>)}</ul>
+        </section>
+        <section>
+          <h2 class="h3" style="margin:8px 0 16px">Из чего состоит</h2>
+          <div class="grid grid-3" style="--gap:12px">
+            {s.stack.map((b) => (
+              <a class="info-card" href={u(b.href)} style="display:block">
+                <h3>{b.title}</h3>
+                <ul class="checklist" style="gap:8px;font-size:15px">{b.items.map((i) => <li><Icon name="chevron-right" class="icon-sm" />{i}</li>)}</ul>
+                <span class="link-arrow" style="margin-top:14px;font-size:15px">В каталог <Icon name="arrow-right" class="icon-sm" /></span>
+              </a>
+            ))}
+          </div>
+        </section>
+        <section class="dark-panel">
+          <h2 class="h3">Что спросит инженер</h2>
+          <p class="lead" style="margin-top:8px">Ответы на эти вопросы ускорят подбор — их можно сразу написать в заявке.</p>
+          <ol class="checklist light" style="margin-top:18px;list-style:decimal;padding-left:20px;display:grid;gap:10px">{s.questions.map((q) => <li style="display:list-item">{q}</li>)}</ol>
+        </section>
+      </div>
+      <aside>
+        <div class="panel" style="border:1px solid var(--line);padding:24px">
+          <h2 class="h3">Обсудить проект</h2>
+          <p class="muted" style="margin:6px 0 18px;font-size:15px">Опишите задачу — предложим 2–3 варианта конфигурации.</p>
+          <RequestForm id={`sol-${s.slug}`} variant="compact" submitLabel="Отправить" source={`solution:${s.slug}`} />
+        </div>
+      </aside>
+    </div>
+    <section class="section">
+      <h2 class="h3" style="margin-bottom:16px">Другие решения</h2>
+      <div class="grid grid-3" style="--gap:12px">
+        {others.map((o) => (
+          <a class="sol-card light" style="min-height:200px" href={u(`/solutions/${o.slug}/`)}>
+            <div><span class="ico"><Icon name={o.icon} class="icon-lg" /></span><h3 style="margin-top:16px;font-size:20px">{o.title}</h3></div>
+            <span class="link-arrow">Подробнее <Icon name="arrow-right" class="icon-sm" /></span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</Base>

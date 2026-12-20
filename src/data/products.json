@@ -1,0 +1,121 @@
+[
+  {
+    "num": 15,
+    "section": "1. Серверы",
+    "subcategory": "Стоечные серверы",
+    "brand": "Dell",
+    "brandGroup": "01 Dell Technologies",
+    "series": "PowerEdge 16G",
+    "model": "Dell PowerEdge R760",
+    "pn": "",
+    "year": 2023,
+    "status": "в продаже",
+    "keySpecs": "2U, 2× Intel Xeon Scalable 4th/5th Gen (до 64 ядер), 32× DDR5 4800/5600, до 24× 2.5\" NVMe/SAS/SATA или 12× 3.5\", до 8× PCIe Gen5, до 2 GPU DW / 6 SW, iDRAC9",
+    "confidence": "подтверждено на сайте производителя",
+    "refurbOk": true,
+    "source": "https://www.dell.com/en-us/shop/ipovw/poweredge-r760",
+    "note": "16G (iDRAC9)",
+    "slug": "dell-poweredge-r760",
+
+    "title": "Сервер Dell PowerEdge R760",
+    "kind": "Сервер",
+    "art": "server-2u",
+    "tags": ["Хит запросов"],
+    "cardSpecs": [
+      ["Форм-фактор", "2U, стоечный"],
+      ["Процессоры", "2 × Intel Xeon Scalable 4-го / 5-го поколения"],
+      ["Память", "32 слота DDR5, до 8 ТБ"],
+      ["Диски", "до 24 × 2.5\" или 12 × 3.5\""]
+    ],
+    "summary": "Универсальный двухпроцессорный сервер 2U 16-го поколения для виртуализации, баз данных, 1С и смешанных нагрузок. Поставляем в любой конфигурации — новым или восстановленным.",
+    "description": [
+      "Dell PowerEdge R760 — двухпроцессорная платформа 2U на Intel Xeon Scalable 4-го и 5-го поколений. Сервер рассчитан на плотную виртуализацию, СУБД, VDI и аналитические нагрузки: 32 слота памяти DDR5, до 24 накопителей 2.5\" с поддержкой NVMe и до восьми слотов PCIe 5.0.",
+      "В корпусе можно разместить до двух двухслотовых или до шести однослотовых GPU для инференса и обработки видео. Управление — через контроллер iDRAC9 и OpenManage.",
+      "Мы подбираем конфигурацию под задачу: процессоры, объём памяти, дисковую подсистему, RAID-контроллер, сетевые адаптеры и блоки питания. Точную совместимость компонентов и срок поставки фиксируем в коммерческом предложении."
+    ],
+    "specs": [
+      { "group": "Общие", "items": [
+        ["Производитель", "Dell Technologies"],
+        ["Серия", "PowerEdge 16G"],
+        ["Форм-фактор", "Стоечный, 2U"],
+        ["Год выхода", "2023"],
+        ["Статус", "В продаже"]
+      ]},
+      { "group": "Процессоры", "items": [
+        ["Количество", "До 2"],
+        ["Поддерживаемые процессоры", "Intel Xeon Scalable 4-го и 5-го поколения"],
+        ["Ядер на процессор", "До 64"]
+      ]},
+      { "group": "Память", "items": [
+        ["Слоты", "32 × DDR5 RDIMM"],
+        ["Частота", "4800 / 5600 МТ/с (зависит от процессора)"],
+        ["Максимальный объём", "До 8 ТБ"]
+      ]},
+      { "group": "Хранение данных", "items": [
+        ["Фронтальные отсеки", "До 24 × 2.5\" SAS / SATA / NVMe или до 12 × 3.5\" SAS / SATA"],
+        ["Загрузочный модуль", "BOSS-N1 (2 × M.2 NVMe, RAID 1) — опционально"],
+        ["RAID-контроллеры", "PERC H965i, PERC H755, PERC H355, HBA355i"]
+      ]},
+      { "group": "Расширение и GPU", "items": [
+        ["Слоты PCIe", "До 8, PCIe 5.0 / 4.0"],
+        ["GPU", "До 2 двухслотовых или до 6 однослотовых"],
+        ["Сеть", "Слот OCP 3.0 и PCIe-адаптеры 1–100 GbE"]
+      ]},
+      { "group": "Питание и охлаждение", "items": [
+        ["Блоки питания", "2 резервируемых БП с горячей заменой (Platinum / Titanium)"],
+        ["Охлаждение", "Воздушное; опционально прямое жидкостное (DLC)"]
+      ]},
+      { "group": "Управление и безопасность", "items": [
+        ["Управление", "iDRAC9, OpenManage Enterprise"],
+        ["Безопасность", "TPM 2.0, Secure Boot, аппаратный корень доверия"]
+      ]}
+    ],
+    "configurator": [
+      { "id": "condition", "label": "Состояние", "type": "segmented", "options": [
+        "Новый", "Восстановленный"
+      ]},
+      { "id": "chassis", "label": "Дисковая корзина", "type": "select", "options": [
+        "8 × 2.5\" SAS/SATA", "16 × 2.5\" SAS/SATA", "24 × 2.5\" SAS/SATA/NVMe", "12 × 3.5\" SAS/SATA"
+      ]},
+      { "id": "cpu", "label": "Процессоры", "type": "select", "qty": [1, 2], "options": [
+        "Intel Xeon Silver 4410Y — 12 ядер, 2.0 ГГц",
+        "Intel Xeon Silver 4510 — 12 ядер, 2.4 ГГц",
+        "Intel Xeon Gold 5418Y — 24 ядра, 2.0 ГГц",
+        "Intel Xeon Gold 6430 — 32 ядра, 2.1 ГГц",
+        "Intel Xeon Gold 6526Y — 16 ядер, 2.8 ГГц",
+        "Intel Xeon Gold 6548Y+ — 32 ядра, 2.5 ГГц",
+        "Intel Xeon Platinum 8562Y+ — 32 ядра, 2.8 ГГц",
+        "Intel Xeon Platinum 8592+ — 64 ядра, 1.9 ГГц"
+      ]},
+      { "id": "ram", "label": "Оперативная память", "type": "select", "qty": [2, 32], "options": [
+        "16 ГБ DDR5 RDIMM", "32 ГБ DDR5 RDIMM", "64 ГБ DDR5 RDIMM", "96 ГБ DDR5 RDIMM", "128 ГБ DDR5 RDIMM"
+      ]},
+      { "id": "disks", "label": "Накопители", "type": "select", "qty": [0, 24], "optional": true, "options": [
+        "SSD SATA 960 ГБ", "SSD SATA 1.92 ТБ", "SSD SATA 3.84 ТБ",
+        "SSD NVMe 1.6 ТБ (Mixed Use)", "SSD NVMe 3.84 ТБ", "SSD NVMe 7.68 ТБ",
+        "HDD SAS 2.4 ТБ 10K 2.5\"", "HDD NL-SAS 12 ТБ 3.5\"", "HDD NL-SAS 20 ТБ 3.5\""
+      ]},
+      { "id": "raid", "label": "RAID / HBA", "type": "select", "options": [
+        "PERC H755 (8 ГБ кэш)", "PERC H965i (8 ГБ кэш)", "PERC H355", "HBA355i (без RAID)"
+      ]},
+      { "id": "boot", "label": "Загрузочный модуль", "type": "select", "optional": true, "options": [
+        "BOSS-N1: 2 × M.2 NVMe 480 ГБ, RAID 1", "BOSS-N1: 2 × M.2 NVMe 960 ГБ, RAID 1"
+      ]},
+      { "id": "nic", "label": "Сетевой адаптер", "type": "select", "optional": true, "options": [
+        "OCP 3.0: 4 × 1GbE RJ45 (Broadcom 5720)",
+        "OCP 3.0: 2 × 25GbE SFP28 (Broadcom 57414)",
+        "OCP 3.0: 2 × 25GbE SFP28 (Intel E810-XXV)",
+        "PCIe: 2 × 100GbE QSFP28 (NVIDIA ConnectX-6 Dx)"
+      ]},
+      { "id": "gpu", "label": "GPU", "type": "select", "optional": true, "qty": [1, 6], "options": [
+        "NVIDIA L4 24 ГБ (однослотовый)", "NVIDIA L40S 48 ГБ (двухслотовый)"
+      ]},
+      { "id": "psu", "label": "Блоки питания", "type": "select", "options": [
+        "2 × 800 Вт Platinum", "2 × 1100 Вт Titanium", "2 × 1400 Вт Platinum", "2 × 1800 Вт Titanium"
+      ]},
+      { "id": "extras", "label": "Дополнительно", "type": "checks", "options": [
+        "Рельсы ReadyRails + органайзер кабелей", "Лицензия iDRAC9 Enterprise", "Лицензия iDRAC9 Datacenter", "Установка ОС и тестирование под нагрузкой"
+      ]}
+    ]
+  }
+]

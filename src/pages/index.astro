@@ -1,0 +1,292 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ProductArt from '../components/ProductArt.astro';
+import ProductCard from '../components/ProductCard.astro';
+import RequestForm from '../components/RequestForm.astro';
+import { site } from '../config/site';
+import { u } from '../lib/url';
+import { sections } from '../data/taxonomy';
+import { brands } from '../data/brands';
+import { catalog } from '../lib/catalog';
+import { solutions, services, steps, faq } from '../data/content';
+
+const featuredBrands = brands.filter((b) => b.featured);
+const popular = catalog.slice(0, 3);
+const queries: [string, string[]][] = [
+  ['Серверы', ['PowerEdge R760', 'PowerEdge R660', 'ProLiant DL380 Gen11', 'ThinkSystem SR650 V3', 'Supermicro Hyper']],
+  ['GPU и ИИ', ['NVIDIA H200 NVL', 'NVIDIA L40S', 'HGX B200', 'AMD Instinct MI325X']],
+  ['Сеть и комплектующие', ['ConnectX-7', 'Xeon 6', 'EPYC 9005', 'DDR5 RDIMM 64 ГБ', 'QSFP28 100G']],
+];
+const pills = [
+  ['Серверы', '/catalog/servery/'],
+  ['GPU-серверы', '/catalog/gpu-servery/'],
+  ['СХД', '/catalog/nakopiteli-i-skhd/'],
+  ['Сеть', '/catalog/setevoe-oborudovanie/'],
+  ['Комплектующие', '/catalog/komplektuyushchie/'],
+  ['ЗИП', '/catalog/zip/'],
+];
+---
+<Base title={site.brand}>
+  <div class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <h1 class="h1">
+          IT-оборудование для бизнеса под заказ
+          <span class="accent-line">Серверы<span class="sl">/</span>GPU<span class="sl">/</span>СХД<span class="sl">/</span>Сеть</span>
+        </h1>
+        <div class="hero-pills">
+          {pills.map(([label, href]) => (
+            <a class="pill" href={u(href)}>{label}<Icon name="chevron-right" /></a>
+          ))}
+        </div>
+        <div class="hero-text">
+          <p>Поставляем серверы, GPU-системы, системы хранения, сетевое оборудование и комплектующие ведущих производителей — новые и восстановленные, с полным пакетом документов.</p>
+          <p>Работаем под заказ: подбираем конфигурацию под задачу, фиксируем цену и срок в коммерческом предложении, проверяем оборудование перед отгрузкой. Одна заявка — весь проект, от сервера до трансивера.</p>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href={u('/request/')}><Icon name="upload" />Отправить спецификацию</a>
+          <button class="btn btn-outline btn-lg" type="button" data-quote>Подобрать с инженером</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <ProductArt kind="server-2u" class="server-3d" label="Иллюстрация: стоечный сервер 2U" eager />
+        <div class="hero-badge">
+          <span class="ico"><Icon name="badge-check" /></span>
+          <span><b>Входной контроль</b>серийные номера и фотоотчёт в каждой поставке</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Четыре карточки -->
+    <section class="section-tight">
+      <div class="grid grid-4">
+        <div class="feature">
+          <Icon name="settings-2" size="xl" stroke={1.4} />
+          <h3>Подбор конфигурации<Icon name="chevron-right" /></h3>
+          <p>Нужна точная конфигурация? Инженер соберёт сервер под вашу задачу: процессоры, память, диски, сеть и GPU.</p>
+          <a class="btn btn-primary" href={u('/product/dell-poweredge-r760/#config')}>Открыть конфигуратор</a>
+        </div>
+        <div class="feature">
+          <Icon name="badge-check" size="xl" stroke={1.4} />
+          <h3>Подлинность<Icon name="chevron-right" /></h3>
+          <p>Серийные номера в спецификации к УПД, фотоотчёт входного контроля, декларации и документы на каждую поставку.</p>
+          <a class="btn btn-soft" href={u('/authenticity/')}>Что вы получаете</a>
+        </div>
+        <div class="feature">
+          <Icon name="landmark" size="xl" stroke={1.4} />
+          <h3>Госзаказчикам<Icon name="chevron-right" /></h3>
+          <p>КП для обоснования начальной цены, документы для заявки, поставка по 44-ФЗ и 223-ФЗ с учётом требований к происхождению товара.</p>
+          <a class="btn btn-soft" href={u('/government/')}>Подробнее</a>
+        </div>
+        <div class="feature feature-cta">
+          <h3>Пришлите список — вернём КП</h3>
+          <p>Excel, PDF или просто парт-номера. Ответим {site.terms.quoteTime}.</p>
+          <a class="btn btn-primary" href={u('/request/')}>Отправить файл</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Цифры -->
+    <section class="section-tight">
+      <div class="facts">
+        <div class="fact"><b>КП за {site.terms.quoteTimeShort}</b><span>ответ на заявку</span></div>
+        <div class="fact"><b>{site.terms.leadTime}</b><span>типичный срок поставки</span></div>
+        <div class="fact"><b>Гарантия {site.terms.warrantyRefurb}</b><span>на восстановленное оборудование</span></div>
+        <div class="fact"><b>НДС {site.terms.vatRate}% · ЭДО</b><span>договор, УПД, работа с юрлицами</span></div>
+      </div>
+    </section>
+
+    <!-- Категории -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Каталог</span>
+          <h2 class="h2" style="margin-top:10px">Что мы поставляем</h2>
+        </div>
+        <a class="link-arrow" href={u('/catalog/')}>Весь каталог <Icon name="arrow-right" class="icon-sm" /></a>
+      </div>
+      <div class="grid grid-5" style="--gap:12px">
+        {sections.map((s) => (
+          <a class="cat-tile" href={u(`/catalog/${s.slug}/`)}>
+            <span class="num">{String(s.num).padStart(2, '0')}</span>
+            <span class="ico"><Icon name={s.icon} size="lg" stroke={1.6} /></span>
+            <h3>{s.name}</h3>
+            <p>{s.lead}</p>
+            <span class="more">{s.subs.length} подкатегорий<Icon name="arrow-right" /></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Популярное -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Часто запрашивают</span>
+          <h2 class="h2" style="margin-top:10px">Популярные модели</h2>
+        </div>
+        <a class="link-arrow" href={u('/catalog/servery/')}>Все серверы <Icon name="arrow-right" class="icon-sm" /></a>
+      </div>
+      <div class="products">
+        {popular.map((p) => <ProductCard p={p} />)}
+        {popular.length < 3 && (
+          <div class="queries">
+            <div>
+              <h3>Популярные запросы</h3>
+              <p class="muted" style="margin-top:6px;font-size:15px">Модели, о которых чаще всего спрашивают. Нажмите, чтобы найти в каталоге или запросить КП.</p>
+            </div>
+            {queries.map(([group, list]) => (
+              <div class="group">
+                <b>{group}</b>
+                <div>{list.map((q) => <a class="chip" href={u(`/search/?q=${encodeURIComponent(q)}`)}>{q}</a>)}</div>
+              </div>
+            ))}
+          </div>
+        )}
+        <div class="ask-card">
+          <Icon name="search" size="xl" stroke={1.5} />
+          <h3>Не нашли нужную модель?</h3>
+          <p>Пришлите модель, парт-номер или фото шильдика — найдём оборудование или подберём аналог.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-white" type="button" data-quote>Оставить заявку</button>
+            <a class="btn" style="background:rgba(255,255,255,.14);color:#fff" href={u('/search/')}>Поиск по PN</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Как мы работаем -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Прозрачный процесс</span>
+          <h2 class="h2" style="margin-top:10px">Как проходит поставка</h2>
+          <p class="lead">Мы не делаем вид, что всё лежит на складе. Показываем этапы и сроки заранее — и сообщаем статус на каждом шаге.</p>
+        </div>
+        <a class="link-arrow" href={u('/how-we-work/')}>Подробнее об этапах <Icon name="arrow-right" class="icon-sm" /></a>
+      </div>
+      <ol class="steps">
+        {steps.map((s) => (
+          <li class="step"><h3>{s.title}</h3><p>{s.text}</p><span class="time">{s.time}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <!-- Решения -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Решения</span>
+          <h2 class="h2" style="margin-top:10px">Подбираем под задачу, а не под склад</h2>
+        </div>
+        <a class="link-arrow" href={u('/solutions/')}>Все решения <Icon name="arrow-right" class="icon-sm" /></a>
+      </div>
+      <div class="grid grid-3" style="--gap:12px">
+        {solutions.map((s, i) => (
+          <a class:list={['sol-card', { light: i > 0 }]} href={u(`/solutions/${s.slug}/`)}>
+            <div>
+              <span class="ico"><Icon name={s.icon} size="lg" stroke={1.6} /></span>
+              <h3 style="margin-top:20px">{s.title}</h3>
+              <p>{s.short}</p>
+            </div>
+            <span class="link-arrow">Подробнее <Icon name="arrow-right" class="icon-sm" /></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Бренды -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Производители</span>
+          <h2 class="h2" style="margin-top:10px">Бренды в каталоге</h2>
+          <p class="lead">Более 30 производителей серверов, СХД, сетевого оборудования и компонентов.</p>
+        </div>
+        <a class="link-arrow" href={u('/brands/')}>Все бренды <Icon name="arrow-right" class="icon-sm" /></a>
+      </div>
+      <div class="brand-grid">
+        {featuredBrands.map((b) => (
+          <a class="brand-tile" href={u(`/brands/${b.slug}/`)}>
+            <b>{b.name}</b><span>{b.lines.slice(0, 2).join(', ')}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Подлинность + госзаказ -->
+    <section class="section">
+      <div class="two-col">
+        <div class="dark-panel">
+          <span class="eyebrow">Подлинность и документы</span>
+          <h2 class="h2" style="margin-top:12px">Каждая поставка — с доказательствами</h2>
+          <p class="lead" style="margin-top:14px">Контрафакт в серверных компонентах — реальная проблема рынка. Поэтому мы показываем, что именно вы получаете.</p>
+          <ul class="checklist light" style="margin-top:22px">
+            <li><Icon name="check" />Серийные номера в спецификации к УПД</li>
+            <li><Icon name="check" />Фотоотчёт входного контроля и протокол тестирования</li>
+            <li><Icon name="check" />Декларации и сертификаты ЕАЭС, где они требуются</li>
+            <li><Icon name="check" />Возврат, если подлинность не подтверждена</li>
+          </ul>
+          <a class="btn btn-white" style="margin-top:26px" href={u('/authenticity/')}>Подробнее</a>
+        </div>
+        <div class="panel" style="border:1px solid var(--line)">
+          <span class="eyebrow">Для бизнеса и госсектора</span>
+          <h2 class="h2" style="margin-top:12px">Закупка без лишней переписки</h2>
+          <div class="grid grid-2" style="margin-top:24px;--gap:18px">
+            <div><Icon name="file-text" class="icon-lg" /><h3 class="h4" style="margin-top:10px">Документы сразу</h3><p class="muted" style="margin-top:6px;font-size:15px">Карточка организации, договор поставки, УПД, ЭДО.</p></div>
+            <div><Icon name="landmark" class="icon-lg" /><h3 class="h4" style="margin-top:10px">44-ФЗ и 223-ФЗ</h3><p class="muted" style="margin-top:6px;font-size:15px">КП для обоснования начальной цены и документы для заявки.</p></div>
+            <div><Icon name="clock" class="icon-lg" /><h3 class="h4" style="margin-top:10px">Цена фиксируется</h3><p class="muted" style="margin-top:6px;font-size:15px">Срок действия цены указан в КП — успеете согласовать закупку.</p></div>
+            <div><Icon name="boxes" class="icon-lg" /><h3 class="h4" style="margin-top:10px">Одно КП на всё</h3><p class="muted" style="margin-top:6px;font-size:15px">Серверы, сеть, оптика и ЗИП — одной заявкой и одним договором.</p></div>
+          </div>
+          <a class="btn btn-primary" style="margin-top:26px" href={u('/government/')}>Госзаказчикам</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Услуги -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Услуги</span>
+          <h2 class="h2" style="margin-top:10px">Не только поставка</h2>
+        </div>
+        <a class="link-arrow" href={u('/services/')}>Все услуги <Icon name="arrow-right" class="icon-sm" /></a>
+      </div>
+      <div class="grid grid-3" style="--gap:12px">
+        {services.map((s) => (
+          <div class="info-card">
+            <Icon name={s.icon} class="icon-lg" />
+            <h3 style="margin-top:14px">{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- FAQ + форма -->
+    <section class="section" id="quote">
+      <div class="two-col">
+        <div>
+          <span class="eyebrow">Вопросы</span>
+          <h2 class="h2" style="margin:10px 0 24px">Частые вопросы</h2>
+          <div class="faq">
+            {faq.slice(0, 6).map((f) => (
+              <details>
+                <summary>{f.q}<Icon name="plus" /></summary>
+                <div class="answer">{f.a.map((p) => <p>{p}</p>)}</div>
+              </details>
+            ))}
+          </div>
+          <a class="link-arrow" style="margin-top:18px" href={u('/faq/')}>Все вопросы <Icon name="arrow-right" class="icon-sm" /></a>
+        </div>
+        <div class="panel" style="border:1px solid var(--line)">
+          <h2 class="h3">Отправьте список — вернём КП</h2>
+          <p class="muted" style="margin:8px 0 20px">Модель, парт-номера или описание задачи. Можно приложить файл.</p>
+          <RequestForm id="home" variant="compact" submitLabel="Получить КП" source="home" />
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

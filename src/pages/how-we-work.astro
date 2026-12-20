@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../config/site';
+import { steps } from '../data/content';
+const t = site.terms;
+const crumbs: [string, string][] = [['Как мы работаем', '/how-we-work/']];
+const leadTimes = [
+  ['Комплектующие, накопители, оптика, ЗИП', '2–4 недели'],
+  ['Серверы и СХД типовых конфигураций', '3–6 недель'],
+  ['Сетевое оборудование', '3–8 недель'],
+  ['GPU-серверы и кластеры', 'по проекту'],
+  ['Электронные компоненты', 'по запросу, зависит от позиции'],
+];
+---
+<Base title="Как мы работаем" description="Этапы поставки оборудования под заказ: заявка, КП, договор, закупка, входной контроль, отгрузка. Сроки по категориям и срок действия цены." crumbs={crumbs}>
+  <div class="container">
+    <PageHead crumbs={crumbs} title="Как мы работаем" lead="Мы поставляем под заказ и не держим склад. Поэтому заранее показываем этапы, сроки и условия — без «уточняйте у менеджера»." />
+    <ol class="steps">{steps.map((s) => <li class="step"><h3>{s.title}</h3><p>{s.text}</p><span class="time">{s.time}</span></li>)}</ol>
+
+    <div class="two-col" style="margin-top:16px">
+      <section class="panel" style="border:1px solid var(--line)">
+        <h2 class="h3">Ориентировочные сроки поставки</h2>
+        <p class="muted" style="margin:8px 0 18px">Точный срок по каждой позиции — в КП. Сроки зависят от производителя и логистики.</p>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Категория</th><th>Срок</th></tr></thead>
+            <tbody>{leadTimes.map(([a, b]) => <tr><td>{a}</td><td class="nowrap">{b}</td></tr>)}</tbody>
+          </table>
+        </div>
+        <p class="placeholder-note" style="margin-top:12px"><Icon name="info" class="icon-sm" />Сроки в таблице — ориентир, заменить на реальные</p>
+      </section>
+      <section class="panel" style="border:1px solid var(--line)">
+        <h2 class="h3">Цена и условия</h2>
+        <ul class="checklist" style="margin-top:18px">
+          <li><Icon name="check" />Отвечаем на заявку {t.quoteTime}</li>
+          <li><Icon name="check" />Цена в КП фиксируется на {t.priceValidity}; если закупка дольше — продлим или пересчитаем по понятной формуле</li>
+          <li><Icon name="check" />Работаем с юрлицами и ИП, НДС {t.vatRate}%, договор поставки, УПД, ЭДО</li>
+          <li><Icon name="check" />Оплата: предоплата или по договору; для постоянных клиентов — отсрочка</li>
+          <li><Icon name="check" />Статус заказа сообщаем на каждом этапе</li>
+          <li><Icon name="check" />Товар, поставленный по индивидуальной спецификации, возврату не подлежит, кроме случаев брака</li>
+        </ul>
+        <button class="btn btn-primary" type="button" data-quote style="margin-top:24px">Запросить КП</button>
+      </section>
+    </div>
+  </div>
+</Base>

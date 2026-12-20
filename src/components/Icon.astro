@@ -1,0 +1,7 @@
+---
+import { iconSvg } from '../lib/icons';
+interface Props { name: string; class?: string; size?: 'sm' | 'lg' | 'xl'; stroke?: number }
+const { name, class: cls = '', size, stroke } = Astro.props;
+const classes = ['icon', size ? `icon-${size}` : '', cls].filter(Boolean).join(' ');
+---
+<Fragment set:html={iconSvg(name, classes, stroke)} />
