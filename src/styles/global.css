@@ -401,8 +401,9 @@ ul, ol { margin: 0; padding: 0; }
 .hero-badge .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--success-50); color: var(--success); }
 
 @media (max-width: 1000px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .hero-art { order: -1; margin-bottom: -12px; }
+  /* Иллюстрация сверху: от шапки до неё и от неё до заголовка — одинаковый воздух */
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 22px; padding-top: 30px; }
+  .hero-art { order: -1; }
   .hero-art picture { width: 100%; margin-right: 0; }
   .hero-rack { transform: perspective(1200px) rotateY(-14deg) rotateX(4deg); transform-origin: 50% 50%; }
   .hero-badge { display: none; }
